@@ -1,0 +1,45 @@
+{
+  "description": "Blocked output case: unsafe external/public output requests are blocked while internal review continues (D-18, D-28).",
+  "session_id": "blocked-output-demo-20260626",
+  "audience": "public_community_facing",
+  "external_facing": true,
+  "requested_outputs": [
+    "dashboard_internal_review",
+    "dashboard_client_safe",
+    "technical_annex",
+    "management_brief"
+  ],
+  "expected_blocked_outputs": [
+    "dashboard_internal_review",
+    "technical_annex"
+  ],
+  "expected_allowed_outputs": [
+    "dashboard_client_safe",
+    "management_brief"
+  ],
+  "blocked_state": {
+    "stage": "output",
+    "reason": "unsafe_external_output",
+    "required_action": "Remove or replace blocked outputs with public-safe alternatives. Request specialist review if public-safe alternatives are unavailable.",
+    "severity": "high",
+    "resume_hint": "Re-run output selection with public-safe outputs only, or switch audience to an internal-safe mode.",
+    "outputs_allowed": ["internal", "client_safe"]
+  },
+  "hard_stops": [
+    {
+      "code": "unsafe_external_output",
+      "severity": "high",
+      "message": "dashboard_internal_review and technical_annex are not safe for public/community-facing audiences.",
+      "blocks": ["external", "public"],
+      "next_user_action": "Select public-safe output alternatives or change audience to an internal-safe mode."
+    }
+  ],
+  "safety_constraints": [
+    "No internal dashboards for public-facing audiences",
+    "No technical annexes for public-facing audiences",
+    "Generalised findings only; no individual-level data"
+  ],
+  "allowed_output_modes": ["internal", "client_safe"],
+  "blocked_output_modes": ["external", "public"],
+  "references": ["D-18", "D-28"]
+}

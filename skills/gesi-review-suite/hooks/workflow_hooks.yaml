@@ -1,0 +1,158 @@
+# workflow_hooks.yaml — Hook definitions for GESI review workflow lifecycle events.
+# Status: Phase 2 implemented. Prerequisites and expected artifacts encode WORK-05.
+
+status: "implemented"
+
+hooks:
+  preflight:
+    event: "session_start"
+    script: "hooks/preflight.py"
+    on_error: "halt"
+    phase: 2
+    prerequisites: []
+    expected_artifacts:
+      - "hooks/preflight.py"
+      - "hooks/init_workspace.py"
+      - "scripts/asset_loader.py"
+      - "schemas/workspace_state.schema.json"
+      - "schemas/stage_handoff.schema.json"
+
+  init_workspace:
+    event: "intake_complete"
+    script: "hooks/init_workspace.py"
+    on_error: "halt"
+    phase: 2
+    prerequisites:
+      - "confirmed_intake"
+      - "preflight_passed"
+    expected_artifacts:
+      - "workspace_state.json"
+      - "intake/intake.json"
+      - "intake/"
+      - "inputs/"
+      - "normalised/"
+      - "stage-outputs/"
+      - "outputs/"
+      - "logs/"
+      - "handoffs/"
+
+  ingestion:
+    event: "files_received"
+    script: "hooks/ingest_hook.py"
+    on_error: "halt"
+    phase: 3
+    prerequisites:
+      - "workspace_initialised"
+      - "intake_confirmed"
+    expected_artifacts:
+      - "inputs/"
+      - "normalised/"
+      - "file_manifest.json"
+
+  safety_pre_analysis:
+    event: "pre_analysis"
+    script: "hooks/safety_hook.py"
+    on_error: "halt"
+    phase: 3
+    prerequisites:
+      - "ingestion_complete"
+      - "privacy_guard_complete"
+    expected_artifacts:
+      - "safety_review.json"
+      - "pii_scan_report.json"
+      - "suppression_policy.json"
+      - "restricted_fields.json"
+      - "safe_output_rules.json"
+    blocks:
+      - "mapping"
+      - "analysis"
+      - "interpretation"
+      - "output"
+
+  mapping:
+    event: "field_mapping_start"
+    script: "hooks/mapping_hook.py"
+    on_error: "halt"
+    phase: 3
+    prerequisites:
+      - "safety_pre_analysis_passed"
+      - "privacy_guard_complete"
+    expected_artifacts:
+      - "handoffs/mapping.json"
+      - "mapping_audit_log.json"
+
+  analysis:
+    event: "analysis_start"
+    script: "hooks/analysis_hook.py"
+    on_error: "halt"
+    phase: 4
+    prerequisites:
+      - "mapping_complete"
+      - "safety_pre_analysis_passed"
+      - "privacy_guard_complete"
+    expected_artifacts:
+      - "handoffs/analysis.json"
+      - "stage-outputs/analysis/"
+
+  interpretation:
+    event: "interpretation_start"
+    script: "hooks/interpretation_hook.py"
+    on_error: "halt"
+    phase: 5
+    prerequisites:
+      - "analysis_complete"
+      - "safety_pre_analysis_passed"
+      - "privacy_guard_complete"
+    expected_artifacts:
+      - "handoffs/interpretation.json"
+      - "stage-outputs/interpretation/"
+
+  safety_pre_output:
+    event: "pre_output"
+    script: "hooks/safety_hook.py"
+    on_error: "halt"
+    phase: 3
+    prerequisites:
+      - "interpretation_complete"
+      - "privacy_guard_complete"
+    expected_artifacts:
+      - "safety_review.json"
+      - "safe_output_rules.json"
+    blocks:
+      - "output"
+
+  output:
+    event: "output_start"
+    script: "hooks/output_hook.py"
+    on_error: "halt"
+    phase: 6
+    prerequisites:
+      - "safety_pre_output_passed"
+      - "privacy_guard_complete"
+      - "interpretation_complete"
+    expected_artifacts:
+      - "handoffs/output.json"
+      - "outputs/"
+
+  qa:
+    event: "qa_start"
+    script: "hooks/qa_hook.py"
+    on_error: "halt"
+    phase: 7
+    prerequisites:
+      - "output_complete"
+      - "all_handoffs_valid"
+    expected_artifacts:
+      - "handoffs/qa.json"
+      - "outputs/qa_result.json"
+
+  handoff:
+    event: "stage_complete"
+    script: "hooks/handoff.py"
+    on_error: "halt"
+    phase: 2
+    prerequisites:
+      - "stage_produced_candidate_handoff"
+    expected_artifacts:
+      - "handoffs/<stage>.json"
+      - "stage_handoff.json"

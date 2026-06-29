@@ -1,0 +1,50 @@
+{
+  "_status": "golden; populated Phase 7 reference run",
+  "_phase": 7,
+  "_description": "Golden fixture for donor_annex.json \u2014 minimal valid donor annex",
+  "session_id": "GOLDEN-SESSION-001",
+  "report_id": "GOLDEN-REPORT-001",
+  "draft_marker": "Draft for human review",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "programme_context": {
+    "project_name": "Sector-Agnostic Demonstration",
+    "donor": "Demonstration Donor",
+    "reporting_period": "2025-01-01 to 2025-12-31"
+  },
+  "summary": {
+    "total_participants": 85,
+    "female_count": 44,
+    "male_count": 41,
+    "age_group_breakdown": {
+      "18-24": 12,
+      "25-34": 28,
+      "35-44": 25,
+      "45-54": 14,
+      "55+": 6
+    }
+  },
+  "indicator_rows": [
+    {
+      "indicator": "participation_rate",
+      "dimension": "sex",
+      "category": "female",
+      "value": 0.52,
+      "denominator_n": 85,
+      "suppressed": false,
+      "note": "52% female participation rate"
+    },
+    {
+      "indicator": "participation_rate",
+      "dimension": "sex",
+      "category": "male",
+      "value": 0.48,
+      "denominator_n": 85,
+      "suppressed": false,
+      "note": "48% male participation rate"
+    }
+  ],
+  "caveats": [
+    "Data covers single programme cycle",
+    "Small cell counts in some age group breakdowns"
+  ]
+}

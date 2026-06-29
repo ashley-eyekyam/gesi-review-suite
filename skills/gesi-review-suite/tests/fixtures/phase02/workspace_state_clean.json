@@ -1,0 +1,68 @@
+{
+  "session_id": "inclusive-services-review",
+  "created_at": "2026-06-26T00:00:00Z",
+  "updated_at": "2026-06-26T00:00:00Z",
+  "active_workflow": "equity_gap_review",
+  "current_stage": "intake",
+  "completed_stages": [
+    "intake"
+  ],
+  "blocked_stages": [],
+  "selected_outputs": [
+    "markdown",
+    "json",
+    "safe_tables_annex"
+  ],
+  "safety_status": "pending",
+  "paths": {
+    "intake": "workspace/inclusive-services-review/intake",
+    "inputs": "workspace/inclusive-services-review/inputs",
+    "normalised": "workspace/inclusive-services-review/normalised",
+    "stage_outputs": "workspace/inclusive-services-review/stage-outputs",
+    "outputs": "workspace/inclusive-services-review/outputs",
+    "logs": "workspace/inclusive-services-review/logs",
+    "handoffs": "workspace/inclusive-services-review/handoffs"
+  },
+  "intake_path": "workspace/inclusive-services-review/intake/intake.json",
+  "file_manifest_path": "workspace/inclusive-services-review/normalised/manifests/file_manifest.json",
+  "source_files": {
+    "originals": [
+      {
+        "original_path": "supplied/reach-summary.csv",
+        "workspace_input_path": "workspace/inclusive-services-review/inputs/reach-summary.csv",
+        "category": "dataset",
+        "format": "csv",
+        "size_bytes": 56,
+        "sha256": "4ad973dcf84f253c6b6b3d33e94c7cb125e872ea148dc1ec3bcfa3d9031639c7",
+        "preservation_status": "preserved_unchanged"
+      }
+    ],
+    "normalised_assets": [
+      {
+        "path": "workspace/inclusive-services-review/normalised/tables/reach-summary.csv",
+        "source_input_path": "workspace/inclusive-services-review/inputs/reach-summary.csv",
+        "asset_type": "table",
+        "created_by_stage": "ingest",
+        "status": "planned"
+      }
+    ]
+  },
+  "brand": {
+    "organisation": "Eyekyam Risk Resolutions",
+    "contact_emails": [
+      "ashley@eyekyam.com",
+      "vidya@eyekyam.com"
+    ],
+    "client_branding_requested": false
+  },
+  "human_review_required": true,
+  "blocked_state": null,
+  "output_permissions": {
+    "internal": true,
+    "client_safe": false,
+    "external": false,
+    "public": false,
+    "reason": "Privacy guard has not run yet."
+  },
+  "resume_hint": "Resume at ingestion after confirming source files remain available."
+}

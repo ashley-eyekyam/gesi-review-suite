@@ -1,0 +1,56 @@
+# common-category-values.yaml
+# Maps inconsistent category values to standard GESI concepts
+# Status: starter seed; expand during Phase 3 category normalisation implementation
+
+category_mappings:
+  sex_or_gender:
+    field_concept: "sex_or_gender"
+    notes: "Map all common variants to canonical values; flag ambiguous values for human review"
+    value_map:
+      - raw_values: ["M", "m", "male", "Male", "MALE", "1"]
+        standard_concept: "male"
+      - raw_values: ["F", "f", "female", "Female", "FEMALE", "2"]
+        standard_concept: "female"
+      - raw_values: ["Not stated", "not stated", "NOT STATED", "not_stated", "unknown", "Unknown"]
+        standard_concept: "not_stated"
+      - raw_values: ["prefer not to say", "Prefer not to say", "PREFER NOT TO SAY", "prefer_not_to_say"]
+        standard_concept: "prefer_not_to_say"
+      - raw_values: ["other", "Other", "OTHER", "non-binary", "nonbinary"]
+        standard_concept: "other_gender"
+      - raw_values: ["", null]
+        standard_concept: "missing"
+
+  disability_functioning:
+    field_concept: "disability"
+    notes: "Map to yes/no/not_stated; flag for Washington Group Short Set alignment in Phase 3"
+    value_map:
+      - raw_values: ["yes", "Yes", "YES", "1", "true", "True"]
+        standard_concept: "yes"
+      - raw_values: ["no", "No", "NO", "0", "false", "False"]
+        standard_concept: "no"
+      - raw_values: ["not stated", "Not stated", "unknown", "not_stated"]
+        standard_concept: "not_stated"
+      - raw_values: ["", null]
+        standard_concept: "missing"
+
+  migrated_or_displaced:
+    field_concept: "migrated_or_displaced"
+    notes: "Binary field; note whether displacement was forced or voluntary when data allows"
+    value_map:
+      - raw_values: ["yes", "Yes", "YES", "1"]
+        standard_concept: "yes"
+      - raw_values: ["no", "No", "NO", "0"]
+        standard_concept: "no"
+      - raw_values: ["", null]
+        standard_concept: "missing"
+
+  yes_no_general:
+    field_concept: "general_yes_no"
+    notes: "Generic yes/no mapping for binary indicator fields"
+    value_map:
+      - raw_values: ["yes", "Yes", "YES", "y", "Y", "1", "true", "True"]
+        standard_concept: "yes"
+      - raw_values: ["no", "No", "NO", "n", "N", "0", "false", "False"]
+        standard_concept: "no"
+      - raw_values: ["", null]
+        standard_concept: "missing"

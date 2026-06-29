@@ -1,0 +1,19 @@
+{
+  "_status": "golden; populated Phase 7 reference run",
+  "_phase": 7,
+  "_description": "Golden fixture for qa_result.json \u2014 clean sector-agnostic-demo.csv review, all checks pass",
+  "session_id": "GOLDEN-SESSION-001",
+  "created_at": "2026-01-01T00:00:00Z",
+  "overall_status": "pass",
+  "hard_fails": [],
+  "soft_fails": [],
+  "scores": {
+    "data_safety": 1.0,
+    "calculation_accuracy": 1.0,
+    "disaggregation_quality": 1.0,
+    "narrative_honesty": 1.0,
+    "output_quality": 1.0
+  },
+  "delivery_blocked": false,
+  "qa_timestamp": "2026-06-27T18:47:08.023235+00:00"
+}

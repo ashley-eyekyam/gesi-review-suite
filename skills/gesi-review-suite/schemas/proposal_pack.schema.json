@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/proposal_pack.schema.json",
+  "title": "Proposal Pack",
+  "description": "Status: scaffolded; full constraints added in Phase 6.",
+  "type": "object",
+  "required": ["report_type", "metadata", "safe_claims", "human_review", "qa"],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "enum": ["proposal_evidence_pack"],
+      "description": "Canonical report type identifier"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Report metadata including session_id, created_at, and project information"
+    },
+    "safe_claims": {
+      "type": "array",
+      "description": "List of evidence-backed safe claims cleared for use in proposal documents",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "description": "Human review checklist for proposal evidence pack outputs"
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this pack including hard fail status and score"
+    }
+  },
+  "additionalProperties": true
+}

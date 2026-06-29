@@ -1,0 +1,12 @@
+{
+  "report_type": "full_gesi_review",
+  "draft_marker": "Draft for human review",
+  "report_id": "test-fixture-001",
+  "generated_at": "2026-06-27T00:00:00Z",
+  "session_id": "test-session",
+  "metadata": {},
+  "safety_review": {},
+  "findings": [],
+  "human_review": {},
+  "qa": {}
+}

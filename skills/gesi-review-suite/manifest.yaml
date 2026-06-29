@@ -1,0 +1,16 @@
+name: gesi-review-suite
+version: "1.0.0"
+skill_entrypoint: SKILL.md
+compatibility:
+  - claude_desktop
+  - claude_cowork
+  - claude_code
+runtime:
+  python: "3.12.x"
+  requires_code_execution: true
+  requires_file_creation: true
+owner: "Eyekyam Risk Resolutions"
+contacts:
+  - "ashley@eyekyam.com"
+  - "vidya@eyekyam.com"
+phase: "1 - scaffolded"

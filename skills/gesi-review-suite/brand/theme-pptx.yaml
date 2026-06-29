@@ -1,0 +1,23 @@
+# theme-pptx.yaml
+# Maps brand.yaml values to python-pptx presentation theme settings for PPTX output generation.
+# Status: Phase 6 implementation
+
+slide_width_emu: 9144000
+slide_height_emu: 5143500
+title_font: "Noto Sans"
+body_font: "Noto Sans"
+title_font_size_pt: 28
+body_font_size_pt: 18
+footer_font_size_pt: 8
+slide_bg_colour: "#FFFFFF"
+title_fill_colour: "#0F766E"
+title_text_colour: "#FFFFFF"
+accent_colour: "#F59E0B"
+chart_colours:
+  - "#0F766E"
+  - "#164E63"
+  - "#47C4BE"
+  - "#F59E0B"
+  - "#4B5563"
+draft_footer_text: "DRAFT FOR HUMAN REVIEW"
+draft_footer_colour: "#0F766E"

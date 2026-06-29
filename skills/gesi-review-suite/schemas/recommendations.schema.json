@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/recommendations.schema.json",
+  "title": "Recommendations",
+  "description": "Full Phase 5 recommendations schema. Tightened from Phase 1 stub — enforces D-21 data collection recommendation fields, D-28 recommendation_type enum (9 types), D-30 linked_finding_ids (array, minItems 1), and D-31 evidence_basis requirement.",
+  "type": "object",
+  "required": ["session_id", "recommendations", "action_matrix_path"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "List of structured recommendations linked to findings per D-28 through D-31",
+      "items": {
+        "type": "object",
+        "required": [
+          "recommendation_id", "recommendation_type", "urgency",
+          "linked_finding_ids", "evidence_basis", "action_text",
+          "responsible_role", "risks", "monitoring_indicators",
+          "review_required", "specialist_review_required"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": { "recommendation_type": { "const": "data_collection_improvement" } }
+            },
+            "then": {
+              "required": [
+                "what_data_is_missing", "current_completeness",
+                "target_completeness", "suggested_collection_method",
+                "suggested_question_wording"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "recommendation_id": {
+            "type": "string",
+            "description": "Unique identifier for this recommendation (e.g., 'R-001')"
+          },
+          "recommendation_type": {
+            "type": "string",
+            "enum": [
+              "programme_adaptation",
+              "data_collection_improvement",
+              "staffing_and_capacity",
+              "partnership",
+              "safeguarding",
+              "monitoring_and_evaluation",
+              "further_investigation",
+              "donor_reporting_caveats",
+              "specialist_review"
+            ],
+            "description": "Recommendation type per D-28: 9-category fixed vocabulary covering programme adaptation, data collection, staffing, partnerships, safeguarding, M&E, further investigation, donor reporting, and specialist review"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": ["immediate", "short_term", "medium_term", "long_term"],
+            "description": "Urgency classification for this recommendation"
+          },
+          "linked_finding_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1,
+            "description": "Finding IDs that this recommendation addresses per D-30. Supports many:1 merging of related findings"
+          },
+          "evidence_basis": {
+            "type": "string",
+            "description": "Evidence basis per D-31: 'Linked to finding [finding_id]: [one-line summary]'. For specialist_review: cites SAFE-08 trigger. For further_investigation: cites suppression threshold"
+          },
+          "action_text": {
+            "type": ["string", "null"],
+            "description": "Model-drafted action text with specific programme actions. Null for script shells before model fills"
+          },
+          "responsible_role": {
+            "type": ["string", "null"],
+            "description": "Responsible role or person for implementing this recommendation (e.g., 'MEAL/M&E officer', 'Programme Manager')"
+          },
+          "risks": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Risks associated with implementing (or not implementing) this recommendation"
+          },
+          "monitoring_indicators": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Monitoring indicators to track recommendation implementation progress"
+          },
+          "review_required": {
+            "type": "boolean",
+            "description": "Whether human review is required before this recommendation is included in outputs"
+          },
+          "specialist_review_required": {
+            "type": "boolean",
+            "description": "Whether specialist reviewer sign-off is required before implementation"
+          },
+          "what_data_is_missing": {
+            "type": "string",
+            "description": "D-21: Description of what data is missing (dimension + indicator) for data_collection_improvement recommendations"
+          },
+          "current_completeness": {
+            "type": "number",
+            "description": "D-21: Current completeness score (0.0-1.0) for the affected dimension"
+          },
+          "target_completeness": {
+            "type": "number",
+            "description": "D-21: Target completeness score (default 0.80) for the next data round"
+          },
+          "suggested_collection_method": {
+            "type": "string",
+            "description": "D-21: Suggested data collection method to improve completeness"
+          },
+          "suggested_question_wording": {
+            "type": "string",
+            "description": "D-21: Suggested question wording to improve data quality for the missing dimension"
+          }
+        }
+      }
+    },
+    "action_matrix_path": {
+      "type": "string",
+      "description": "Relative path to the action_matrix.json produced by recommendation_builder.py"
+    }
+  },
+  "additionalProperties": true
+}

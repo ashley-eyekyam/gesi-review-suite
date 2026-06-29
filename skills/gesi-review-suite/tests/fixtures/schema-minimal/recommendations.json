@@ -1,0 +1,5 @@
+{
+  "session_id": "test-session-001",
+  "recommendations": [],
+  "action_matrix_path": "stage-outputs/action_matrix.json"
+}

@@ -1,0 +1,77 @@
+{
+  "handoff_metadata": {
+    "stage": "intake",
+    "created_at": "2026-06-26T00:00:00Z",
+    "version": "1.0",
+    "session_id": "test-session-001",
+    "schema_version": "2020-12"
+  },
+  "status": "complete",
+  "blocked": false,
+  "inputs_used": [
+    {
+      "path": "intake/intake.json",
+      "description": "Validated intake answers",
+      "required": true
+    }
+  ],
+  "outputs_created": [
+    {
+      "path": "workspace_state.json",
+      "description": "Workspace state after intake",
+      "schema": "schemas/workspace_state.schema.json",
+      "validated": true
+    }
+  ],
+  "key_findings": [
+    {
+      "finding": "User requested donor reporting inclusion annex.",
+      "evidence_path": "intake/intake.json",
+      "confidence": "high"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "human_review_required",
+      "severity": "medium",
+      "message": "All generated outputs remain draft for human review.",
+      "stage": "intake"
+    }
+  ],
+  "hard_stops": [],
+  "missing_prerequisites": [],
+  "next_stage_recommendation": {
+    "stage": "ingestion",
+    "action": "continue",
+    "rationale": "Required intake and workspace artifacts validated."
+  },
+  "human_questions": [],
+  "next_stage_context": {
+    "paths": [
+      "intake/intake.json",
+      "workspace_state.json"
+    ],
+    "key_findings": [
+      "Primary use case is donor reporting inclusion annex."
+    ],
+    "warnings": [
+      "Draft for human review marking is required."
+    ],
+    "unresolved_gaps": [],
+    "safety_constraints": [
+      "Do not infer sensitive attributes from names, photos, or locations."
+    ],
+    "allowed_output_modes": [
+      "internal",
+      "client_safe"
+    ],
+    "recommendation": "Proceed to ingestion after confirming uploaded file availability."
+  },
+  "validation": {
+    "required_files_present": true,
+    "schemas_validated": true,
+    "expected_artifacts_validated": true,
+    "validated_at": "2026-06-26T00:00:00Z",
+    "errors": []
+  }
+}

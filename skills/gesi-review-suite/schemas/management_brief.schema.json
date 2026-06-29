@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/management_brief.schema.json",
+  "title": "Management Brief",
+  "description": "Status: scaffolded; full constraints added in Phase 6.",
+  "type": "object",
+  "required": ["report_type", "metadata", "main_message", "human_review", "qa"],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "enum": ["management_brief"],
+      "description": "Canonical report type identifier"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Report metadata including session_id, created_at, and project information"
+    },
+    "main_message": {
+      "type": "string",
+      "description": "The primary management-facing headline finding or action required"
+    },
+    "human_review": {
+      "type": "object",
+      "description": "Human review checklist for management brief outputs"
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this brief including hard fail status and score"
+    }
+  },
+  "additionalProperties": true
+}

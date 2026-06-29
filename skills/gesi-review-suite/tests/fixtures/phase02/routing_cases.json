@@ -1,0 +1,107 @@
+[
+  {
+    "id": "donor_annex_with_safe_tables",
+    "primary_use_case": "donor_reporting_inclusion_annex",
+    "requested_outputs": [
+      "donor_inclusion_annex",
+      "safe_tables_annex",
+      "technical_annex"
+    ],
+    "audience": "donor_funder",
+    "external_facing": true,
+    "expected_workflow": "donor_reporting_inclusion_annex",
+    "expected_allowed_outputs": [
+      "donor_inclusion_annex",
+      "safe_tables_annex",
+      "technical_annex"
+    ],
+    "expected_blocked_outputs": []
+  },
+  {
+    "id": "equity_gap_internal_dashboard",
+    "primary_use_case": "equity_gap_review",
+    "requested_outputs": [
+      "management_brief",
+      "dashboard_internal_review"
+    ],
+    "audience": "programme_team",
+    "external_facing": false,
+    "expected_workflow": "equity_gap_review",
+    "expected_allowed_outputs": [
+      "management_brief",
+      "dashboard_internal_review"
+    ],
+    "expected_blocked_outputs": []
+  },
+  {
+    "id": "proposal_pack_with_deck",
+    "primary_use_case": "proposal_evidence_pack",
+    "requested_outputs": [
+      "proposal_evidence_pack",
+      "client_presentation_deck"
+    ],
+    "audience": "proposal_business_development_team",
+    "external_facing": true,
+    "expected_workflow": "proposal_evidence_pack",
+    "expected_allowed_outputs": [
+      "proposal_evidence_pack",
+      "client_presentation_deck"
+    ],
+    "expected_blocked_outputs": []
+  },
+  {
+    "id": "baseline_mixed_purpose_addons",
+    "primary_use_case": "baseline_midline_endline_review",
+    "requested_outputs": [
+      "full_gesi_review",
+      "dashboard_client_safe",
+      "client_presentation_deck",
+      "management_brief"
+    ],
+    "audience": "evaluation_learning_team",
+    "external_facing": true,
+    "expected_workflow": "baseline_midline_endline_review",
+    "expected_allowed_outputs": [
+      "full_gesi_review",
+      "dashboard_client_safe",
+      "client_presentation_deck",
+      "management_brief"
+    ],
+    "expected_blocked_outputs": []
+  },
+  {
+    "id": "data_collection_improvement_note",
+    "primary_use_case": "data_collection_improvement_note",
+    "requested_outputs": [
+      "data_collection_improvement_note",
+      "technical_annex"
+    ],
+    "audience": "meal_merl_team",
+    "external_facing": false,
+    "expected_workflow": "data_collection_improvement_note",
+    "expected_allowed_outputs": [
+      "data_collection_improvement_note",
+      "technical_annex"
+    ],
+    "expected_blocked_outputs": []
+  },
+  {
+    "id": "client_pack_public_blocks_internal_dashboard",
+    "primary_use_case": "client_presentation_pack",
+    "requested_outputs": [
+      "client_presentation_deck",
+      "dashboard_client_safe",
+      "dashboard_internal_review"
+    ],
+    "audience": "public_community_facing",
+    "external_facing": true,
+    "expected_workflow": "client_presentation_pack",
+    "expected_allowed_outputs": [
+      "client_presentation_deck",
+      "dashboard_client_safe"
+    ],
+    "expected_blocked_outputs": [
+      "dashboard_internal_review"
+    ]
+  }
+]

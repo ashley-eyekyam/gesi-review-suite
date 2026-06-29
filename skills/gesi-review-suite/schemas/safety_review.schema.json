@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/safety_review.schema.json",
+  "title": "Safety Review",
+  "description": "Privacy guard artifact contract for pre-analysis and pre-output safety passes per SAFE-01 through SAFE-10.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "review_status",
+    "pii_findings",
+    "sensitive_fields",
+    "restricted_fields",
+    "field_output_statuses",
+    "output_verdicts",
+    "specialist_review_required",
+    "hard_stops",
+    "safe_output_rules"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["clear", "caution", "blocked"],
+      "description": "Overall privacy and safety review status per SAFE-01"
+    },
+    "pii_findings": {
+      "type": "array",
+      "description": "Detected personally identifiable information findings from column name and value scans",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": { "type": "string", "description": "Column or field name where PII was detected" },
+          "pii_type": { "type": "string", "description": "Category of PII: direct_identifier, contact_detail, location_identifier, biometric, inference_request, sensitive_category" },
+          "risk_level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "message": { "type": "string", "description": "Human-readable description of the finding" },
+          "refusal_reason": { "type": "string", "description": "Reason for refusal when inference-request patterns match per D-12" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "sensitive_fields": {
+      "type": "array",
+      "description": "List of sensitive field names detected that require special handling per D-08",
+      "items": { "type": "string" }
+    },
+    "restricted_fields": {
+      "type": "array",
+      "description": "Fields with restricted output defaults: internal-only, aggregated-only, or specialist-review flags",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": { "type": "string", "description": "Field name" },
+          "category": { "type": "string", "enum": ["highly_sensitive", "sensitive", "contact_detail", "location_identifier"] },
+          "default_output": { "type": "string", "enum": ["internal_only", "aggregated_only", "client_safe"] },
+          "specialist_review": { "type": "boolean", "description": "Whether specialist review is required per D-13" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "field_output_statuses": {
+      "type": "object",
+      "description": "Per-field output status map per D-09: maps field name to one of client-safe, external-safe, internal-review, blocked",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["client-safe", "external-safe", "internal-review", "blocked"]
+      }
+    },
+    "output_verdicts": {
+      "type": "array",
+      "description": "Per-output verdicts for each generated output artifact, rolled up from field statuses per D-09",
+      "items": {
+        "type": "object",
+        "properties": {
+          "output_id": { "type": "string", "description": "Identifier for the output artifact" },
+          "output_path": { "type": "string", "description": "Path to the output artifact" },
+          "verdict": { "type": "string", "enum": ["client-safe", "external-safe", "internal-review", "blocked"] },
+          "reasons": { "type": "array", "items": { "type": "string" }, "description": "Reasons for the verdict" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "specialist_review_required": {
+      "type": "boolean",
+      "description": "Whether specialist review is required for any output per SAFE-08 and D-13"
+    },
+    "hard_stops": {
+      "type": "array",
+      "description": "Blocking conditions that prevent full processing or specific outputs per SAFE-02 and D-07",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string", "description": "Hard-stop reason code" },
+          "message": { "type": "string", "description": "Human-readable explanation" },
+          "severity": { "type": "string", "enum": ["high", "critical"] },
+          "required_user_action": { "type": "string", "description": "What the user must do to resolve the hard stop per D-07" },
+          "blocks": { "type": "array", "items": { "type": "string" }, "description": "List of blocked files or outputs" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "safe_output_rules": {
+      "type": "object",
+      "description": "Safe output rules: suppression policy, restricted/internal-only fields, blocked outputs per SAFE-10",
+      "properties": {
+        "suppression_policy": {
+          "type": "object",
+          "description": "Small-cell suppression policy per D-04",
+          "properties": {
+            "threshold": { "type": "integer", "description": "Minimum cell size for reporting" },
+            "marker": { "type": "string", "description": "Suppression marker string" },
+            "complementary_enabled": { "type": "boolean", "description": "Whether complementary suppression is active per D-03" }
+          },
+          "additionalProperties": true
+        },
+        "restricted_fields_list": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Fields excluded from external/client-safe outputs"
+        },
+        "blocked_outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "output_id": { "type": "string" },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
+          "description": "Outputs that are blocked from delivery per SAFE-06"
+        }
+      },
+      "additionalProperties": true
+    },
+    "refusal_reason": {
+      "type": "string",
+      "description": "Overall refusal reason when the entire review is blocked per SAFE-05"
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": ["adequate", "gap_flagged", "hard_stop", "not_checked"],
+      "description": "Consent check status per D-10"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,98 @@
+# common-field-names.yaml
+# Maps messy column names to standard GESI concepts
+# Status: starter seed; expand during Phase 3 field mapping implementation
+
+field_mappings:
+  sex_or_gender:
+    standard_concept: "sex_or_gender"
+    common_aliases:
+      - "sex"
+      - "gender"
+      - "participant_sex"
+      - "male_female"
+      - "f_m"
+      - "gender_category"
+    notes: "Preserve non-binary, prefer-not-to-say, and unknown values"
+
+  disability:
+    standard_concept: "disability"
+    common_aliases:
+      - "pwd"
+      - "disability"
+      - "functional_difficulty"
+      - "wgss"
+      - "disability_status"
+      - "disability_functioning"
+    notes: "Prefer Washington Group Short Set framing where data allows"
+
+  age:
+    standard_concept: "age"
+    common_aliases:
+      - "participant_age"
+      - "age_years"
+      - "respondent_age"
+      - "age_at_interview"
+    notes: "Distinguish numeric age (years) from categorical age bands; note mixed types in inconsistent data"
+
+  district:
+    standard_concept: "district"
+    common_aliases:
+      - "location"
+      - "region"
+      - "area"
+      - "zone"
+      - "administrative_area"
+      - "district_name"
+    notes: "May require normalisation against administrative boundary lists"
+
+  age_group:
+    standard_concept: "age_group"
+    common_aliases:
+      - "age_band"
+      - "age_category"
+      - "age_range"
+      - "age_bracket"
+    notes: "Check against age-group-sets.yaml for standardisation"
+
+  household_type:
+    standard_concept: "household_type"
+    common_aliases:
+      - "hh_type"
+      - "household_structure"
+      - "family_type"
+    notes: "Single-headed households are a key GESI dimension"
+
+  livelihood_group:
+    standard_concept: "livelihood_group"
+    common_aliases:
+      - "livelihood"
+      - "occupation"
+      - "income_source"
+      - "employment_type"
+    notes: "Link to vulnerability and economic inclusion indicators"
+
+  vulnerability_category:
+    standard_concept: "vulnerability_category"
+    common_aliases:
+      - "vulnerability"
+      - "vulnerability_status"
+      - "risk_category"
+    notes: "Multi-value field; participants may belong to multiple categories"
+
+  migrated_or_displaced:
+    standard_concept: "migrated_or_displaced"
+    common_aliases:
+      - "migration_status"
+      - "displaced"
+      - "refugee_status"
+      - "idp_status"
+    notes: "Sensitive field — check sensitive-fields.yaml for handling guidance"
+
+  consent_for_reporting:
+    standard_concept: "consent_for_reporting"
+    common_aliases:
+      - "consent"
+      - "consent_status"
+      - "reporting_consent"
+      - "data_consent"
+    notes: "Must be checked before including any participant data in outputs"

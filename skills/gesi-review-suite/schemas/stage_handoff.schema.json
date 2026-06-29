@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eyekyam.local/gesi-review-suite/schemas/stage_handoff.schema.json",
+  "title": "Stage Handoff",
+  "description": "Strict Phase 2 base contract for schema-valid stage handoffs, including complete, partial, blocked, and failed dispositions.",
+  "type": "object",
+  "required": [
+    "handoff_metadata",
+    "status",
+    "blocked",
+    "inputs_used",
+    "outputs_created",
+    "key_findings",
+    "warnings",
+    "hard_stops",
+    "missing_prerequisites",
+    "next_stage_recommendation",
+    "human_questions",
+    "next_stage_context",
+    "validation"
+  ],
+  "properties": {
+    "handoff_metadata": {
+      "type": "object",
+      "description": "Metadata for the stage that produced this handoff.",
+      "required": ["stage", "created_at", "version"],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Safe stage identifier used for handoffs/<stage>.json."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC timestamp when the handoff was created."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Handoff contract version."
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Readable local session identifier when available."
+        },
+        "schema_version": {
+          "type": "string",
+          "description": "JSON Schema draft or local schema version used for validation."
+        }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "string",
+      "enum": ["complete", "partial", "blocked", "failed"],
+      "description": "Completion disposition of the producing stage."
+    },
+    "blocked": {
+      "type": "boolean",
+      "description": "Whether the orchestrator must pause for user action or safety review."
+    },
+    "inputs_used": {
+      "type": "array",
+      "description": "Input artifacts consumed by this stage.",
+      "items": {
+        "$ref": "#/$defs/artifact_reference"
+      }
+    },
+    "outputs_created": {
+      "type": "array",
+      "description": "Output artifacts produced by this stage.",
+      "items": {
+        "$ref": "#/$defs/artifact_reference"
+      }
+    },
+    "key_findings": {
+      "type": "array",
+      "description": "Evidence-grounded findings safe for downstream context.",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Non-blocking warnings generated during stage execution.",
+      "items": {
+        "$ref": "#/$defs/warning"
+      }
+    },
+    "hard_stops": {
+      "type": "array",
+      "description": "Blocking conditions that prevent full stage or downstream progression.",
+      "items": {
+        "$ref": "#/$defs/hard_stop"
+      }
+    },
+    "missing_prerequisites": {
+      "type": "array",
+      "description": "Required inputs, validations, or human actions missing before safe continuation.",
+      "items": {
+        "$ref": "#/$defs/missing_prerequisite"
+      }
+    },
+    "next_stage_recommendation": {
+      "type": "object",
+      "description": "Exact recommendation for the orchestrator's next stage decision.",
+      "required": ["stage", "action", "rationale"],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "enum": ["continue", "continue_with_caution", "block", "retry", "manual_review", "stop"]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "human_questions": {
+      "type": "array",
+      "description": "Questions that need human clarification before safe continuation.",
+      "items": {
+        "$ref": "#/$defs/human_question"
+      }
+    },
+    "next_stage_context": {
+      "type": "object",
+      "description": "Compact actionable context pack for the next stage.",
+      "required": [
+        "paths",
+        "key_findings",
+        "warnings",
+        "unresolved_gaps",
+        "safety_constraints",
+        "allowed_output_modes",
+        "recommendation"
+      ],
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "key_findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unresolved_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "safety_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allowed_output_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["internal", "client_safe", "external", "public", "none"]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "recommendation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "validation": {
+      "type": "object",
+      "description": "Validation summary required before the orchestrator advances a producing stage.",
+      "required": [
+        "required_files_present",
+        "schemas_validated",
+        "expected_artifacts_validated",
+        "validated_at",
+        "errors"
+      ],
+      "properties": {
+        "required_files_present": {
+          "type": "boolean"
+        },
+        "schemas_validated": {
+          "type": "boolean"
+        },
+        "expected_artifacts_validated": {
+          "type": "boolean"
+        },
+        "validated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validation_error"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "complete"
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "blocked": {
+            "const": false
+          },
+          "validation": {
+            "properties": {
+              "required_files_present": {
+                "const": true
+              },
+              "schemas_validated": {
+                "const": true
+              },
+              "expected_artifacts_validated": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["blocked", "failed"]
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "blocked": {
+            "const": true
+          },
+          "hard_stops": {
+            "minItems": 1
+          },
+          "missing_prerequisites": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "artifact_reference": {
+      "type": "object",
+      "required": ["path", "description"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "validated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "finding": {
+      "type": "object",
+      "required": ["finding"],
+      "properties": {
+        "finding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_path": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "unknown"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "warning": {
+      "type": "object",
+      "required": ["code", "severity", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "hard_stop": {
+      "type": "object",
+      "required": ["code", "severity", "message", "next_user_action"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "next_user_action": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "missing_prerequisite": {
+      "type": "object",
+      "required": ["code", "description", "next_user_action"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_for": {
+          "type": "string"
+        },
+        "next_user_action": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "human_question": {
+      "type": "object",
+      "required": ["question", "required", "severity"],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "blocks_until_answered": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "validation_error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"]
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,63 @@
+{
+  "session_id": "inclusive-services-review",
+  "created_at": "2026-06-26T00:00:00Z",
+  "updated_at": "2026-06-26T00:10:00Z",
+  "active_workflow": "equity_gap_review",
+  "current_stage": "workspace_init",
+  "completed_stages": [],
+  "blocked_stages": [
+    {
+      "stage": "workspace_init",
+      "reason": "missing_intake_confirmation",
+      "required_action": "Confirm the complete intake, including workflow and requested outputs, before creating a new workspace.",
+      "severity": "high",
+      "resume_hint": "Rerun init_workspace.py with a confirmed intake JSON.",
+      "outputs_allowed": []
+    }
+  ],
+  "selected_outputs": [
+    "markdown",
+    "json"
+  ],
+  "safety_status": "blocked",
+  "paths": {
+    "intake": "workspace/inclusive-services-review/intake",
+    "inputs": "workspace/inclusive-services-review/inputs",
+    "normalised": "workspace/inclusive-services-review/normalised",
+    "stage_outputs": "workspace/inclusive-services-review/stage-outputs",
+    "outputs": "workspace/inclusive-services-review/outputs",
+    "logs": "workspace/inclusive-services-review/logs",
+    "handoffs": "workspace/inclusive-services-review/handoffs"
+  },
+  "intake_path": null,
+  "file_manifest_path": null,
+  "source_files": {
+    "originals": [],
+    "normalised_assets": []
+  },
+  "brand": {
+    "organisation": "Eyekyam Risk Resolutions",
+    "contact_emails": [
+      "ashley@eyekyam.com",
+      "vidya@eyekyam.com"
+    ],
+    "client_branding_requested": false
+  },
+  "human_review_required": true,
+  "blocked_state": {
+    "stage": "workspace_init",
+    "reason": "missing_intake_confirmation",
+    "required_action": "Confirm the complete intake, including workflow and requested outputs, before creating a new workspace.",
+    "severity": "high",
+    "resume_hint": "Rerun init_workspace.py with a confirmed intake JSON.",
+    "outputs_allowed": []
+  },
+  "output_permissions": {
+    "internal": false,
+    "client_safe": false,
+    "external": false,
+    "public": false,
+    "reason": "No workspace can proceed until intake is confirmed."
+  },
+  "resume_hint": "Rerun init_workspace.py with a confirmed intake JSON."
+}

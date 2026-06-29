@@ -1,0 +1,169 @@
+{
+  "intake_metadata": {
+    "intake_version": "1.0.0",
+    "created_by_skill": "gesi-orchestrator",
+    "created_at": "2026-06-26T01:00:00Z",
+    "language": "English",
+    "geography_scope": "Global",
+    "source_mode": "advanced_json_import",
+    "advanced_import": true,
+    "confirmed": true,
+    "confirmed_at": "2026-06-26T01:10:00Z",
+    "unresolved_gaps": [
+      {
+        "question_id": "Q-INDICATORS",
+        "field": "indicators.user_supplied",
+        "reason": "Practitioner did not confirm named indicators after one retry.",
+        "safe_to_continue": true,
+        "recorded_after_retry": 1
+      }
+    ]
+  },
+  "project": {
+    "project_name": "Donor Annex Preparation",
+    "organisation_name": "Example Inclusion Consortium",
+    "implementing_partners": [],
+    "sector": "sector-agnostic",
+    "country_or_region": "Multi-country",
+    "geography_level": "portfolio",
+    "reporting_period_start": "2026-04-01",
+    "reporting_period_end": "2026-06-30",
+    "donor": "Example Bilateral Donor",
+    "programme_stage": "reporting"
+  },
+  "purpose": {
+    "primary_use_case": "donor_annex",
+    "decision_use": "donor_reporting",
+    "urgency": "time_sensitive"
+  },
+  "audience": {
+    "primary": "donor_funder",
+    "secondary": [
+      "implementing_organisation_management",
+      "meal_mel_merl_team"
+    ],
+    "facing": "external_limited"
+  },
+  "inputs": {
+    "source_files": [
+      {
+        "path": "inputs/aggregated-results.xlsx",
+        "category": "dataset",
+        "format": "xlsx",
+        "provided": true
+      }
+    ],
+    "template_files": [
+      {
+        "path": "inputs/donor-template.docx",
+        "category": "donor_template",
+        "format": "docx",
+        "provided": true
+      },
+      {
+        "path": "inputs/report-style-guide.md",
+        "category": "document_template",
+        "format": "md",
+        "provided": true
+      },
+      {
+        "path": "inputs/completed-intake.json",
+        "category": "completed_intake_json",
+        "format": "json",
+        "provided": true,
+        "advanced_only": true
+      }
+    ],
+    "file_manifest_path": "normalised/manifests/file_manifest.json",
+    "has_dataset": true,
+    "has_report": false,
+    "has_data_dictionary": false,
+    "has_donor_template": true,
+    "has_images": false,
+    "has_presentation": false,
+    "has_pdf": false,
+    "has_narrative_context": false
+  },
+  "data_status": {
+    "raw_or_cleaned": "cleaned",
+    "unique_id_available": "no",
+    "denominators_available": "yes",
+    "baseline_available": "no",
+    "targets_available": "yes",
+    "previous_period_available": "yes"
+  },
+  "safety": {
+    "personal_identifiers_present": "no",
+    "sensitive_categories_present": [
+      "disability",
+      "ethnicity"
+    ],
+    "consent_status": "documented_for_external_aggregate_reporting",
+    "external_reporting_restrictions": [
+      "suppress_small_cells",
+      "no_raw_rows"
+    ],
+    "small_cell_threshold": 5,
+    "specialist_review_required": [
+      "gesi",
+      "safeguarding"
+    ]
+  },
+  "dimensions": {
+    "requested": [
+      "sex_or_gender",
+      "age",
+      "disability",
+      "location",
+      "caste_tribe_ethnicity_race"
+    ],
+    "mandatory_defaults": [
+      "sex_or_gender",
+      "age",
+      "disability",
+      "location"
+    ],
+    "restricted_dimensions": [
+      "caste_tribe_ethnicity_race"
+    ]
+  },
+  "indicators": {
+    "user_supplied": [],
+    "auto_detect": true,
+    "indicator_types_requested": [
+      "reach",
+      "access",
+      "completion"
+    ]
+  },
+  "comparison": {
+    "basis": "programme_targets",
+    "target_population_available": false,
+    "programme_targets_available": true,
+    "overall_sample_comparison": true
+  },
+  "outputs": {
+    "requested": [
+      "docx",
+      "pdf",
+      "markdown",
+      "json"
+    ],
+    "output_type": "donor_annex"
+  },
+  "branding": {
+    "brand": "Eyekyam Risk Resolutions",
+    "contact_emails": [
+      "ashley@eyekyam.com",
+      "vidya@eyekyam.com"
+    ],
+    "client_branding_requested": true
+  },
+  "review": {
+    "data_review_required": true,
+    "programme_review_required": true,
+    "gesi_review_required": true,
+    "safeguarding_review_required": true,
+    "final_approval_required": true
+  }
+}

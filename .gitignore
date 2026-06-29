@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Testing
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build artefacts
+dist/
+
+# Private GSD planning artifacts — must never enter the public repo
+.planning/
+
+# Runtime session data — created outside the package at runtime; may contain PII
+workspace/

@@ -1,0 +1,59 @@
+{
+  "_status": "golden; populated Phase 7 reference run",
+  "_phase": 7,
+  "_description": "Golden fixture for workspace_state.json \u2014 completed equity_gap_review session",
+  "session_id": "GOLDEN-SESSION-001",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "active_workflow": "equity_gap_review",
+  "current_stage": "qa",
+  "completed_stages": [
+    "workspace_init",
+    "intake",
+    "ingest",
+    "privacy",
+    "mapping",
+    "analysis",
+    "interpretation",
+    "recommendations",
+    "output",
+    "qa"
+  ],
+  "blocked_stages": [],
+  "selected_outputs": [
+    "docx_report",
+    "markdown_report",
+    "html_dashboard"
+  ],
+  "safety_status": "clear",
+  "paths": {
+    "intake": "intake/intake.json",
+    "inputs": "inputs/",
+    "normalised": "normalised/",
+    "stage_outputs": "stage-outputs/",
+    "outputs": "outputs/",
+    "logs": "logs/",
+    "handoffs": "handoffs/"
+  },
+  "source_files": {
+    "originals": [],
+    "normalised_assets": []
+  },
+  "brand": {
+    "organisation": "Eyekyam Risk Resolutions",
+    "contact_emails": [
+      "ashley@eyekyam.com",
+      "vidya@eyekyam.com"
+    ],
+    "client_branding_requested": false
+  },
+  "human_review_required": true,
+  "output_permissions": {
+    "internal": true,
+    "client_safe": true,
+    "external": true,
+    "public": false,
+    "reason": "All outputs reviewed and cleared by QA gate"
+  },
+  "resume_hint": "Session complete \u2014 QA gate passed"
+}

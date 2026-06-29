@@ -1,0 +1,13 @@
+title = "GESI Review Suite — gitleaks config"
+
+[extend]
+useDefault = true
+
+# Path-based allowlist (NOT value/regex) of intentional SYNTHETIC PII fixtures.
+# Path-based so it can never mask a genuine secret elsewhere in the tree.
+[[allowlists]]
+description = "Synthetic PII test fixtures shipped intentionally (no real data)"
+paths = [
+  '''skills/gesi-review-suite/assets/sample-data/sensitive-data-canary\.csv''',
+  '''skills/gesi-review-suite/assets/sample-data/small-cell-demo\.csv''',
+]

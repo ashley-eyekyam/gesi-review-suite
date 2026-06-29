@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/full_review_report.schema.json",
+  "title": "Full Review Report",
+  "description": "Phase 6 unified report JSON model. Assembled by report_json_builder.py from all stage handoffs. Validated before rendering. Supports five report types with visibility-filtered findings and claims.",
+  "type": "object",
+  "required": ["report_type", "draft_marker", "report_id", "generated_at", "session_id", "metadata", "findings", "human_review", "qa"],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "enum": ["full_gesi_review", "donor_inclusion_annex", "management_brief", "proposal_evidence_pack", "data_collection_improvement_note"],
+      "description": "Canonical report type identifier controlling section inclusion and visibility filtering"
+    },
+    "draft_marker": {
+      "type": "string",
+      "const": "Draft for human review",
+      "description": "Mandatory draft marker included in every rendered output"
+    },
+    "report_id": {
+      "type": "string",
+      "description": "Unique report identifier (UUID)"
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO 8601 datetime when the report was assembled"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Workspace session identifier linking this report to its intake and stage outputs"
+    },
+    "programme_context": {
+      "type": "object",
+      "description": "Programme context from intake including project name, sector, location, and audience"
+    },
+    "executive_summary": {
+      "type": "string",
+      "description": "Executive summary synthesised from findings and context"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Report metadata including session_id, created_at, project name, and branding information"
+    },
+    "safety_review": {
+      "type": "object",
+      "description": "Summary of safety review status and any suppression actions applied"
+    },
+    "findings": {
+      "type": "array",
+      "description": "Ordered list of findings sections for the GESI review report. Blocked findings are excluded before model validation.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "visibility": {
+            "type": "string",
+            "enum": ["external-safe", "internal-only"],
+            "description": "Output visibility classification. Blocked findings are excluded from the model before validation."
+          }
+        }
+      }
+    },
+    "data_limitations": {
+      "type": "array",
+      "description": "Known data limitations and caveats for this report"
+    },
+    "safe_claims_bank": {
+      "type": "array",
+      "description": "Validated claims from the claim checking stage, filtered by report_type visibility rules"
+    },
+    "human_review_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Checklist items for human review before finalising this report"
+    },
+    "human_review": {
+      "type": "object",
+      "description": "Human review checklist and specialist review requirements"
+    },
+    "output_metadata": {
+      "type": "object",
+      "description": "Output-level metadata including title, audience, and renderer configuration"
+    },
+    "action_matrix": {
+      "type": "array",
+      "description": "Actionable recommendations matrix linked to findings, roles, and urgency"
+    },
+    "suppression_log_path": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ],
+      "description": "Filesystem path to the suppression log for this report, or null if no suppression was applied"
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this report including hard fail status and score"
+    }
+  },
+  "additionalProperties": true
+}

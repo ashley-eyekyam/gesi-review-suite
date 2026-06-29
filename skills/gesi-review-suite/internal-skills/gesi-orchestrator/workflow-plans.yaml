@@ -1,0 +1,408 @@
+status: "implemented in Phase 2 Plan 03"
+schema_version: "1.0"
+
+stage_catalog:
+  intake:
+    name: "Progressive intake and confirmation"
+    skill: "internal-skills/gesi-orchestrator/SKILL.md"
+  workspace_initialisation:
+    name: "Workspace initialisation"
+    script: "hooks/init_workspace.py"
+  ingestion:
+    name: "Ingestion and profiling"
+    skill: "internal-skills/gesi-ingest-profiler/SKILL.md"
+  privacy_guard:
+    name: "Privacy and safety guard"
+    skill: "internal-skills/gesi-privacy-guard/SKILL.md"
+  field_mapping:
+    name: "Field mapping"
+    skill: "internal-skills/gesi-field-mapper/SKILL.md"
+  indicator_mapping:
+    name: "Indicator mapping"
+    skill: "internal-skills/gesi-indicator-mapper/SKILL.md"
+  disaggregation_review:
+    name: "Disaggregation completeness review"
+    skill: "internal-skills/gesi-disagg-checker/SKILL.md"
+  equity_analysis:
+    name: "Equity analysis"
+    skill: "internal-skills/gesi-equity-analyser/SKILL.md"
+  intersection_review:
+    name: "Intersectional review"
+    skill: "internal-skills/gesi-intersection-reviewer/SKILL.md"
+  interpretation:
+    name: "Context interpretation"
+    skill: "internal-skills/gesi-context-interpreter/SKILL.md"
+  recommendations:
+    name: "Action planning"
+    skill: "internal-skills/gesi-action-planner/SKILL.md"
+  report_builder:
+    name: "Report and annex builder"
+    skill: "internal-skills/gesi-report-builder/SKILL.md"
+  deck_builder:
+    name: "Presentation deck builder"
+    skill: "internal-skills/gesi-deck-builder/SKILL.md"
+  dashboard_builder:
+    name: "Dashboard builder"
+    skill: "internal-skills/gesi-dashboard-builder/SKILL.md"
+  quality_review:
+    name: "Quality review"
+    skill: "internal-skills/gesi-quality-reviewer/SKILL.md"
+
+workflows:
+  donor_reporting_inclusion_annex:
+    name: "Donor Reporting Inclusion Annex"
+    primary_use_case: "donor_reporting_inclusion_annex"
+    stages:
+      - intake
+      - workspace_initialisation
+      - ingestion
+      - privacy_guard
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - quality_review
+    required_outputs:
+      - donor_inclusion_annex
+      - safe_tables_annex
+    optional_output_addons:
+      - technical_annex
+      - management_brief
+      - dashboard_client_safe
+    privacy_required_before:
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    final_delivery_prerequisites:
+      - quality_review_passed
+      - required_draft_artifacts_exist
+      - stage_handoffs_schema_valid
+      - human_review_warning_present
+    audience_safety_profile: "external_donor_safe"
+
+  equity_gap_review:
+    name: "Equity Gap Review for Programme Adaptation"
+    primary_use_case: "equity_gap_review"
+    stages:
+      - intake
+      - workspace_initialisation
+      - ingestion
+      - privacy_guard
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - quality_review
+    required_outputs:
+      - management_brief
+    optional_output_addons:
+      - dashboard_internal_review
+      - dashboard_client_safe
+      - safe_tables_annex
+      - technical_annex
+      - client_presentation_deck
+    privacy_required_before:
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    final_delivery_prerequisites:
+      - quality_review_passed
+      - required_draft_artifacts_exist
+      - stage_handoffs_schema_valid
+      - human_review_warning_present
+    audience_safety_profile: "internal_adaptation"
+
+  proposal_evidence_pack:
+    name: "Proposal Evidence and Impact Inclusion Pack"
+    primary_use_case: "proposal_evidence_pack"
+    stages:
+      - intake
+      - workspace_initialisation
+      - ingestion
+      - privacy_guard
+      - field_mapping
+      - indicator_mapping
+      - equity_analysis
+      - interpretation
+      - recommendations
+      - report_builder
+      - deck_builder
+      - quality_review
+    required_outputs:
+      - proposal_evidence_pack
+    optional_output_addons:
+      - client_presentation_deck
+      - safe_tables_annex
+      - technical_annex
+      - management_brief
+    privacy_required_before:
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    final_delivery_prerequisites:
+      - quality_review_passed
+      - required_draft_artifacts_exist
+      - stage_handoffs_schema_valid
+      - human_review_warning_present
+    audience_safety_profile: "proposal_external_safe"
+
+  baseline_midline_endline_review:
+    name: "Baseline, Midline, or Endline GESI Review"
+    primary_use_case: "baseline_midline_endline_review"
+    stages:
+      - intake
+      - workspace_initialisation
+      - ingestion
+      - privacy_guard
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    required_outputs:
+      - full_gesi_review
+    optional_output_addons:
+      - dashboard_client_safe
+      - dashboard_internal_review
+      - client_presentation_deck
+      - management_brief
+      - technical_annex
+      - safe_tables_annex
+    privacy_required_before:
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    final_delivery_prerequisites:
+      - quality_review_passed
+      - required_draft_artifacts_exist
+      - stage_handoffs_schema_valid
+      - human_review_warning_present
+    audience_safety_profile: "evaluation_external_safe"
+
+  data_collection_improvement_note:
+    name: "Data Collection Improvement Note"
+    primary_use_case: "data_collection_improvement_note"
+    stages:
+      - intake
+      - workspace_initialisation
+      - ingestion
+      - privacy_guard
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - recommendations
+      - report_builder
+      - quality_review
+    required_outputs:
+      - data_collection_improvement_note
+    optional_output_addons:
+      - technical_annex
+      - safe_tables_annex
+      - management_brief
+    privacy_required_before:
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    final_delivery_prerequisites:
+      - quality_review_passed
+      - required_draft_artifacts_exist
+      - stage_handoffs_schema_valid
+      - human_review_warning_present
+    audience_safety_profile: "data_quality_internal"
+
+  client_presentation_pack:
+    name: "Client Presentation Pack"
+    primary_use_case: "client_presentation_pack"
+    stages:
+      - intake
+      - workspace_initialisation
+      - ingestion
+      - privacy_guard
+      - disaggregation_review
+      - equity_analysis
+      - interpretation
+      - dashboard_builder
+      - deck_builder
+      - report_builder
+      - quality_review
+    required_outputs:
+      - client_presentation_deck
+      - dashboard_client_safe
+    optional_output_addons:
+      - management_brief
+      - dashboard_internal_review
+      - safe_tables_annex
+    privacy_required_before:
+      - field_mapping
+      - indicator_mapping
+      - disaggregation_review
+      - equity_analysis
+      - intersection_review
+      - interpretation
+      - recommendations
+      - report_builder
+      - dashboard_builder
+      - deck_builder
+      - quality_review
+    final_delivery_prerequisites:
+      - quality_review_passed
+      - required_draft_artifacts_exist
+      - stage_handoffs_schema_valid
+      - human_review_warning_present
+    audience_safety_profile: "client_safe_presentation"
+
+routing_rules:
+  primary_driver:
+    - "purpose.primary_use_case"
+    - "outputs.requested_outputs"
+  primary_use_case_map:
+    donor_reporting_inclusion_annex: donor_reporting_inclusion_annex
+    equity_gap_review: equity_gap_review
+    proposal_evidence_pack: proposal_evidence_pack
+    baseline_midline_endline_review: baseline_midline_endline_review
+    data_collection_improvement_note: data_collection_improvement_note
+    client_presentation_pack: client_presentation_pack
+  confirmation_required_before_workspace: true
+  ambiguous_routing_fallback:
+    action: "ask_one_clarifying_question"
+    after_retry: "record_unresolved_gap_and_continue_only_where_safe"
+  mixed_purpose_handling:
+    strategy: "single_primary_workflow_with_addons"
+    primary_selection_order:
+      - "explicit purpose.primary_use_case"
+      - "required output family"
+      - "audience and decision use"
+    compatible_addons_source: "workflows.<workflow_id>.optional_output_addons"
+  unsafe_output_handling:
+    scope: "output_specific"
+    safe_outputs_continue: true
+    hard_stop_only_when: "core privacy, consent, source-file, workspace, schema, or privacy-order prerequisite fails"
+
+audience_safety_filters:
+  external_facing:
+    blocked_outputs:
+      - dashboard_internal_review
+    requires_modes:
+      - external_safe
+      - client_safe
+    notes:
+      - "Direct identifiers, unsuppressed small cells, internal-only fields, and unsupported claims remain blocked."
+  donor_funder:
+    blocked_outputs: []
+    requires_modes:
+      - external_safe
+      - donor_safe
+  implementing_organisation_management:
+    blocked_outputs: []
+    requires_modes:
+      - internal_review
+      - management_safe
+  programme_team:
+    blocked_outputs: []
+    requires_modes:
+      - internal_review
+  meal_merl_team:
+    blocked_outputs: []
+    requires_modes:
+      - internal_review
+  gesi_inclusion_specialist:
+    blocked_outputs: []
+    requires_modes:
+      - internal_review
+      - specialist_review
+  safeguarding_protection_specialist:
+    blocked_outputs:
+      - dashboard_client_safe
+      - client_presentation_deck
+    requires_modes:
+      - internal_review
+      - specialist_review
+  field_team_partners:
+    blocked_outputs:
+      - dashboard_internal_review
+    requires_modes:
+      - internal_review
+      - partner_safe
+  client_commissioning_organisation:
+    blocked_outputs:
+      - dashboard_internal_review
+    requires_modes:
+      - client_safe
+  proposal_business_development_team:
+    blocked_outputs: []
+    requires_modes:
+      - proposal_safe
+      - external_safe
+  evaluation_learning_team:
+    blocked_outputs: []
+    requires_modes:
+      - evaluation_safe
+      - external_safe
+  csr_foundation_board:
+    blocked_outputs:
+      - dashboard_internal_review
+      - technical_annex
+    requires_modes:
+      - executive_safe
+      - external_safe
+  public_community_facing:
+    blocked_outputs:
+      - dashboard_internal_review
+      - technical_annex
+      - safe_tables_annex
+    requires_modes:
+      - public_safe
+    notes:
+      - "Public/community-facing materials must be generalised, aggregated, caveated, and reviewed before release."

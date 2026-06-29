@@ -1,0 +1,66 @@
+# sensitive-fields.yaml
+# Fields requiring special handling in privacy guard and mapping
+# Status: starter seed; validate against legal/ethical standards during Phase 3
+
+sensitive_field_categories:
+  highly_sensitive:
+    description: "Fields that require specialist review and must never appear in external outputs without explicit clearance"
+    fields:
+      - gbv_survivor
+      - hiv_status
+      - religion
+      - caste
+      - tribe
+    default_output: "internal_only"
+    specialist_review: true
+    handling_notes: >
+      Highly sensitive fields must be excluded from all calculated disaggregations, narrative claims,
+      and external reports unless explicitly cleared by a specialist reviewer. Suppression must be
+      applied regardless of cell size. Refer to DATA_SAFETY_GUIDE.md for required steps.
+
+  sensitive:
+    description: "Fields requiring aggregation-only outputs and careful handling in narrative claims"
+    fields:
+      - disability
+      - migration_status
+      - ethnicity
+      - household_income
+    default_output: "aggregated_only"
+    specialist_review: false
+    handling_notes: >
+      Sensitive fields may appear in disaggregated outputs at the aggregate level (counts and
+      percentages) but not with individual-level identifiers. Small cell suppression must be applied
+      before any output is generated. Narrative claims must use evidence-based language only.
+
+pii_column_patterns:
+  description: "Column name patterns that should trigger PII detection and flagging in pii_scan.py"
+  direct_identifiers:
+    - participant_name
+    - full_name
+    - first_name
+    - last_name
+    - family_name
+    - national_id
+    - passport_number
+    - id_number
+  contact_details:
+    - phone_number
+    - phone
+    - mobile
+    - email
+    - email_address
+    - contact_number
+  location_identifiers:
+    - household_gps_lat
+    - household_gps_long
+    - gps_lat
+    - gps_long
+    - latitude
+    - longitude
+    - village_exact
+    - home_address
+    - address
+  biometric:
+    - fingerprint
+    - photo_id
+    - face_image

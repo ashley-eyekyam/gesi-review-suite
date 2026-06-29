@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/intersection_review.schema.json",
+  "title": "Intersection Review",
+  "description": "Safe intersectional analysis results with visibility classifications. Created Phase 4 — enforces D-11 visibility tiers (external_safe|internal_only|blocked), D-09 stricter threshold tracking, and D-10 sensitivity matrix application.",
+  "type": "object",
+  "required": ["session_id", "dimension_pairs_checked", "intersection_findings", "suppressed_cell_count", "blocked_combinations", "sensitivity_matrix_applied", "stricter_threshold_applied", "calculation_log_path"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "dimension_pairs_checked": {
+      "type": "array",
+      "description": "List of dimension pairs analysed in this intersection review",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "intersection_findings": {
+      "type": "array",
+      "description": "Array of intersectional analysis findings with visibility classifications",
+      "items": {
+        "type": "object",
+        "required": ["dimensions", "cell_count", "visibility", "gap_severity", "is_suppressed"],
+        "properties": {
+          "dimensions": {
+            "type": "object",
+            "description": "Object keyed by dimension names with their values for this intersection cell",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "cell_count": {
+            "type": "integer",
+            "description": "Count of individuals in this intersection cell"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["external_safe", "internal_only", "blocked"],
+            "description": "Output visibility classification per D-11: external_safe (can appear in public outputs), internal_only (restricted to internal review), blocked (must not appear even in internal review)"
+          },
+          "gap_severity": {
+            "type": "string",
+            "enum": ["none", "marginal", "moderate", "severe", "not enough data"],
+            "description": "Gap severity classification per D-06"
+          },
+          "is_suppressed": {
+            "type": "boolean",
+            "description": "Whether this cell has been suppressed below reporting threshold"
+          },
+          "suppression_reason": {
+            "type": "string",
+            "description": "Reason for suppression (e.g., 'small group size', 'privacy', 'sensitive intersection')"
+          },
+          "denominator": {
+            "type": "string",
+            "description": "Inline denominator string per D-16"
+          },
+          "numerator": {
+            "type": "string",
+            "description": "Inline numerator string per D-16"
+          }
+        }
+      }
+    },
+    "suppressed_cell_count": {
+      "type": "integer",
+      "description": "Total number of cells suppressed in this intersection review"
+    },
+    "blocked_combinations": {
+      "type": "array",
+      "description": "Dimension combinations blocked entirely from output (e.g., 'caste x religion' per D-11)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensitivity_matrix_applied": {
+      "type": "boolean",
+      "description": "Whether the sensitivity matrix from sensitive-fields.yaml was applied (D-10)"
+    },
+    "stricter_threshold_applied": {
+      "type": "boolean",
+      "description": "Whether the 2x stricter threshold was applied for sensitive combinations (D-09)"
+    },
+    "calculation_log_path": {
+      "type": "string",
+      "description": "Relative path to the intersection calculation log file for audit purposes"
+    }
+  },
+  "additionalProperties": true
+}

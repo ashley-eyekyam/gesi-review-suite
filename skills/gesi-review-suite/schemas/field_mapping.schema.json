@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/field_mapping.schema.json",
+  "title": "Field Mapping",
+  "description": "Field and category mapping contract for MAP-01 through MAP-05, MAP-07, MAP-08. Tightened Phase 3 — includes D-22 through D-29 mapping fields, audit fields, mapping-source and category-status enums, and human_questions.",
+  "type": "object",
+  "required": ["session_id", "created_at", "mappings", "unmapped_fields"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp when the mapping was created"
+    },
+    "mappings": {
+      "type": "array",
+      "description": "Array of field mapping entries linking source field names to standard GESI concepts",
+      "items": {
+        "type": "object",
+        "required": [
+          "original_field_name",
+          "standard_concept",
+          "confidence_score",
+          "mapping_source",
+          "category_status",
+          "source_file",
+          "run_id"
+        ],
+        "properties": {
+          "original_field_name": {
+            "type": "string",
+            "description": "Original field name from source data (preserved per MAP-02)"
+          },
+          "standard_concept": {
+            "type": "string",
+            "description": "Standard GESI concept the field was mapped to"
+          },
+          "confidence_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Confidence score of the mapping (0-1). Sensitive-category matches forced to <=0.79 per D-25."
+          },
+          "mapping_source": {
+            "type": "string",
+            "enum": [
+              "alias",
+              "heuristic",
+              "user_confirmed",
+              "sensitive_gate",
+              "user_confirmed_consolidation"
+            ],
+            "description": "Source of the mapping decision per D-24"
+          },
+          "category_status": {
+            "type": "string",
+            "enum": ["distinct", "consolidated", "sensitive"],
+            "description": "Category value status per D-23: distinct=preserved, consolidated=user-confirmed merge, sensitive=requires caution"
+          },
+          "source_file": {
+            "type": "string",
+            "description": "Source file reference for the mapped field"
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Run identifier for this mapping session (append-only per D-24)"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When this mapping entry was created"
+          },
+          "original_value": {
+            "type": "string",
+            "description": "Original raw value preserved per D-23/D-27"
+          }
+        }
+      }
+    },
+    "unmapped_fields": {
+      "type": "array",
+      "description": "List of source field names that could not be mapped to standard GESI concepts",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_questions": {
+      "type": "array",
+      "description": "Questions requiring human confirmation before analysis proceeds (MAP-04, MAP-05)"
+    }
+  },
+  "additionalProperties": true
+}

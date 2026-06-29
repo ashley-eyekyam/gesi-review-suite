@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/data_collection_note.schema.json",
+  "title": "Data Collection Note",
+  "description": "Status: scaffolded; full constraints added in Phase 6.",
+  "type": "object",
+  "required": ["report_type", "metadata", "current_limitations", "human_review", "qa"],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "enum": ["data_collection_improvement_note"],
+      "description": "Canonical report type identifier"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Report metadata including session_id, created_at, and project information"
+    },
+    "current_limitations": {
+      "type": "array",
+      "description": "List of identified data collection limitations and gaps requiring improvement",
+      "items": {
+        "type": "object"
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "description": "Human review checklist for data collection improvement note outputs"
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this note including hard fail status and score"
+    }
+  },
+  "additionalProperties": true
+}

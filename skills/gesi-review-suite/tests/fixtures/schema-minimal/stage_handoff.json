@@ -1,0 +1,39 @@
+{
+  "handoff_metadata": {
+    "stage": "intake",
+    "created_at": "2026-06-26T00:00:00Z",
+    "version": "1.0"
+  },
+  "status": "complete",
+  "blocked": false,
+  "inputs_used": [],
+  "outputs_created": [],
+  "key_findings": [],
+  "warnings": [],
+  "hard_stops": [],
+  "missing_prerequisites": [],
+  "next_stage_recommendation": {
+    "stage": "ingestion",
+    "action": "continue",
+    "rationale": "Minimal schema fixture for Phase 2 contract validation."
+  },
+  "human_questions": [],
+  "next_stage_context": {
+    "paths": [],
+    "key_findings": [],
+    "warnings": [],
+    "unresolved_gaps": [],
+    "safety_constraints": [],
+    "allowed_output_modes": [
+      "internal"
+    ],
+    "recommendation": "Proceed to ingestion."
+  },
+  "validation": {
+    "required_files_present": true,
+    "schemas_validated": true,
+    "expected_artifacts_validated": true,
+    "validated_at": "2026-06-26T00:00:00Z",
+    "errors": []
+  }
+}

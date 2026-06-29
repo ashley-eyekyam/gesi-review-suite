@@ -1,0 +1,97 @@
+# intake/intake_ui_spec.yaml - UI behaviour specification for the GESI review intake flow.
+
+version: "1.0.0"
+phase: 2
+
+progressive_mode: true
+max_questions_per_turn: 1
+retry_limit: 1
+required_answers_block_progression: true
+confirmation_requires_full_answer_set: true
+workspace_creation_requires_confirmed_intake: true
+
+mcq_format: numbered_list
+checkbox_format: newline_separated
+routing_mode: rules_based
+safety_gate_mode: before_sensitive_questions
+completion_signal:
+  event: intake_confirmed
+  writes: intake.json
+  requires:
+    - intake_metadata.confirmed
+    - intake_metadata.confirmed_at
+    - purpose.primary_use_case
+    - audience.primary
+    - outputs.requested
+
+file_upload_prompt:
+  mode: local_filesystem
+  text: Provide local paths for source files. Files are not analysed until ingestion and privacy guard checks run.
+structured_json:
+  advanced_only: true
+  trigger: user_explicitly_provides_or_requests_completed_intake_json
+  prompt: Use a completed intake JSON only as an advanced import path; validate it and confirm the full answer set before workspace creation.
+structured_json_prompt: Use a completed intake JSON only when explicitly supplied or requested.
+
+template_prompts:
+  after_core_basics: true
+  core_basics:
+    - purpose.primary_use_case
+    - audience.primary
+    - audience.facing
+    - data_status
+    - safety.sensitive_categories_present
+    - safety.consent_status
+  categories:
+    - document_template
+    - donor_template
+    - text_template
+
+confirmation_format:
+  style: full_answer_set
+  include_sections:
+    - project
+    - purpose
+    - audience
+    - inputs
+    - data_status
+    - safety
+    - dimensions
+    - indicators
+    - comparison
+    - outputs
+    - branding
+    - review
+  require_user_confirmation: true
+  before_workspace_creation: true
+  include_workflow_and_outputs: true
+
+error_format:
+  style: concise_retry_then_gap
+  first_failure: Ask one clarification focused on the missing or invalid answer.
+  after_retry: Record an unresolved gap with question ID, field, reason, and safe_to_continue status.
+
+unresolved_gap_policy:
+  record_after_retries: 1
+  stores_to: intake_metadata.unresolved_gaps
+  required_fields:
+    - question_id
+    - field
+    - reason
+    - safe_to_continue
+    - recorded_after_retry
+  safe_continuation_only: true
+
+skip_behaviour:
+  required: block_then_one_retry_then_gap_if_safe
+  optional: allow_with_null_or_empty_value
+  never_infer_missing_sensitive_answers: true
+
+normal_mode:
+  question_order_source: intake_questions.yaml:normal_question_order
+  exclude_advanced_only: true
+
+advanced_import:
+  question_order_source: intake_questions.yaml:advanced_question_order
+  validate_against: schemas/intake.schema.json
+  requires_explicit_user_request: true

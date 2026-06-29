@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/dashboard_state.schema.json",
+  "title": "Dashboard State",
+  "description": "Phase 6 dashboard state model. Extracted from the unified report JSON by build_dashboard_state(). Contains only aggregated, suppression-safe data. Client-safe mode excludes internal-only items.",
+  "type": "object",
+  "required": ["dashboard_type", "mode", "suppression_labels", "metadata", "equity_gap_charts", "completeness_gauges", "summary_stats", "qa"],
+  "properties": {
+    "dashboard_type": {
+      "type": "string",
+      "enum": ["standalone_html"],
+      "description": "Type of dashboard output format"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["client_safe", "internal_review"],
+      "description": "Display mode controlling which data and findings are visible"
+    },
+    "suppression_labels": {
+      "type": "object",
+      "description": "Lookup table mapping suppression label keys to their human-readable display strings",
+      "required": ["privacy", "small group size", "internal review only", "insufficient data", "sensitive intersection"],
+      "properties": {
+        "privacy": {
+          "type": "string",
+          "description": "Display string for privacy suppression"
+        },
+        "small group size": {
+          "type": "string",
+          "description": "Display string for small group size suppression"
+        },
+        "internal review only": {
+          "type": "string",
+          "description": "Display string for internal review only suppression"
+        },
+        "insufficient data": {
+          "type": "string",
+          "description": "Display string for insufficient data suppression"
+        },
+        "sensitive intersection": {
+          "type": "string",
+          "description": "Display string for sensitive intersection suppression"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Dashboard metadata including session info, draft marker, caveats, and safety panel text",
+      "properties": {
+        "draft_marker": {
+          "type": "string",
+          "const": "Draft for human review",
+          "description": "Mandatory draft marker displayed on the dashboard"
+        },
+        "caveats": {
+          "type": "array",
+          "description": "List of caveat strings for the dashboard"
+        },
+        "methods": {
+          "type": "string",
+          "description": "Methodology summary displayed on the dashboard"
+        },
+        "safety_panel": {
+          "type": "string",
+          "description": "Safety panel text displayed on the dashboard"
+        }
+      }
+    },
+    "equity_gap_charts": {
+      "type": "array",
+      "description": "Equity gap chart data for dashboard display. Internal-only items excluded in client-safe mode.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "description": "GESI dimension (e.g. sex, age, disability)"
+          },
+          "indicator": {
+            "type": "string",
+            "description": "Indicator being measured (e.g. attendance, completion)"
+          },
+          "gap_severity": {
+            "type": "string",
+            "enum": ["none", "marginal", "moderate", "severe", "not enough data"],
+            "description": "Severity tier for the equity gap"
+          },
+          "chart_data": {
+            "type": "object",
+            "description": "Chart data for rendering",
+            "properties": {
+              "labels": {
+                "type": "array",
+                "description": "Category labels for the chart"
+              },
+              "values": {
+                "type": "array",
+                "description": "Parity ratio values (never raw counts)"
+              },
+              "suppressed": {
+                "type": "array",
+                "items": { "type": "boolean" },
+                "description": "Whether each data point is suppressed"
+              }
+            }
+          }
+        }
+      }
+    },
+    "completeness_gauges": {
+      "type": "array",
+      "description": "Completeness gauge data for each disaggregation dimension",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "description": "GESI dimension"
+          },
+          "score": {
+            "type": "number",
+            "description": "Completeness score (0.0 to 1.0)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Completeness status label"
+          }
+        }
+      }
+    },
+    "safe_intersection_summary": {
+      "type": "array",
+      "description": "Safe intersection summary for dashboard display"
+    },
+    "summary_stats": {
+      "type": "object",
+      "description": "Aggregated summary statistics for the dashboard overview",
+      "properties": {
+        "total_participants": {
+          "type": "integer",
+          "description": "Total participants from intake or equity analysis"
+        },
+        "dimensions_reportable": {
+          "type": "integer",
+          "description": "Number of dimensions meeting completeness threshold"
+        },
+        "findings_count": {
+          "type": "integer",
+          "description": "Total number of findings"
+        },
+        "blocked_findings_count": {
+          "type": "integer",
+          "description": "Number of findings blocked for safety reasons"
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this dashboard including safety check status",
+      "properties": {
+        "draft_marker_verified": {
+          "type": "boolean",
+          "description": "Whether the draft marker was verified as present"
+        },
+        "suppression_labels_present": {
+          "type": "boolean",
+          "description": "Whether all five suppression labels are present"
+        },
+        "no_raw_data": {
+          "type": "boolean",
+          "description": "Whether the embedded data contains no raw personal data fields"
+        },
+        "status": {
+          "type": "string",
+          "description": "QA status for this dashboard"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

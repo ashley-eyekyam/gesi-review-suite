@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/file_manifest.schema.json",
+  "title": "File Manifest",
+  "description": "Ingestion file manifest — each entry tracks fingerprint, source, status, OCR/failure, normalised-path, paste, and dedupe metadata per the Phase 3 ingestion contract (D-14, D-16, D-18, D-19, D-30, D-32, D-33).",
+  "type": "object",
+  "required": ["session_id", "created_at", "files"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the file manifest was created"
+    },
+    "files": {
+      "type": "array",
+      "description": "Array of file entries describing each ingested input file with path, type, status, fingerprint, and extraction metadata",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "original_path", "workspace_path", "status"],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "description": "Unique identifier for this source file or pasted input within the session"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": ["file", "pasted"],
+            "description": "Whether the entry originated from a file upload or chat-pasted content"
+          },
+          "original_path": {
+            "type": "string",
+            "description": "Original source file path as provided by the orchestrator (file source_type) or pasted input reference"
+          },
+          "workspace_path": {
+            "type": "string",
+            "description": "Canonical path to the file copy inside workspace/<session_id>/inputs/"
+          },
+          "normalised_path": {
+            "type": "string",
+            "description": "Path to the normalised/copy of the file under workspace/<session_id>/normalised/ (if applicable)"
+          },
+          "format": {
+            "type": "string",
+            "description": "Detected file format extension (e.g. .csv, .pdf, .docx)"
+          },
+          "mime_type": {
+            "type": "string",
+            "description": "Detected MIME type of the source file"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "File size in bytes"
+          },
+          "modified_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of the source file's last modification time at time of ingestion"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hex digest of file content for deduplication and integrity verification"
+          },
+          "sha256_of_content": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hex digest of pasted content (for source_type: pasted entries)"
+          },
+          "dedupe_flag": {
+            "type": "boolean",
+            "description": "True when an identical SHA-256 was already ingested in this session; downstream analysis should not double-count"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["accepted", "partial", "failed", "unsupported", "missing"],
+            "description": "Ingestion outcome status"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Human-readable reason when status is failed, unsupported, or missing (e.g. 'password-protected', 'corrupted file', 'OCR needed')"
+          },
+          "ocr_needed": {
+            "type": "boolean",
+            "description": "True when the file appears to be a scanned/image-only PDF requiring OCR for text extraction"
+          },
+          "extraction_method": {
+            "type": "string",
+            "description": "Name of the extraction method used (e.g. 'pypdf', 'pdfplumber', 'python-docx')"
+          },
+          "extraction_warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of extraction warnings or caveats (e.g. 'sparse text extraction', 'table detection uncertain')"
+          },
+          "paste_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Chat message index for source_type: pasted entries; sequential order within the session"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp when this file entry was ingested"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

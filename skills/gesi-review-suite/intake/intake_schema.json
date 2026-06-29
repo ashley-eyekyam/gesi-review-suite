@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.eyekyam.local/gesi-review-suite/intake.schema.json",
+  "title": "GESI Review Suite Intake",
+  "description": "Phase 2 master intake contract for progressive and advanced-import intake before workspace creation.",
+  "type": "object",
+  "required": [
+    "intake_metadata",
+    "project",
+    "purpose",
+    "audience",
+    "inputs",
+    "data_status",
+    "safety",
+    "dimensions",
+    "indicators",
+    "comparison",
+    "outputs",
+    "branding",
+    "review"
+  ],
+  "properties": {
+    "intake_metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "intake_version": { "type": "string" },
+        "created_by_skill": { "type": "string", "const": "gesi-orchestrator" },
+        "created_at": { "type": "string" },
+        "language": { "type": "string" },
+        "geography_scope": { "type": "string" },
+        "source_mode": { "type": "string", "enum": ["progressive", "advanced_json_import"] },
+        "advanced_import": { "type": "boolean" },
+        "confirmed": { "type": "boolean" },
+        "confirmed_at": { "type": "string" },
+        "unresolved_gaps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/unresolved_gap" }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "project_name": { "type": "string" },
+        "organisation_name": { "type": "string" },
+        "implementing_partners": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sector": { "type": "string" },
+        "country_or_region": { "type": "string" },
+        "geography_level": { "type": "string" },
+        "reporting_period_start": { "type": "string" },
+        "reporting_period_end": { "type": "string" },
+        "donor": { "type": "string" },
+        "programme_stage": { "type": "string" }
+      }
+    },
+    "purpose": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "primary_use_case": { "$ref": "#/$defs/use_case" },
+        "decision_use": { "type": "string" },
+        "urgency": { "type": "string" }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "primary": { "$ref": "#/$defs/audience" },
+        "secondary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/audience" },
+          "uniqueItems": true
+        },
+        "facing": { "$ref": "#/$defs/facing_mode" }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "source_files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/intake_file" }
+        },
+        "template_files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/intake_file" }
+        },
+        "file_manifest_path": { "type": "string" },
+        "has_dataset": { "type": "boolean" },
+        "has_report": { "type": "boolean" },
+        "has_data_dictionary": { "type": "boolean" },
+        "has_donor_template": { "type": "boolean" },
+        "has_images": { "type": "boolean" },
+        "has_presentation": { "type": "boolean" },
+        "has_pdf": { "type": "boolean" },
+        "has_narrative_context": { "type": "boolean" }
+      }
+    },
+    "data_status": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "raw_or_cleaned": {
+          "type": "string",
+          "enum": ["raw", "partly_cleaned", "cleaned", "unknown"]
+        },
+        "unique_id_available": { "$ref": "#/$defs/availability" },
+        "denominators_available": { "$ref": "#/$defs/availability" },
+        "baseline_available": { "$ref": "#/$defs/availability" },
+        "targets_available": { "$ref": "#/$defs/availability" },
+        "previous_period_available": { "$ref": "#/$defs/availability" }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "personal_identifiers_present": {
+          "type": "string",
+          "enum": ["yes", "no", "unknown"]
+        },
+        "sensitive_categories_present": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sensitive_category" },
+          "uniqueItems": true
+        },
+        "consent_status": { "$ref": "#/$defs/consent_status" },
+        "external_reporting_restrictions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "small_cell_threshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "specialist_review_required": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "requested": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dimension" },
+          "uniqueItems": true
+        },
+        "mandatory_defaults": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dimension" },
+          "uniqueItems": true
+        },
+        "restricted_dimensions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dimension" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "indicators": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "user_supplied": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "auto_detect": { "type": "boolean" },
+        "indicator_types_requested": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "basis": { "$ref": "#/$defs/comparison_basis" },
+        "target_population_available": { "type": "boolean" },
+        "programme_targets_available": { "type": "boolean" },
+        "overall_sample_comparison": { "type": "boolean" }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "requested": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/output_type" },
+          "uniqueItems": true
+        },
+        "output_type": { "$ref": "#/$defs/use_case" },
+        "docx": { "type": "boolean" },
+        "pdf": { "type": "boolean" },
+        "pptx": { "type": "boolean" },
+        "dashboard_html": { "type": "boolean" },
+        "markdown": { "type": "boolean" },
+        "json": { "type": "boolean" }
+      }
+    },
+    "branding": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "brand": { "type": "string" },
+        "contact_emails": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "client_branding_requested": { "type": "boolean" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "data_review_required": { "type": "boolean" },
+        "programme_review_required": { "type": "boolean" },
+        "gesi_review_required": { "type": "boolean" },
+        "safeguarding_review_required": { "type": "boolean" },
+        "final_approval_required": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "use_case": {
+      "type": "string",
+      "enum": [
+        "donor_annex",
+        "equity_gap_review",
+        "proposal_evidence_pack",
+        "baseline_midline_endline_review",
+        "data_collection_improvement_note",
+        "client_presentation"
+      ]
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "donor_funder",
+        "implementing_organisation_management",
+        "programme_team",
+        "meal_mel_merl_team",
+        "gesi_inclusion_specialist",
+        "safeguarding_protection_specialist",
+        "field_team_partners",
+        "client_commissioning_organisation",
+        "proposal_business_development_team",
+        "evaluation_learning_team",
+        "csr_foundation_board",
+        "public_community_facing"
+      ]
+    },
+    "facing_mode": {
+      "type": "string",
+      "enum": ["internal", "external_limited", "public"]
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["yes", "no", "partial", "unknown"]
+    },
+    "consent_status": {
+      "type": "string",
+      "enum": [
+        "documented",
+        "documented_for_external_aggregate_reporting",
+        "internal_analysis_only",
+        "unknown",
+        "not_obtained"
+      ]
+    },
+    "sensitive_category": {
+      "type": "string",
+      "enum": [
+        "no_sensitive_categories_known",
+        "personal_identifiers_present",
+        "disability",
+        "sex_or_gender",
+        "age",
+        "location",
+        "poverty_or_vulnerability",
+        "migration_or_displacement",
+        "caste_tribe_ethnicity_race",
+        "ethnicity",
+        "religion_or_language_minority",
+        "household_type",
+        "livelihood_group",
+        "other_sensitive_category"
+      ]
+    },
+    "dimension": {
+      "type": "string",
+      "enum": [
+        "sex_or_gender",
+        "age",
+        "disability",
+        "location",
+        "poverty_or_vulnerability",
+        "migration_or_displacement",
+        "caste_tribe_ethnicity_race",
+        "religion_or_language_minority",
+        "household_type",
+        "livelihood_group",
+        "other"
+      ]
+    },
+    "comparison_basis": {
+      "type": "string",
+      "enum": [
+        "baseline",
+        "previous_period",
+        "programme_targets",
+        "target_population",
+        "overall_sample",
+        "none_available"
+      ]
+    },
+    "output_type": {
+      "type": "string",
+      "enum": [
+        "docx",
+        "pdf",
+        "markdown",
+        "json",
+        "pptx",
+        "dashboard_html",
+        "safe_tables_annex",
+        "suppression_log",
+        "safe_claim_bank",
+        "action_matrix",
+        "data_limitations_note",
+        "human_review_checklist"
+      ]
+    },
+    "intake_file": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "path": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "dataset",
+            "report",
+            "data_dictionary",
+            "narrative_context",
+            "survey_tool",
+            "image",
+            "presentation",
+            "pdf",
+            "document_template",
+            "donor_template",
+            "text_template",
+            "completed_intake_json"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "csv",
+            "xlsx",
+            "xls",
+            "ods",
+            "json",
+            "docx",
+            "pdf",
+            "pptx",
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "txt",
+            "md"
+          ]
+        },
+        "provided": { "type": "boolean" },
+        "advanced_only": { "type": "boolean" }
+      }
+    },
+    "unresolved_gap": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "question_id": { "type": "string" },
+        "field": { "type": "string" },
+        "reason": { "type": "string" },
+        "safe_to_continue": { "type": "boolean" },
+        "recorded_after_retry": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "additionalProperties": true
+}

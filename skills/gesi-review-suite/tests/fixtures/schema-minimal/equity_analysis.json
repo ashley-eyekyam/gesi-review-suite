@@ -1,0 +1,9 @@
+{
+  "session_id": "test-session-001",
+  "groups": [],
+  "equity_gaps": [],
+  "calculation_log_path": "",
+  "suppression_applied": false,
+  "analysis_warnings": [],
+  "skipped_dimensions": []
+}

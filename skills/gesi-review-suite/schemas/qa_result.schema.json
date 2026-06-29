@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/qa_result.schema.json",
+  "title": "QA Result",
+  "description": "Phase 7 QA result from qa_runner.py — delivery-blocking gate for GESI Review Suite outputs.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "created_at",
+    "overall_status",
+    "hard_fails",
+    "soft_fails",
+    "scores",
+    "delivery_blocked",
+    "qa_timestamp"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this QA result was generated"
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["pass", "soft_fail", "hard_fail"],
+      "description": "Overall QA result: pass, soft_fail (warnings only), or hard_fail (delivery blocked)"
+    },
+    "hard_fails": {
+      "type": "array",
+      "description": "List of hard-fail conditions found during QA that must be resolved before delivery",
+      "items": {
+        "type": "object",
+        "required": ["check_name", "passed", "detail", "severity"],
+        "properties": {
+          "check_name": {
+            "type": "string",
+            "description": "Name of the check that failed"
+          },
+          "passed": {
+            "type": "boolean",
+            "const": false
+          },
+          "detail": {
+            "type": "string",
+            "description": "Human-readable description of the failure"
+          },
+          "severity": {
+            "type": "string",
+            "const": "hard_fail"
+          },
+          "matches": {
+            "type": "array",
+            "description": "List of match objects with category and count keys",
+            "items": {
+              "type": "object",
+              "required": ["category", "count"],
+              "properties": {
+                "category": { "type": "string" },
+                "count": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "soft_fails": {
+      "type": "array",
+      "description": "List of soft-fail conditions (warnings) found during QA",
+      "items": {
+        "type": "object",
+        "required": ["check_name", "passed", "detail", "severity"],
+        "properties": {
+          "check_name": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean",
+            "const": false
+          },
+          "detail": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "const": "soft_fail"
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "description": "Dimension-level QA scores — keys are dimension names, values are ratios 0.0-1.0 or null",
+      "additionalProperties": {
+        "type": ["number", "null"]
+      }
+    },
+    "delivery_blocked": {
+      "type": "boolean",
+      "description": "True when any hard_fail is present — delivery must not proceed"
+    },
+    "qa_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 timestamp when QA was run"
+    }
+  },
+  "additionalProperties": true
+}

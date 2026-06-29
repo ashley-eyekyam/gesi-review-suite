@@ -1,0 +1,109 @@
+{
+  "handoff_metadata": {
+    "stage": "privacy_guard",
+    "created_at": "2026-06-26T00:05:00Z",
+    "version": "1.0",
+    "session_id": "test-session-001",
+    "schema_version": "2020-12"
+  },
+  "status": "blocked",
+  "blocked": true,
+  "inputs_used": [
+    {
+      "path": "normalised/source_manifest.json",
+      "description": "Input file manifest",
+      "required": true
+    }
+  ],
+  "outputs_created": [
+    {
+      "path": "stage-outputs/privacy/privacy_scan.json",
+      "description": "Privacy scan with blocking findings",
+      "schema": "schemas/privacy_scan.schema.json",
+      "validated": true
+    }
+  ],
+  "key_findings": [
+    {
+      "finding": "Direct identifiers were detected in a candidate external output.",
+      "evidence_path": "stage-outputs/privacy/privacy_scan.json",
+      "confidence": "high"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "external_output_blocked",
+      "severity": "high",
+      "message": "External output cannot proceed until identifiers are removed.",
+      "stage": "privacy_guard"
+    }
+  ],
+  "hard_stops": [
+    {
+      "code": "pii_external_output",
+      "severity": "critical",
+      "message": "Direct identifiers are present in external-facing material.",
+      "blocks": [
+        "report_generation",
+        "dashboard_generation",
+        "deck_generation"
+      ],
+      "next_user_action": "Remove direct identifiers from the source output or approve internal-only handling after human privacy review."
+    }
+  ],
+  "missing_prerequisites": [
+    {
+      "code": "privacy_clearance",
+      "description": "Privacy clearance is required before downstream external outputs.",
+      "required_for": "external_outputs",
+      "next_user_action": "Provide a redacted source file or confirm that only internal draft outputs may be produced."
+    }
+  ],
+  "next_stage_recommendation": {
+    "stage": "privacy_guard",
+    "action": "block",
+    "rationale": "Privacy hard stop prevents safe downstream output generation."
+  },
+  "human_questions": [
+    {
+      "question": "Can the direct identifiers be removed before continuing?",
+      "required": true,
+      "severity": "high",
+      "blocks_until_answered": true
+    }
+  ],
+  "next_stage_context": {
+    "paths": [
+      "stage-outputs/privacy/privacy_scan.json"
+    ],
+    "key_findings": [
+      "Direct identifiers were detected in external-facing material."
+    ],
+    "warnings": [
+      "External outputs are blocked until privacy clearance is complete."
+    ],
+    "unresolved_gaps": [
+      "No redacted replacement file has been provided."
+    ],
+    "safety_constraints": [
+      "Do not produce external outputs while direct identifiers remain present.",
+      "Do not copy raw personal data into handoff files."
+    ],
+    "allowed_output_modes": [
+      "internal"
+    ],
+    "recommendation": "Stop downstream external output work and request a redacted file or explicit internal-only direction."
+  },
+  "validation": {
+    "required_files_present": true,
+    "schemas_validated": true,
+    "expected_artifacts_validated": false,
+    "validated_at": "2026-06-26T00:05:00Z",
+    "errors": [
+      {
+        "code": "privacy_clearance_missing",
+        "message": "External output privacy clearance is missing."
+      }
+    ]
+  }
+}

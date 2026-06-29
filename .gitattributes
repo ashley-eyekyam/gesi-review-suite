@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Binary OOXML starter assets (present in the frozen payload)
+*.docx binary
+*.xlsx binary
+*.pptx binary
+
+# Defensive forward-looking markers (harmless even though absent today)
+*.png  binary
+*.pdf  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary

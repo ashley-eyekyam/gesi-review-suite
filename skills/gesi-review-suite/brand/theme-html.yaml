@@ -1,0 +1,17 @@
+# theme-html.yaml
+# Maps brand.yaml values to CSS custom properties and class names for standalone HTML dashboard output.
+# Status: Phase 6 implementation
+
+css_primary: "#0F766E"
+css_secondary: "#164E63"
+css_accent: "#F59E0B"
+css_neutral_dark: "#111827"
+css_neutral_mid: "#4B5563"
+css_neutral_light: "#F3F4F6"
+css_white: "#FFFFFF"
+heading_font: "'Noto Sans', sans-serif"
+body_font: "'Noto Sans', sans-serif"
+table_class: "gesi-data-table"
+chart_class: "gesi-chart-container"
+max_content_width_px: 1200
+responsive_breakpoint_px: 768

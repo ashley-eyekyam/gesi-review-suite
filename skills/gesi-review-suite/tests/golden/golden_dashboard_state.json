@@ -1,0 +1,43 @@
+{
+  "_status": "golden; populated Phase 7 reference run",
+  "_phase": 7,
+  "_description": "Golden fixture for dashboard_state.json \u2014 client-safe dashboard state",
+  "session_id": "GOLDEN-SESSION-001",
+  "client_safe_data": {
+    "dimension_summaries": [
+      {
+        "dimension": "sex",
+        "visibility": "external-safe",
+        "category_counts": {
+          "female": 44,
+          "male": 41
+        },
+        "participation_rate_female": 0.52,
+        "participation_rate_male": 0.48,
+        "parity_ratio": 0.92
+      }
+    ],
+    "suppression_events": [
+      {
+        "dimension": "disability",
+        "suppression_label": "small group size",
+        "suppressed_count": 3,
+        "note": "Remote_District disability=yes count below 5 \u2014 suppressed per privacy policy"
+      }
+    ],
+    "caveats": [
+      "Data covers single programme cycle",
+      "Small cell suppression applied to disability intersection"
+    ],
+    "methods_text": "GESI analysis applied complementary suppression (n<5 threshold) per Eyekyam privacy policy. Parity ratios calculated as min(category_rate / reference_category_rate, 1.0)."
+  },
+  "suppression_log": [
+    {
+      "dimension": "disability",
+      "location": "Remote_District",
+      "value": 3,
+      "label": "small group size",
+      "reason": "n<5 complementary suppression threshold"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+# intake/intake_questions.yaml - Progressive intake question bank for GESI review sessions.
+#
+# Phase 2 contract. The orchestrator presents normal questions one at a time,
+# branching from these IDs and writing answers to the stores_to paths below.
+
+version: "1.0.0"
+phase: 2
+default_mode: progressive
+normal_question_order:
+  - Q-PURPOSE-PRIMARY
+  - Q-AUDIENCE-PRIMARY
+  - Q-AUDIENCE-SECONDARY
+  - Q-AUDIENCE-FACING
+  - Q-DATA-STATUS
+  - Q-SAFETY-SENSITIVE
+  - Q-SAFETY-CONSENT
+  - Q-DIMENSIONS
+  - Q-INDICATORS
+  - Q-COMPARISON
+  - Q-OUTPUTS
+  - Q-FILES-SOURCES
+  - Q-FILES-TEMPLATES
+  - Q-REVIEW-REQUIREMENTS
+advanced_question_order:
+  - Q-ADVANCED-INTAKE-JSON
+
+questions:
+  - id: Q-PURPOSE-PRIMARY
+    section: purpose
+    text: What is the primary purpose of this GESI review?
+    type: mcq
+    stores_to: purpose.primary_use_case
+    required: true
+    options:
+      - donor_annex
+      - equity_gap_review
+      - proposal_evidence_pack
+      - baseline_midline_endline_review
+      - data_collection_improvement_note
+      - client_presentation
+    validation:
+      - VR-REQUIRED-CORE
+      - VR-ENUM-USE-CASE
+    routing:
+      next: Q-AUDIENCE-PRIMARY
+    safety_notes: Primary use case drives workflow routing but does not bypass privacy gates.
+    phase: 2
+
+  - id: Q-AUDIENCE-PRIMARY
+    section: audience
+    text: Who is the primary audience for the output?
+    type: mcq
+    stores_to: audience.primary
+    required: true
+    options:
+      - donor_funder
+      - implementing_organisation_management
+      - programme_team
+      - meal_mel_merl_team
+      - gesi_inclusion_specialist
+      - safeguarding_protection_specialist
+      - field_team_partners
+      - client_commissioning_organisation
+      - proposal_business_development_team
+      - evaluation_learning_team
+      - csr_foundation_board
+      - public_community_facing
+    validation:
+      - VR-REQUIRED-CORE
+      - VR-OUTPUT-REQUIRES-AUDIENCE
+    routing:
+      next: Q-AUDIENCE-SECONDARY
+    safety_notes: Audience affects output safety filters and external disclosure restrictions.
+    phase: 2
+
+  - id: Q-AUDIENCE-SECONDARY
+    section: audience
+    text: Which secondary audiences, if any, should the outputs consider?
+    type: checkbox
+    stores_to: audience.secondary
+    required: false
+    options:
+      - donor_funder
+      - implementing_organisation_management
+      - programme_team
+      - meal_mel_merl_team
+      - gesi_inclusion_specialist
+      - safeguarding_protection_specialist
+      - field_team_partners
+      - client_commissioning_organisation
+      - proposal_business_development_team
+      - evaluation_learning_team
+      - csr_foundation_board
+      - public_community_facing
+    validation:
+      - VR-OUTPUT-REQUIRES-AUDIENCE
+    routing:
+      next: Q-AUDIENCE-FACING
+    safety_notes: Secondary audiences must not widen disclosure beyond safe output modes.
+    phase: 2
+
+  - id: Q-AUDIENCE-FACING
+    section: audience
+    text: Will any output be internal, externally shared with a limited audience, or public/community-facing?
+    type: mcq
+    stores_to: audience.facing
+    required: true
+    options:
+      - internal
+      - external_limited
+      - public
+    validation:
+      - VR-REQUIRED-CORE
+    routing:
+      next: Q-DATA-STATUS
+    safety_notes: Public and external-limited outputs require stricter safety review.
+    phase: 2
+
+  - id: Q-DATA-STATUS
+    section: data_status
+    text: What is the current status of the evidence and comparison data?
+    type: checkbox
+    stores_to: data_status
+    required: true
+    options:
+      - raw_data
+      - partly_cleaned
+      - cleaned
+      - denominators_available
+      - denominators_partial
+      - baseline_available
+      - targets_available
+      - previous_period_available
+      - data_dictionary_available
+    validation:
+      - VR-REQUIRED-CORE
+    routing:
+      next: Q-SAFETY-SENSITIVE
+    safety_notes: Missing denominators or comparison data must become limitations, not inferred facts.
+    phase: 2
+
+  - id: Q-SAFETY-SENSITIVE
+    section: safety
+    text: Do the inputs include personal identifiers or sensitive categories?
+    type: checkbox
+    stores_to: safety.sensitive_categories_present
+    required: true
+    options:
+      - no_sensitive_categories_known
+      - personal_identifiers_present
+      - disability
+      - sex_or_gender
+      - age
+      - location
+      - poverty_or_vulnerability
+      - migration_or_displacement
+      - caste_tribe_ethnicity_race
+      - religion_or_language_minority
+      - household_type
+      - livelihood_group
+      - other_sensitive_category
+    validation:
+      - VR-REQUIRED-CORE
+      - VR-SENSITIVE-CONSENT-CHECK
+    routing:
+      next: Q-SAFETY-CONSENT
+    safety_notes: Do not infer sensitive attributes; only use voluntarily collected documented fields.
+    phase: 2
+
+  - id: Q-SAFETY-CONSENT
+    section: safety
+    text: What consent or permission status applies to analysis and reporting?
+    type: mcq
+    stores_to: safety.consent_status
+    required: true
+    options:
+      - documented
+      - documented_for_external_aggregate_reporting
+      - internal_analysis_only
+      - unknown
+      - not_obtained
+    validation:
+      - VR-REQUIRED-CORE
+      - VR-SENSITIVE-CONSENT-CHECK
+    routing:
+      next: Q-DIMENSIONS
+    safety_notes: Unknown or absent consent may block external outputs and require specialist review.
+    phase: 2
+
+  - id: Q-DIMENSIONS
+    section: dimensions
+    text: Which disaggregation dimensions should be reviewed if the data allows?
+    type: checkbox
+    stores_to: dimensions.requested
+    required: true
+    options:
+      - sex_or_gender
+      - age
+      - disability
+      - location
+      - poverty_or_vulnerability
+      - migration_or_displacement
+      - caste_tribe_ethnicity_race
+      - religion_or_language_minority
+      - household_type
+      - livelihood_group
+      - other
+    validation:
+      - VR-REQUIRED-CORE
+    routing:
+      next: Q-INDICATORS
+    safety_notes: Restricted dimensions must be reviewed for consent, small cells, and public-output risk.
+    phase: 2
+
+  - id: Q-INDICATORS
+    section: indicators
+    text: Which indicators or result areas should the review prioritise?
+    type: free_text
+    stores_to: indicators.user_supplied
+    required: false
+    max_words: 120
+    validation:
+      - VR-ONE-RETRY-TO-GAP
+    routing:
+      next: Q-COMPARISON
+    safety_notes: Vague indicator answers become unresolved gaps after one clarification retry.
+    phase: 2
+
+  - id: Q-COMPARISON
+    section: comparison
+    text: What comparison basis should the analysis use where data allows?
+    type: mcq
+    stores_to: comparison.basis
+    required: true
+    options:
+      - baseline
+      - previous_period
+      - programme_targets
+      - target_population
+      - overall_sample
+      - none_available
+    validation:
+      - VR-REQUIRED-CORE
+    routing:
+      next: Q-OUTPUTS
+    safety_notes: Missing comparison data must be reported as a limitation.
+    phase: 2
+
+  - id: Q-OUTPUTS
+    section: outputs
+    text: Which outputs should the suite prepare after safe analysis?
+    type: checkbox
+    stores_to: outputs.requested
+    required: true
+    options:
+      - docx
+      - pdf
+      - markdown
+      - json
+      - pptx
+      - dashboard_html
+      - safe_tables_annex
+      - suppression_log
+      - safe_claim_bank
+      - action_matrix
+      - data_limitations_note
+      - human_review_checklist
+    validation:
+      - VR-REQUIRED-CORE
+      - VR-OUTPUT-REQUIRES-AUDIENCE
+    routing:
+      next: Q-FILES-SOURCES
+    safety_notes: Unsafe outputs should be blocked individually where possible.
+    phase: 2
+
+  - id: Q-FILES-SOURCES
+    section: inputs
+    text: Upload source datasets, reports, survey tools, PDFs, images, presentations, or narrative files for the review.
+    type: file_upload
+    stores_to: inputs.source_files
+    required: true
+    accepted_formats:
+      - csv
+      - xlsx
+      - xls
+      - ods
+      - json
+      - docx
+      - pdf
+      - pptx
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - txt
+      - md
+    validation:
+      - VR-REQUIRED-CORE
+      - VR-FILE-TYPE-SUPPORTED
+    routing:
+      next: Q-FILES-TEMPLATES
+    safety_notes: Source files are untrusted until ingestion and privacy guard validation.
+    phase: 2
+
+  - id: Q-FILES-TEMPLATES
+    section: inputs
+    text: Optionally upload document templates, donor templates, or style guidance after core intake basics.
+    type: file_upload
+    stores_to: inputs.template_files
+    required: false
+    offered_after_core_basics: true
+    accepted_categories:
+      - document_template
+      - donor_template
+      - text_template
+    accepted_formats:
+      - docx
+      - pdf
+      - pptx
+      - md
+      - txt
+      - json
+    validation:
+      - VR-FILE-TYPE-SUPPORTED
+    routing:
+      next: Q-REVIEW-REQUIREMENTS
+    safety_notes: Templates may shape format only; they must not remove safety notes or caveats.
+    phase: 2
+
+  - id: Q-ADVANCED-INTAKE-JSON
+    section: inputs
+    text: "Advanced import only: provide a completed intake JSON file when explicitly supplied or requested."
+    type: structured_json
+    stores_to: inputs.template_files
+    required: false
+    advanced_only: true
+    accepted_categories:
+      - completed_intake_json
+    accepted_formats:
+      - json
+    validation:
+      - VR-ADVANCED-JSON-EXPLICIT
+      - VR-FILE-TYPE-SUPPORTED
+    routing:
+      next: Q-REVIEW-REQUIREMENTS
+    safety_notes: Imported JSON must validate against schemas/intake.schema.json and still be confirmed before workspace creation.
+    phase: 2
+
+  - id: Q-REVIEW-REQUIREMENTS
+    section: review
+    text: Which human review checks are required before delivery?
+    type: checkbox
+    stores_to: review
+    required: true
+    options:
+      - data_review_required
+      - programme_review_required
+      - gesi_review_required
+      - safeguarding_review_required
+      - final_approval_required
+    validation:
+      - VR-REQUIRED-CORE
+    routing:
+      next: confirmation
+    safety_notes: Final approval and human review warnings are mandatory for generated outputs.
+    phase: 2

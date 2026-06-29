@@ -1,0 +1,56 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Assert collected test count == 531 (drift guard)
+        run: |
+          pytest skills/gesi-review-suite/tests/ --collect-only -q 2>/dev/null \
+            | grep -q "531 tests collected" \
+            || { echo "::error::collected test count drifted from 531"; exit 1; }
+
+      - name: Run the suite (530 passed / 1 skipped => exit 0)
+        run: pytest skills/gesi-review-suite/tests/
+
+      - name: Single-skill exposure guard (1 + 14 = 15)
+        run: python .github/scripts/check_single_skill.py
+
+      - name: Package check — clean run (assert exit <= 1)
+        run: |
+          set +e
+          python skills/gesi-review-suite/scripts/zip_package_check.py skills/gesi-review-suite/
+          rc=$?
+          set -e
+          [ "$rc" -le 1 ] || { echo "::error::clean package check hard-failed (exit $rc)"; exit 1; }
+          echo "clean package check exit $rc (<= 1 as expected)"
+
+      - name: Package check — planted-PII negative test (assert exit 2)
+        run: |
+          PROBE="skills/gesi-review-suite/workspace/__pii_probe_session"
+          mkdir -p "$PROBE/intake"
+          printf '{"name":"Jane Doe","email":"jane.doe@example.org","phone":"+44 7700 900123"}\n' > "$PROBE/intake/intake.json"
+          set +e
+          python skills/gesi-review-suite/scripts/zip_package_check.py skills/gesi-review-suite/
+          rc=$?
+          set -e
+          rm -rf "$PROBE"
+          [ "$rc" -eq 2 ] || { echo "::error::PII hard-fail not triggered (exit $rc, expected 2)"; exit 1; }
+          echo "PII hard-fail correctly produced exit 2"
+
+      - name: Always clean up the PII probe
+        if: always()
+        run: rm -rf skills/gesi-review-suite/workspace/__pii_probe_session

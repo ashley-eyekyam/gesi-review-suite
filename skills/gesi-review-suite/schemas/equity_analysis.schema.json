@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/equity_analysis.schema.json",
+  "title": "Equity Analysis",
+  "description": "Equity analysis results with deterministic parity ratios, gap severity classification, and inline denominators. Tightened Phase 4 — enforces D-06 gap severity enum, D-16 inline denominators, and D-08 skipped dimensions.",
+  "type": "object",
+  "required": ["session_id", "groups", "equity_gaps", "calculation_log_path", "suppression_applied", "analysis_warnings", "skipped_dimensions"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "groups": {
+      "type": "array",
+      "description": "List of population groups analysed including counts, percentages, and suppression status",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "indicator", "count", "percentage", "is_suppressed"],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "description": "GESI dimension name (e.g., sex, age)"
+          },
+          "indicator": {
+            "type": "string",
+            "description": "Indicator being counted (e.g., participation, completion)"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Count of individuals in this group"
+          },
+          "percentage": {
+            "type": "number",
+            "description": "Percentage of total population in this group"
+          },
+          "is_suppressed": {
+            "type": "boolean",
+            "description": "Whether this group count has been suppressed below reporting threshold"
+          },
+          "suppression_reason": {
+            "type": "string",
+            "description": "Reason for suppression if is_suppressed is true"
+          }
+        }
+      }
+    },
+    "equity_gaps": {
+      "type": "array",
+      "description": "List of identified equity gaps between groups with parity ratios and under-reach flags",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "indicator", "group_label", "count", "parity_ratio", "gap_severity", "baseline_group", "is_suppressed"],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "description": "GESI dimension name"
+          },
+          "indicator": {
+            "type": "string",
+            "description": "Indicator being analysed (e.g., participation, completion, leadership)"
+          },
+          "group_label": {
+            "type": "string",
+            "description": "Human-readable label for this group (e.g., 'sex=female')"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Count of individuals in this group"
+          },
+          "parity_ratio": {
+            "type": "number",
+            "description": "Parity ratio compared to baseline group (group_rate / baseline_rate per D-05)"
+          },
+          "gap_severity": {
+            "type": "string",
+            "enum": ["none", "marginal", "moderate", "severe", "not enough data"],
+            "description": "Gap severity classification per D-06: none >=0.95, marginal 0.80-0.94, moderate 0.50-0.79, severe <0.50, not enough data for suppressed cells"
+          },
+          "baseline_group": {
+            "type": "string",
+            "description": "Label of the baseline group used for parity calculation (largest group per D-05)"
+          },
+          "is_suppressed": {
+            "type": "boolean",
+            "description": "Whether this cell has been suppressed below reporting threshold"
+          },
+          "denominator": {
+            "type": "string",
+            "description": "Inline denominator string per D-16 (e.g., '34 of 148')"
+          },
+          "numerator": {
+            "type": "string",
+            "description": "Inline numerator string per D-16 (e.g., '34')"
+          }
+        }
+      }
+    },
+    "suppression_applied": {
+      "type": "boolean",
+      "description": "Whether small-cell suppression was applied to the analysis output"
+    },
+    "analysis_warnings": {
+      "type": "array",
+      "description": "List of analysis warnings (e.g., single-dimension, low completeness caveats)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skipped_dimensions": {
+      "type": "array",
+      "description": "Dimensions skipped due to zero baseline or no population data (per D-08)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "calculation_log_path": {
+      "type": "string",
+      "description": "Relative path to the deterministic calculation log file for audit purposes"
+    }
+  },
+  "additionalProperties": true
+}

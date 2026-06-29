@@ -1,0 +1,20 @@
+# GESI Review Suite — Phase 1 scaffold dependencies
+# Phase 3 runtime packages (approved via 03-01-SUMMARY.md)
+pandas>=3.0,<3.1
+pydantic>=2.13,<3
+pypdf>=6.14,<7
+pdfplumber>=0.11,<0.12
+Pillow>=12.2,<13
+xlrd>=2.0,<3
+odfpy>=1.4,<2
+# Phase 1 scaffold (retained)
+python-docx>=1.2,<2
+python-pptx>=1.0,<2
+openpyxl>=3.1,<4
+jsonschema>=4.10,<5
+PyYAML>=6.0,<7
+pytest>=9.1,<10
+defusedxml>=0.7,<1
+# Phase 6 render dependencies (approved via 06-01-SUMMARY.md)
+reportlab>=5.0,<6
+Jinja2>=3.1,<4

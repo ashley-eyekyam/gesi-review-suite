@@ -1,0 +1,112 @@
+/* dashboard-style.css */
+/* Status: scaffolded; full dashboard styling implemented in Phase 6. */
+/* This file will be embedded inline in the final HTML output. */
+
+/* =============================================
+   CSS Custom Properties — Brand Colours
+   ============================================= */
+:root {
+  --primary: #0F766E;
+  --secondary: #164E63;
+  --accent: #F59E0B;
+  --neutral-dark: #111827;
+  --neutral-mid: #4B5563;
+  --neutral-light: #F3F4F6;
+  --white: #FFFFFF;
+  --error: #DC2626;
+  --warning: #D97706;
+  --success: #059669;
+}
+
+/* =============================================
+   Base Styles
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--neutral-dark);
+  background-color: var(--neutral-light);
+}
+
+/* =============================================
+   Header
+   ============================================= */
+header {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 1.5rem 2rem;
+  border-bottom: 4px solid var(--accent);
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+header .subtitle {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+}
+
+/* =============================================
+   Main Content Area
+   ============================================= */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.status-note {
+  color: var(--neutral-mid);
+  font-style: italic;
+  font-size: 0.875rem;
+  padding: 0.75rem;
+  background-color: #FEF3C7;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =============================================
+   Footer
+   ============================================= */
+footer {
+  background-color: var(--secondary);
+  color: var(--white);
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+footer .disclaimer {
+  opacity: 0.75;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+}
+
+/* =============================================
+   TODO Phase 6: Chart containers, filter controls,
+   mode-switcher, suppression notice styles,
+   print/export button styles
+   ============================================= */

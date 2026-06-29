@@ -1,0 +1,143 @@
+{
+  "intake_metadata": {
+    "intake_version": "1.0.0",
+    "created_by_skill": "gesi-orchestrator",
+    "created_at": "2026-06-26T00:00:00Z",
+    "language": "English",
+    "geography_scope": "Regional",
+    "source_mode": "progressive",
+    "confirmed": true,
+    "confirmed_at": "2026-06-26T00:15:00Z",
+    "unresolved_gaps": []
+  },
+  "project": {
+    "project_name": "Inclusive Services Review",
+    "organisation_name": "Example Development Organisation",
+    "implementing_partners": [
+      "Example Partner Network"
+    ],
+    "sector": "sector-agnostic",
+    "country_or_region": "Example Region",
+    "geography_level": "regional",
+    "reporting_period_start": "2026-01-01",
+    "reporting_period_end": "2026-06-30",
+    "donor": "Example Funder",
+    "programme_stage": "midline"
+  },
+  "purpose": {
+    "primary_use_case": "equity_gap_review",
+    "decision_use": "programme_adaptation",
+    "urgency": "standard"
+  },
+  "audience": {
+    "primary": "programme_team",
+    "secondary": [
+      "meal_mel_merl_team",
+      "gesi_inclusion_specialist"
+    ],
+    "facing": "internal"
+  },
+  "inputs": {
+    "source_files": [
+      {
+        "path": "inputs/programme-summary.md",
+        "category": "narrative_context",
+        "format": "md",
+        "provided": true
+      },
+      {
+        "path": "inputs/reach-summary.csv",
+        "category": "dataset",
+        "format": "csv",
+        "provided": true
+      }
+    ],
+    "template_files": [],
+    "file_manifest_path": "normalised/manifests/file_manifest.json",
+    "has_dataset": true,
+    "has_report": false,
+    "has_data_dictionary": false,
+    "has_donor_template": false,
+    "has_images": false,
+    "has_presentation": false,
+    "has_pdf": false,
+    "has_narrative_context": true
+  },
+  "data_status": {
+    "raw_or_cleaned": "partly_cleaned",
+    "unique_id_available": "no",
+    "denominators_available": "partial",
+    "baseline_available": "yes",
+    "targets_available": "partial",
+    "previous_period_available": "no"
+  },
+  "safety": {
+    "personal_identifiers_present": "no",
+    "sensitive_categories_present": [
+      "disability"
+    ],
+    "consent_status": "documented",
+    "external_reporting_restrictions": [
+      "aggregate_only"
+    ],
+    "small_cell_threshold": 5,
+    "specialist_review_required": [
+      "gesi"
+    ]
+  },
+  "dimensions": {
+    "requested": [
+      "sex_or_gender",
+      "age",
+      "disability",
+      "location"
+    ],
+    "mandatory_defaults": [
+      "sex_or_gender",
+      "age",
+      "disability",
+      "location"
+    ],
+    "restricted_dimensions": []
+  },
+  "indicators": {
+    "user_supplied": [
+      "reach",
+      "completion"
+    ],
+    "auto_detect": true,
+    "indicator_types_requested": [
+      "participation",
+      "outcome"
+    ]
+  },
+  "comparison": {
+    "basis": "baseline",
+    "target_population_available": true,
+    "programme_targets_available": true,
+    "overall_sample_comparison": true
+  },
+  "outputs": {
+    "requested": [
+      "markdown",
+      "json",
+      "safe_tables_annex"
+    ],
+    "output_type": "equity_gap_review"
+  },
+  "branding": {
+    "brand": "Eyekyam Risk Resolutions",
+    "contact_emails": [
+      "ashley@eyekyam.com",
+      "vidya@eyekyam.com"
+    ],
+    "client_branding_requested": false
+  },
+  "review": {
+    "data_review_required": true,
+    "programme_review_required": true,
+    "gesi_review_required": true,
+    "safeguarding_review_required": false,
+    "final_approval_required": true
+  }
+}

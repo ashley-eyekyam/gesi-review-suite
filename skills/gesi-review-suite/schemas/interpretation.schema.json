@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/interpretation.schema.json",
+  "title": "Interpretation",
+  "description": "Full Phase 5 interpretation schema. Tightened from Phase 1 stub — enforces D-01 finding structure (20 fields per finding), D-05 intersectional fields, D-06 evidence_strength enum, D-08 confidence levels, D-24 visibility classification, and D-26 safe claim bank schema.",
+  "type": "object",
+  "required": ["session_id", "findings", "safe_claims", "caveats", "claim_check_report_path", "all_weak_review"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "findings": {
+      "type": "array",
+      "description": "List of structured findings derived from Phase 4 analysis outputs with evidence basis, visibility, and caveats per D-01",
+      "items": {
+        "type": "object",
+        "required": [
+          "finding_id", "source_ids", "dimension", "indicator",
+          "finding_type", "severity", "evidence_strength",
+          "narrative_text", "skeleton_narrative", "caveats",
+          "visibility", "confidence", "audience_tags",
+          "specialist_review_required", "summary_only",
+          "context_unavailable", "aggregates_to", "aggregated_from", "blocked_by"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "description": "Unique identifier for this finding (e.g., 'F-001')"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Source analysis row IDs from Phase 4 outputs"
+          },
+          "dimension": {
+            "type": "string",
+            "description": "GESI dimension name (e.g., sex, age, disability)"
+          },
+          "indicator": {
+            "type": "string",
+            "description": "Indicator being reported (e.g., participation, completion)"
+          },
+          "finding_type": {
+            "type": "string",
+            "enum": ["gap", "data_quality_gap", "intersection", "pattern"],
+            "description": "Type of finding per D-01: gap (equity disparity), data_quality_gap (weak evidence), intersection (intersectional analysis), pattern (recurring pattern across dimensions)"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["none", "marginal", "moderate", "severe", "not enough data"],
+            "description": "Gap severity classification from Phase 4 equity_analysis per D-06"
+          },
+          "evidence_strength": {
+            "type": "string",
+            "enum": ["strong", "moderate", "weak", "absent"],
+            "description": "Deterministic evidence strength derived from sample size, completeness, and gap magnitude per D-06"
+          },
+          "narrative_text": {
+            "type": ["string", "null"],
+            "description": "Model-drafted narrative text. Null for script-generated shells before model fills per D-02"
+          },
+          "skeleton_narrative": {
+            "type": "string",
+            "description": "Script-generated factual statement with numbers from Phase 4 data. No causal language per D-07"
+          },
+          "caveats": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Data caveats attached by script (D-10, never removable) and context caveats added by model"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["external-safe", "internal-only", "internal-review", "blocked"],
+            "description": "Finding visibility per D-24: external-safe (donor/public viable), internal-only (management brief), internal-review (requires review before use), blocked (never in any output)"
+          },
+          "confidence": {
+            "type": ["string", "null"],
+            "enum": ["high", "medium", "low", null],
+            "description": "Model-assigned confidence capped by evidence_strength per D-08. Null for script shells before model fills"
+          },
+          "audience_tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Model-assigned audience tags (e.g., donor, management, specialist). Null/empty for script shells"
+          },
+          "specialist_review_required": {
+            "type": "boolean",
+            "description": "Whether specialist reviewer sign-off is required before this finding can be used"
+          },
+          "summary_only": {
+            "type": "boolean",
+            "default": false,
+            "description": "True for 'no gap detected' findings — renderers may suppress from detailed output but included for audit trail per D-03"
+          },
+          "context_unavailable": {
+            "type": "boolean",
+            "default": false,
+            "description": "True when user declined to provide programme context per D-19. Caps confidence to low"
+          },
+          "aggregates_to": {
+            "type": ["string", "null"],
+            "description": "Summary finding ID that this row-level finding feeds into per D-04. Null for summary findings"
+          },
+          "aggregated_from": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of row-level finding IDs that aggregate to this summary finding per D-04"
+          },
+          "blocked_by": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of finding IDs whose blocked status prevents this finding from being reported per D-24"
+          }
+        }
+      }
+    },
+    "safe_claims": {
+      "type": "array",
+      "description": "List of claims that have passed safe-language review per D-09 and D-26",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "source_finding_id", "claim_text", "claim_status", "caveats_attached", "flags", "human_review_required"],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "description": "Unique identifier for this safe claim (e.g., 'C-001')"
+          },
+          "source_finding_id": {
+            "type": "string",
+            "description": "Finding ID from which this claim was derived"
+          },
+          "claim_text": {
+            "type": "string",
+            "description": "The safe-claim text after review and potential rewriting"
+          },
+          "claim_status": {
+            "type": "string",
+            "enum": ["safe_for_external", "safe_for_donor", "internal_only", "blocked"],
+            "description": "Claim status per D-26: safe_for_external (donor/public), safe_for_donor (donor-appropriate framing), internal_only (safe for internal use), blocked (flagged unsafe)"
+          },
+          "caveats_attached": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Caveats that must accompany this claim in all outputs"
+          },
+          "flags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Any flags raised during claim checking (safety review warnings, numeric mismatches)"
+          },
+          "human_review_required": {
+            "type": "boolean",
+            "description": "Whether human reviewer must sign off on this claim before use"
+          }
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "description": "Structured caveats that accompany findings in all outputs",
+      "items": {
+        "type": "object",
+        "required": ["caveat_id", "caveat_type", "caveat_text", "source_finding_ids", "removable"],
+        "properties": {
+          "caveat_id": {
+            "type": "string",
+            "description": "Unique identifier for this caveat (e.g., 'CV-001')"
+          },
+          "caveat_type": {
+            "type": "string",
+            "enum": ["data", "context", "sample_size", "missingness", "self_reported", "suppressed_cell", "context_unavailable"],
+            "description": "Type of caveat: data (data-derived, non-removable), context (model-added), sample_size (n<30), missingness (completeness<80%), self_reported, suppressed_cell, context_unavailable"
+          },
+          "caveat_text": {
+            "type": "string",
+            "description": "The caveat text (e.g., 'small sample size (n=15) — interpret with caution')"
+          },
+          "source_finding_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Finding IDs that this caveat applies to"
+          },
+          "removable": {
+            "type": "boolean",
+            "description": "Whether the model can remove this caveat. Data caveats (D-10) are always false — never removable"
+          }
+        }
+      }
+    },
+    "claim_check_report_path": {
+      "type": "string",
+      "description": "Relative path to the claim_check_report.json produced by narrative_claim_checker.py"
+    },
+    "all_weak_review": {
+      "type": "boolean",
+      "description": "True when every finding has evidence_strength = weak or absent (D-23). Triggers special review-level finding with only data collection recommendations"
+    }
+  },
+  "additionalProperties": true
+}

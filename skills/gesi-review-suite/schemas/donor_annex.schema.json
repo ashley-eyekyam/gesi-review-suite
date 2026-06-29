@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/donor_annex.schema.json",
+  "title": "Donor Annex",
+  "description": "Status: scaffolded; full constraints added in Phase 6.",
+  "type": "object",
+  "required": ["report_type", "metadata", "inclusion_summary", "human_review", "qa"],
+  "properties": {
+    "report_type": {
+      "type": "string",
+      "enum": ["donor_inclusion_annex"],
+      "description": "Canonical report type identifier"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Report metadata including session_id, created_at, project name, and donor information"
+    },
+    "inclusion_summary": {
+      "type": "object",
+      "description": "Summary of inclusion reach and equity results suitable for donor reporting"
+    },
+    "human_review": {
+      "type": "object",
+      "description": "Human review checklist and specialist review requirements for donor outputs"
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this annex including hard fail status and score"
+    }
+  },
+  "additionalProperties": true
+}

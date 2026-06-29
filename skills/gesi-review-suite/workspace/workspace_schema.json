@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.eyekyam.local/gesi-review-suite/workspace_state.schema.json",
+  "title": "Workspace State",
+  "description": "Phase 2 auditable workspace state for orchestration, resumability, blocked-state handling, source preservation, redacted logging, and output permissions.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "created_at",
+    "updated_at",
+    "active_workflow",
+    "current_stage",
+    "completed_stages",
+    "blocked_stages",
+    "selected_outputs",
+    "safety_status",
+    "paths",
+    "source_files",
+    "brand",
+    "human_review_required",
+    "output_permissions",
+    "resume_hint"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$",
+      "description": "Readable project/review-level session slug; participant- or household-identifying strings are rejected by the workspace hook."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 timestamp when the workspace session was created."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 timestamp when this state was last updated."
+    },
+    "active_workflow": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "donor_annex",
+        "equity_gap_review",
+        "proposal_evidence_pack",
+        "baseline_midline_endline_review",
+        "data_collection_improvement_note",
+        "client_presentation"
+      ],
+      "description": "Selected workflow path from confirmed intake."
+    },
+    "current_stage": {
+      "type": "string",
+      "enum": [
+        "workspace_init",
+        "intake",
+        "ingest",
+        "ingestion",
+        "privacy",
+        "privacy_guard",
+        "mapping",
+        "analysis",
+        "interpretation",
+        "recommendations",
+        "output",
+        "outputs",
+        "qa",
+        "blocked",
+        "complete"
+      ],
+      "description": "Current active or blocked stage in the GESI review workflow."
+    },
+    "completed_stages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true,
+      "description": "Stages completed with schema-valid artifacts."
+    },
+    "blocked_stages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/blocked_stage" },
+      "description": "Stage blocks recorded for hard stops, missing prerequisites, unsafe requests, or required human answers."
+    },
+    "selected_outputs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/output_type" },
+      "uniqueItems": true,
+      "description": "Requested outputs confirmed during intake."
+    },
+    "safety_status": {
+      "type": "string",
+      "enum": ["unknown", "pending", "clear", "blocked"],
+      "description": "Current safety gate status for this session."
+    },
+    "paths": {
+      "$ref": "#/$defs/workspace_paths"
+    },
+    "intake_path": {
+      "type": ["string", "null"],
+      "description": "Local persisted intake JSON path, normally intake/intake.json."
+    },
+    "file_manifest_path": {
+      "type": ["string", "null"],
+      "description": "Path to the later ingestion file manifest when available."
+    },
+    "source_files": {
+      "$ref": "#/$defs/source_files"
+    },
+    "brand": {
+      "$ref": "#/$defs/brand"
+    },
+    "human_review_required": {
+      "type": "boolean",
+      "description": "All outputs remain draft for human review; sensitive contexts can require specialist review."
+    },
+    "blocked_state": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/blocked_stage" }
+      ],
+      "description": "Current primary block, if the workflow is blocked."
+    },
+    "output_permissions": {
+      "$ref": "#/$defs/output_permissions"
+    },
+    "resume_hint": {
+      "type": "string",
+      "description": "Procedural hint explaining how to resume or repair the workspace."
+    }
+  },
+  "$defs": {
+    "workspace_paths": {
+      "type": "object",
+      "required": [
+        "intake",
+        "inputs",
+        "normalised",
+        "stage_outputs",
+        "outputs",
+        "logs",
+        "handoffs"
+      ],
+      "properties": {
+        "intake": { "type": "string" },
+        "inputs": { "type": "string" },
+        "normalised": { "type": "string" },
+        "stage_outputs": {
+          "type": "string",
+          "pattern": "stage-outputs",
+          "description": "JSON-compatible key for the canonical stage-outputs/ directory."
+        },
+        "outputs": { "type": "string" },
+        "logs": { "type": "string" },
+        "handoffs": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "source_files": {
+      "type": "object",
+      "required": ["originals", "normalised_assets"],
+      "properties": {
+        "originals": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/original_source_file" },
+          "description": "Original supplied files preserved unchanged under inputs/."
+        },
+        "normalised_assets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/normalised_asset" },
+          "description": "Derived or planned normalised assets stored separately under normalised/."
+        }
+      },
+      "additionalProperties": true
+    },
+    "original_source_file": {
+      "type": "object",
+      "required": [
+        "original_path",
+        "workspace_input_path",
+        "size_bytes",
+        "sha256",
+        "preservation_status"
+      ],
+      "properties": {
+        "original_path": { "type": "string" },
+        "workspace_input_path": { "type": "string" },
+        "category": { "type": "string" },
+        "format": { "type": "string" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "preservation_status": {
+          "type": "string",
+          "enum": [
+            "preserved_unchanged",
+            "registered_missing",
+            "blocked_missing_source",
+            "skipped_not_provided"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "normalised_asset": {
+      "type": "object",
+      "required": ["path", "status"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "normalised"
+        },
+        "source_input_path": { "type": "string" },
+        "asset_type": { "type": "string" },
+        "created_by_stage": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["planned", "created", "not_applicable", "blocked"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "brand": {
+      "type": "object",
+      "required": ["organisation", "contact_emails"],
+      "properties": {
+        "organisation": { "type": "string" },
+        "contact_emails": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "client_branding_requested": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "blocked_stage": {
+      "type": "object",
+      "required": [
+        "stage",
+        "reason",
+        "required_action",
+        "severity",
+        "resume_hint",
+        "outputs_allowed"
+      ],
+      "properties": {
+        "stage": { "type": "string" },
+        "reason": {
+          "type": "string",
+          "description": "Stable reason ID such as missing_intake_confirmation, invalid_workspace_state, unsafe_session_id, or failed_schema_validation."
+        },
+        "required_action": { "type": "string" },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "resume_hint": { "type": "string" },
+        "outputs_allowed": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/output_permission_mode" },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_permissions": {
+      "type": "object",
+      "required": ["internal", "client_safe", "external", "public", "reason"],
+      "properties": {
+        "internal": { "type": "boolean" },
+        "client_safe": { "type": "boolean" },
+        "external": { "type": "boolean" },
+        "public": { "type": "boolean" },
+        "reason": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "output_permission_mode": {
+      "type": "string",
+      "enum": ["internal", "client_safe", "external", "public"]
+    },
+    "output_type": {
+      "type": "string",
+      "enum": [
+        "docx",
+        "pdf",
+        "markdown",
+        "json",
+        "pptx",
+        "dashboard_html",
+        "safe_tables_annex",
+        "suppression_log",
+        "safe_claim_bank",
+        "action_matrix",
+        "data_limitations_note",
+        "human_review_checklist"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

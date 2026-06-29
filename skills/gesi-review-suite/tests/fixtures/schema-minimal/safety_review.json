@@ -1,0 +1,20 @@
+{
+  "session_id": "test-session-001",
+  "review_status": "clear",
+  "pii_findings": [],
+  "sensitive_fields": [],
+  "restricted_fields": [],
+  "field_output_statuses": {},
+  "output_verdicts": [],
+  "specialist_review_required": false,
+  "hard_stops": [],
+  "safe_output_rules": {
+    "suppression_policy": {
+      "threshold": 5,
+      "marker": "*",
+      "complementary_enabled": true
+    },
+    "restricted_fields_list": [],
+    "blocked_outputs": []
+  }
+}

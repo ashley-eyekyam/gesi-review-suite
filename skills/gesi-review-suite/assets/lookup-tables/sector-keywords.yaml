@@ -1,0 +1,132 @@
+# sector-keywords.yaml
+# Starter seed mapping sector names to GESI relevance flags
+# Status: starter seed; validate and expand during Phase 3 sector detection implementation
+
+sectors:
+  education:
+    display_name: "Education"
+    gesi_priority: "high"
+    keywords:
+      - "education"
+      - "school"
+      - "learning"
+      - "literacy"
+      - "enrolment"
+      - "dropout"
+      - "girls_education"
+      - "classroom"
+    note: >
+      Gender parity in enrolment and completion is a core SDG 4 metric. Disability inclusion in
+      schools requires disaggregated attendance and learning outcome data. Review for geographic
+      disparity between rural/urban and district-level access.
+
+  health:
+    display_name: "Health"
+    gesi_priority: "high"
+    keywords:
+      - "health"
+      - "nutrition"
+      - "maternal"
+      - "reproductive"
+      - "immunisation"
+      - "antenatal"
+      - "postnatal"
+      - "malnutrition"
+      - "morbidity"
+    note: >
+      Maternal and reproductive health requires sex disaggregation. Disability and age disaggregation
+      are important for non-communicable disease burden analysis. Highly sensitive fields (HIV status)
+      may be present.
+
+  livelihoods:
+    display_name: "Livelihoods and Economic Inclusion"
+    gesi_priority: "high"
+    keywords:
+      - "livelihoods"
+      - "employment"
+      - "income"
+      - "enterprise"
+      - "savings"
+      - "vocational"
+      - "skills_training"
+      - "market_access"
+    note: >
+      Gender wage gaps, women's economic empowerment, and disability inclusion in employment are
+      primary GESI dimensions. Review for intersections with household type (single-headed households).
+
+  protection:
+    display_name: "Protection"
+    gesi_priority: "high"
+    keywords:
+      - "protection"
+      - "gbv"
+      - "gender_based_violence"
+      - "child_protection"
+      - "safeguarding"
+      - "referral"
+      - "case_management"
+    note: >
+      GBV and protection data contains highly sensitive fields. Any data in this sector must be
+      reviewed by a specialist before analysis. Suppression thresholds should be elevated. Refer to
+      sensitive-fields.yaml highly_sensitive category.
+
+  wash:
+    display_name: "Water, Sanitation and Hygiene"
+    gesi_priority: "medium"
+    keywords:
+      - "wash"
+      - "water"
+      - "sanitation"
+      - "hygiene"
+      - "latrine"
+      - "handwashing"
+      - "soap"
+    note: >
+      Gender-disaggregated WASH access data is important for menstrual hygiene management and
+      disability-inclusive facility design. Review for geographic equity (rural vs. urban access).
+
+  nutrition:
+    display_name: "Nutrition"
+    gesi_priority: "medium"
+    keywords:
+      - "nutrition"
+      - "malnutrition"
+      - "stunting"
+      - "wasting"
+      - "anaemia"
+      - "dietary"
+      - "food_security"
+    note: >
+      Age and sex disaggregation are key for nutrition outcomes. Children under 5 and women of
+      reproductive age are priority groups. Check for disability and household type intersections.
+
+  gender_and_gbv:
+    display_name: "Gender and GBV"
+    gesi_priority: "high"
+    keywords:
+      - "gender_equality"
+      - "womens_empowerment"
+      - "gbv_response"
+      - "gender_mainstreaming"
+      - "gender_audit"
+      - "16_days"
+    note: >
+      Specialist review required for all GBV data. Gender equality programmes should track
+      participation, decision-making, and economic empowerment dimensions disaggregated by age,
+      disability, and location.
+
+  economic_inclusion:
+    display_name: "Economic Inclusion and Social Protection"
+    gesi_priority: "medium"
+    keywords:
+      - "social_protection"
+      - "cash_transfer"
+      - "conditional_cash"
+      - "grant"
+      - "pension"
+      - "safety_net"
+      - "social_assistance"
+    note: >
+      Review coverage gaps by sex, disability, age, and geographic location. Single-headed
+      households and persons with disabilities are frequently under-served. Small cell suppression
+      applies to disaggregated beneficiary counts.

@@ -1,0 +1,26 @@
+{
+  "dashboard_type": "standalone_html",
+  "mode": "client_safe",
+  "suppression_labels": {
+    "privacy": "Suppressed: privacy",
+    "small group size": "Suppressed: small group size",
+    "internal review only": "Suppressed: internal review only",
+    "insufficient data": "Suppressed: insufficient data",
+    "sensitive intersection": "Suppressed: sensitive intersection"
+  },
+  "metadata": {
+    "draft_marker": "Draft for human review",
+    "caveats": [],
+    "methods": "",
+    "safety_panel": ""
+  },
+  "equity_gap_charts": [],
+  "completeness_gauges": [],
+  "summary_stats": {},
+  "qa": {
+    "draft_marker_verified": false,
+    "suppression_labels_present": false,
+    "no_raw_data": false,
+    "status": "pending"
+  }
+}

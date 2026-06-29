@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Status: scaffolded; Phase 6 implementation will embed CSS and JS inline for offline use. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GESI Review Suite — Dashboard</title>
+  <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+  <header>
+    <h1>GESI Review Suite Dashboard</h1>
+    <p class="subtitle">Gender Equality and Social Inclusion Review — Eyekyam Risk Resolutions</p>
+  </header>
+
+  <main>
+    <section id="dashboard-content">
+      <p class="status-note">Status: scaffolded; content generated from dashboard_state.json in Phase 6</p>
+      <!-- TODO Phase 6: Render disaggregation charts from dashboard_state.json -->
+      <!-- TODO Phase 6: Add mode-switcher (client_safe / internal_review) -->
+      <!-- TODO Phase 6: Add filter controls (district, sex, age group, disability) -->
+      <!-- TODO Phase 6: Add equity gap summary cards -->
+      <!-- TODO Phase 6: Add suppression notices where small cells are present -->
+    </section>
+
+    <section id="key-findings" class="hidden">
+      <!-- TODO Phase 6: Populate from full_review_report.json key findings -->
+    </section>
+
+    <section id="recommendations" class="hidden">
+      <!-- TODO Phase 6: Populate from recommendations.json -->
+    </section>
+  </main>
+
+  <footer>
+    <p>Draft for human review — Eyekyam Risk Resolutions</p>
+    <p class="disclaimer">This dashboard is a draft output. All findings require human review before use.</p>
+  </footer>
+
+  <script src="dashboard-script.js"></script>
+</body>
+</html>

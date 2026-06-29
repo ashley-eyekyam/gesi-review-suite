@@ -1,0 +1,8 @@
+{
+  "session_id": "test-session-001",
+  "findings": [],
+  "safe_claims": [],
+  "caveats": [],
+  "claim_check_report_path": "stage-outputs/claim_check_report.json",
+  "all_weak_review": false
+}

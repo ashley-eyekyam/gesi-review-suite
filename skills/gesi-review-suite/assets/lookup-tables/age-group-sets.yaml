@@ -1,0 +1,54 @@
+# age-group-sets.yaml
+# Configurable age group definitions
+# Status: starter seed; standard bands from SDG/WHO/UNICEF to be validated during Phase 3
+
+default_age_groups:
+  standard_5yr:
+    description: "5-year bands for detailed demographic analysis"
+    bands: [[0,4],[5,9],[10,14],[15,19],[20,24],[25,29],[30,34],[35,39],[40,44],[45,49],[50,54],[55,59],[60,64],[65,99]]
+    labels:
+      - "0-4"
+      - "5-9"
+      - "10-14"
+      - "15-19"
+      - "20-24"
+      - "25-29"
+      - "30-34"
+      - "35-39"
+      - "40-44"
+      - "45-49"
+      - "50-54"
+      - "55-59"
+      - "60-64"
+      - "65+"
+
+  broad_reporting:
+    description: "Broad bands suitable for most reporting contexts"
+    bands: [[0,17],[18,24],[25,34],[35,49],[50,64],[65,99]]
+    labels:
+      - "Under 18"
+      - "18-24"
+      - "25-34"
+      - "35-49"
+      - "50-64"
+      - "65+"
+
+  donor_4band:
+    description: "Four-band grouping commonly used in donor reporting frameworks"
+    bands: [[0,17],[18,34],[35,59],[60,99]]
+    labels:
+      - "Children/youth (under 18)"
+      - "Young adults (18-34)"
+      - "Adults (35-59)"
+      - "Older persons (60+)"
+
+  youth_focus:
+    description: "Youth-centred banding for programmes with youth focus"
+    bands: [[0,9],[10,14],[15,17],[18,24],[25,35],[36,99]]
+    labels:
+      - "Children (under 10)"
+      - "Adolescents (10-14)"
+      - "Older adolescents (15-17)"
+      - "Youth (18-24)"
+      - "Young adults (25-35)"
+      - "Adults (36+)"

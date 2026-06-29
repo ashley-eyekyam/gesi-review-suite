@@ -1,0 +1,182 @@
+---
+name: gesi-orchestrator
+description: 
+phase: "2"
+---
+
+# GESI Orchestrator — Internal Stage Skill
+
+**Status: Phase 2 — Executable orchestrator instructions. Loaded by relative path only — not a top-level skill.**
+
+## Purpose
+
+Coordinates the end-to-end GESI review workflow: conducts structured intake, creates the session workspace, selects the workflow path, delegates to internal stage skills in sequence, enforces safety gate ordering, and synthesises final outputs.
+
+## Stage
+
+Orchestration layer — runs from session start to final output delivery, wrapping all other stage skills.
+
+## Start and Resume
+
+Every session begins with a start or resume decision:
+
+1. **New session**: Run progressive intake from the beginning.
+2. **Resume**: If a valid `workspace/<session_id>/workspace_state.json` exists, read `current_stage`, `completed_stages`, and `blocked_state` to determine where to continue. If the workspace state is invalid, block with a repair explanation rather than overwriting or silently forking.
+
+## Progressive Intake
+
+Ask one question at a time, branching adaptively based on the user's answers. Do not show the full questionnaire. Required answers block progression, but after one clarification retry, record unresolved gaps and continue only where safe.
+
+Sections to cover: project, organisation, donor, sector, geography, reporting period, purpose, audience, data status, safety, sensitive data status, consent, dimensions, indicators, comparison, outputs, branding, and review requirements.
+
+Optional document templates, donor templates, and structured intake JSON are offered after core basics. Structured intake JSON is an advanced import path only — do not present it as a normal practitioner input .
+
+## Logo Inspection and Palette Extraction (D-10)
+
+When a logo file path is captured during the branding intake question, the orchestrator performs model-assisted colour extraction before any renderer calls `brand_loader.load_brand()`. This workflow produces a workspace `brand/custom-brand.yaml` with confirmed palette values for the current session.
+
+### 1. Inspect the Logo
+
+The orchestrator instructs the host model to examine the provided logo image. The model's vision capability handles any format the host natively supports (PNG, JPG, SVG, WebP, etc.). No script-based colour extraction is used — this is a model-vision step only.
+
+### 2. Suggest a 3-Colour Palette
+
+The model proposes three hex values based on the dominant and complementary colours observed in the logo:
+- **primary_colour**: the most prominent or brand-defining colour
+- **secondary_colour**: a supporting or contrasting colour
+- **accent_colour**: a highlight or detail colour
+
+Present the suggested palette to the user as a single confirmation question with brief colour descriptions:
+
+> primary: `#1A4C7B` — dark blue, secondary: `#F5A623` — amber, accent: `#FFFFFF` — white — confirm or adjust?
+
+### 3. User Confirms or Adjusts
+
+Accept confirmed hex values or user-supplied replacements in one exchange. Do not re-inspect the logo on adjustment — apply the user's corrected values directly. The user may provide any valid hex colour codes (with or without `#` prefix).
+
+### 4. Write custom-brand.yaml
+
+Once values are confirmed, write `workspace/<session_id>/brand/custom-brand.yaml`. Create the `brand` subdirectory if it does not exist. The file must contain exactly these six fields:
+
+- `org_name`: from intake
+- `org_short_name`: from intake
+- `logo_path`: the path provided by the user during branding intake
+- `primary_colour`: confirmed hex value
+- `secondary_colour`: confirmed hex value
+- `accent_colour`: confirmed hex value
+
+### 5. Non-Overrideable Fields Omitted
+
+Fonts and layout defaults come from the package `brand/brand.yaml` (per D-09). Do not write `heading_font`, `body_font`, `table_font`, `chart_style`, `page_size`, or any neutral colour values to the workspace override file. The `brand_loader.load_brand()` function merges only the six OVERRIDEABLE_FIELDS listed above.
+
+### 6. Skip Case
+
+If the user does not provide a logo file path during intake, no `custom-brand.yaml` is written. Eyekyam defaults apply silently with no warning to the user. This is a valid and expected workflow path — many users will use the standard Eyekyam branding.
+
+## Full Intake Confirmation Before Workspace Creation
+
+Before creating the workspace, show the full captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — and ask the user to confirm. Do not create the workspace from an unconfirmed intake .
+
+## Workflow Route and Output Confirmation
+
+After intake confirmation, select the workflow path from the routing matrix based on `purpose.primary_use_case` plus `outputs.requested_outputs` Confirm the selected workflow ID, required outputs, compatible output add-ons, any blocked outputs with reasons, and unresolved gaps before workspace creation.
+
+Mixed-purpose reviews use one primary workflow with compatible output add-ons, not multiple full workflows.
+
+## Workspace Creation
+
+Create `workspace/<session_id>/` in the invocation directory, not inside the uploadable package. The skeleton includes: `intake/`, `inputs/`, `normalised/`, `stage-outputs/`, `outputs/`, `logs/`, `handoffs/`, and `workspace_state.json`.
+
+Persist `intake/intake.json` from the confirmed intake. Logs contain operational information only — stage names, timestamps, paths, statuses, warnings, and redacted error messages. Do not log raw intake answers, row values, or sensitive snippets.
+
+## Getting Input Files Into the Workspace
+
+The orchestrator needs your source files (CSV, XLSX, DOCX, PDF, PPTX, images, JSON, Markdown, TXT) placed in the `workspace/<session_id>/inputs/` directory before ingestion stages can run. How you get them there depends on your platform:
+
+### Claude Desktop
+Share your files through the chat interface. Attach them to your message, and the orchestrator will save them into `workspace/<session_id>/inputs/`. This is the simplest path — Claude Desktop handles the file transfer for you.
+
+### Claude Code / VS Code Extension
+Place your data files into `workspace/<session_id>/inputs/` manually:
+- **Drag and drop** files into the folder using your file manager.
+- **Copy from terminal**: `cp /path/to/your/data.csv workspace/<session_id>/inputs/`
+- **Create the directory first** if the workspace does not yet exist on resume.
+
+### CI / Automated Mode
+Pre-stage files in the `workspace/<session_id>/inputs/` directory before invoking the orchestrator. The orchestrator discovers and ingests whatever is present. Ensure the directory exists and contains all required files before the session begins.
+
+## Stage Delegation
+
+Load internal stage instructions by explicit relative path from `skills/<stage-skill>/SKILL.md`. Delegate each stage in the workflow sequence defined by `workflow-plans.yaml`. The orchestrator does not implement stage internals — it delegates and consumes handoffs.
+
+## Handoff Validation Before Advancement
+
+Before advancing to the next stage, read the candidate handoff from `handoffs/<stage>.json` and validate it against `schemas/stage_handoff.schema.json`. Check that required files exist, schemas validate, and expected artifacts are present. Do not mark a stage complete or advance state until validation passes (ORCH-05).
+
+Invalid candidate data must not replace `handoffs/<stage>.json` and must not update the `stage_handoff.json` compatibility pointer.
+
+## Blocked States
+
+When the orchestrator cannot proceed safely, enter a blocked state. Every blocked-state message must be direct and procedural and include:
+
+- **What is blocked**: the stage or output that cannot proceed.
+- **Reason**: a stable reason ID (e.g. `missing_intake_confirmation`, `invalid_workspace_state`, `missing_source_files`, `failed_schema_validation`, `missing_privacy_guard`, `unsafe_external_output`, `required_human_answer_missing`, `hard_stop_present`, `qa_not_passed`).
+- **Required action**: what the user must do to unblock.
+- **Severity**: low, medium, high, or critical.
+- **Resume hint**: how to retry or repair.
+- **What can continue**: which outputs or internal work remains allowed.
+
+## Output-Specific Safety Blocks
+
+If requested outputs are unsafe for the chosen audience, block only the unsafe outputs with reasons and required review. Safe outputs continue unless a whole-workflow hard stop applies. Whole-workflow hard stops include: core safety violations, missing source files, invalid workspace state, missing intake confirmation, failed schema validation, and missing privacy guard before analysis or output.
+
+## Privacy Before Analysis and Output
+
+The privacy guard (`internal-skills/gesi-privacy-guard/`) MUST run before mapping, analysis, interpretation, and output generation. The orchestrator must not advance to these stages when privacy guard artifacts are absent (ORCH-03). The privacy guard re-checks before any external output.
+
+## QA Before Final Delivery
+
+The terminal instruction set may be synthesised only after (ORCH-07):
+
+- `quality_review` has run and passed.
+- Required draft artifacts for the selected outputs exist.
+- Stage handoffs are schema-valid.
+- Outputs retain "Draft for human review", limitations, methods, safety notes, and required human/specialist review markers.
+
+## Inputs Expected
+
+- User-provided project description, purpose, and audience (from intake)
+- Uploaded or pasted input files: CSV, XLSX, DOCX, PDF, PPTX, images, JSON, Markdown, TXT
+- Optional: structured intake JSON (advanced import only), document template, donor template
+- Optional: previous workspace for session resumption
+
+## Outputs Produced
+
+- Session workspace at `workspace/<session_id>/`
+- Completed `intake.json` persisted to workspace
+- `handoffs/<stage>.json` updated at each stage boundary
+- `stage_handoff.json` compatibility pointer updated after validation
+- Delegated outputs from each internal stage (passed by relative reference)
+- Final synthesis: report JSON, rendered documents, dashboard, deck, QA result
+
+## Safety Requirements
+
+- MUST invoke `gesi-privacy-guard` before analysis begins and again before any output is produced
+- MUST NOT proceed past intake if `safety_status` is `blocked`
+- MUST surface human review warnings at final output regardless of output type
+- MUST fail-safe: if any stage produces a `hard_stops` entry, halt and explain before continuing
+- MUST NOT infer sensitive attributes from names, photos, or location clues
+
+## Loading Notes
+
+The top-level `gesi-review-suite/SKILL.md` loads this file by constructing the path at runtime:
+
+```
+internal-skills/gesi-orchestrator/SKILL.md
+```
+
+The orchestrator is NOT registered as an auto-discovered entrypoint. It is invoked as an instruction document read into the model context by the top-level skill's `asset_loader.py` call.
+
+## Handoff Contract
+
+See `internal-skills/gesi-orchestrator/handoff-contract.md` for the full handoff contract, storage rules, status semantics, and advancement rules.

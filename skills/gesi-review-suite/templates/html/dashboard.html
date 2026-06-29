@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GESI Review Suite — {{ dashboard_state.metadata.project_name | e if dashboard_state.metadata.project_name else "Dashboard" }}</title>
+  <style>
+    /* =============================================
+       CSS Custom Properties — Brand Colours
+       ============================================= */
+    :root {
+      --color-primary: {{ brand.primary_colour | default('#0F766E') | e }};
+      --color-secondary: {{ brand.secondary_colour | default('#164E63') | e }};
+      --color-accent: {{ brand.accent_colour | default('#F59E0B') | e }};
+      --color-neutral-dark: #111827;
+      --color-neutral-mid: #4B5563;
+      --color-neutral-light: #F3F4F6;
+      --color-white: #FFFFFF;
+      --color-error: #DC2626;
+      --color-warning: #D97706;
+      --color-success: #059669;
+    }
+
+    /* =============================================
+       Base Styles
+       ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-neutral-dark);
+      background-color: var(--color-neutral-light);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    h1 { font-size: 1.75rem; font-weight: 700; }
+    h2 { font-size: 1.35rem; font-weight: 600; margin: 1.5rem 0 0.75rem 0; color: var(--color-primary); }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 1rem 0 0.5rem 0; }
+
+    /* =============================================
+       Header
+       ============================================= */
+    header {
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      padding: 1.5rem 2rem;
+      border-bottom: 4px solid var(--color-accent);
+      border-radius: 8px 8px 0 0;
+    }
+
+    header h1 { color: var(--color-white); }
+    header .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 0.25rem;
+    }
+
+    /* =============================================
+       Draft Banner
+       ============================================= */
+    .draft-banner {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* =============================================
+       Safety Panel
+       ============================================= */
+    .safety-panel {
+      border-left: 4px solid var(--color-accent);
+      padding: 1rem;
+      background: #fffbeb;
+      margin: 1rem 0;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--color-neutral-mid);
+    }
+
+    .safety-panel h2 { color: var(--color-neutral-dark); margin-top: 0; }
+
+    /* =============================================
+       Mode Switcher
+       ============================================= */
+    nav#mode-switcher {
+      display: flex;
+      gap: 1rem;
+      padding: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    nav#mode-switcher button {
+      padding: 0.5rem 1.25rem;
+      border: 2px solid var(--color-primary);
+      background: var(--color-white);
+      color: var(--color-primary);
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    nav#mode-switcher button.active {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+
+    /* =============================================
+       Sections
+       ============================================= */
+    section {
+      background: var(--color-white);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* =============================================
+       GESI Data Table
+       ============================================= */
+    .gesi-data-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+
+    .gesi-data-table th {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 8px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .gesi-data-table td {
+      padding: 6px;
+      border: 1px solid #ddd;
+    }
+
+    .gesi-data-table tr:nth-child(even) td {
+      background-color: var(--color-neutral-light);
+    }
+
+    /* =============================================
+       Suppressed Cell
+       ============================================= */
+    .suppressed-cell {
+      color: var(--color-neutral-dark);
+      font-style: italic;
+      font-size: 0.9em;
+    }
+
+    /* =============================================
+       Chart Container
+       ============================================= */
+    .gesi-chart-container {
+      max-width: 600px;
+      margin: 1rem 0;
+    }
+
+    /* =============================================
+       Completeness Gauge
+       ============================================= */
+    .completeness-gauge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.5rem 0;
+    }
+
+    .completeness-gauge .label {
+      min-width: 120px;
+      font-weight: 600;
+    }
+
+    .completeness-gauge .bar-track {
+      flex: 1;
+      height: 20px;
+      background: var(--color-neutral-light);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .completeness-gauge .bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: var(--color-primary);
+      transition: width 0.3s;
+    }
+
+    .completeness-gauge .bar-fill.reportable { background: var(--color-success); }
+    .completeness-gauge .bar-fill.partial { background: var(--color-accent); }
+    .completeness-gauge .bar-fill.weak { background: var(--color-error); }
+    .completeness-gauge .score {
+      min-width: 50px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* =============================================
+       Statute Cards
+       ============================================= */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .stat-card {
+      background: var(--color-neutral-light);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid #E5E7EB;
+    }
+
+    .stat-card .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-neutral-mid);
+      margin-top: 0.25rem;
+    }
+
+    /* =============================================
+       Gap Severity Badges
+       ============================================= */
+    .severity-none { color: var(--color-primary); }
+    .severity-marginal { color: #84CC16; }
+    .severity-moderate { color: var(--color-accent); }
+    .severity-severe { color: var(--color-error); }
+    .severity-not-enough-data { color: var(--color-neutral-mid); }
+
+    /* =============================================
+       Footer
+       ============================================= */
+    footer {
+      background-color: var(--color-secondary);
+      color: var(--color-white);
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 0.875rem;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+    }
+
+    footer .disclaimer {
+      opacity: 0.75;
+      margin-top: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    /* =============================================
+       Caveats and Limitation Lists
+       ============================================= */
+    .caveat-list, .limitation-list {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin: 0.5rem 0;
+      color: var(--color-neutral-dark);
+    }
+
+    .caveat-list li, .limitation-list li {
+      margin: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    /* =============================================
+       Print Styles
+       ============================================= */
+    @media print {
+      nav#mode-switcher { display: none; }
+      body { padding: 0; margin: 0; }
+      section { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+      .gesi-chart-container { max-width: 100%; }
+    }
+
+    /* =============================================
+       Presentation/Large Screen
+       ============================================= */
+    @media screen and (min-width: 1400px) {
+      body { max-width: 1400px; }
+      .stat-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  {# === Header === #}
+  <header>
+    <h1>GESI Review Dashboard</h1>
+    {% if dashboard_state.metadata.project_name %}
+    <p class="subtitle">{{ dashboard_state.metadata.project_name | e }} — Eyekyam Risk Resolutions</p>
+    {% else %}
+    <p class="subtitle">Gender Equality and Social Inclusion Review — Eyekyam Risk Resolutions</p>
+    {% endif %}
+  </header>
+
+  {# === Draft Banner === #}
+  <div class="draft-banner">
+    {{ dashboard_state.metadata.draft_marker | default('Draft for human review') | e }}
+  </div>
+
+  {# === Mode Switcher === #}
+  <nav id="mode-switcher">
+    <button id="btn-client" class="active">Client View</button>
+    <button id="btn-internal">Internal View</button>
+  </nav>
+
+  {# === Summary Statistics === #}
+  <section id="summary-stats">
+    <h2>Summary Statistics</h2>
+    <div class="stat-grid" id="stat-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-findings">-</div>
+        <div class="stat-label">Findings Identified</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-dimensions">-</div>
+        <div class="stat-label">Dimensions Analysed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-gaps">-</div>
+        <div class="stat-label">Equity Gaps Found</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-caveats">-</div>
+        <div class="stat-label">Caveats Noted</div>
+      </div>
+    </div>
+  </section>
+
+  {# === Equity Gap Analysis === #}
+  <section id="equity-gaps">
+    <h2>Equity Gap Analysis</h2>
+    {% if dashboard_state.equity_gap_charts %}
+      {% for chart in dashboard_state.equity_gap_charts %}
+      <div class="equity-gap-item" style="margin-bottom: 2rem;">
+        <h3>{{ chart.dimension | e }}{% if chart.indicator %} — {{ chart.indicator | e }}{% endif %}</h3>
+        <p>
+          Severity:
+          <strong class="severity-{{ chart.gap_severity | replace(' ', '-') | e }}">
+            {{ chart.gap_severity | e }}
+          </strong>
+        </p>
+        <div class="gesi-chart-container">
+          <canvas id="chart-{{ loop.index0 }}" width="600" height="350"></canvas>
+        </div>
+        {# Fallback table for accessibility (no-JS) #}
+        <details>
+          <summary>Data table (accessible fallback)</summary>
+          <table class="gesi-data-table" style="margin-top: 0.5rem;">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Parity Ratio</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if chart.chart_data and chart.chart_data.labels %}
+                {% for idx in range(chart.chart_data.labels | length) %}
+                <tr>
+                  <td>{{ chart.chart_data.labels[idx] | e }}</td>
+                  <td>
+                    {% if chart.chart_data.suppressed and chart.chart_data.suppressed[idx] %}
+                    <span class="suppressed-cell">{{ dashboard_state.suppression_labels.get('small group size', 'Suppressed') | e }}</span>
+                    {% else %}
+                    {{ chart.chart_data.values[idx] if chart.chart_data.values else "—" }}
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if chart.chart_data.suppressed and chart.chart_data.suppressed[idx] %}
+                    Suppressed
+                    {% else %}
+                    Reported
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              {% endif %}
+            </tbody>
+          </table>
+        </details>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No equity gap charts available for this view.</p>
+    {% endif %}
+  </section>
+
+  {# === Data Completeness === #}
+  <section id="completeness">
+    <h2>Data Completeness</h2>
+    {% if dashboard_state.completeness_gauges %}
+      {% for gauge in dashboard_state.completeness_gauges %}
+      <div class="completeness-gauge">
+        <div class="label">{{ gauge.dimension | e }}</div>
+        <div class="bar-track">
+          <div class="bar-fill {{ gauge.status | e }}" style="width: {{ (gauge.score * 100) | round(1) }}%;"></div>
+        </div>
+        <div class="score">{{ "%.0f" | format(gauge.score * 100) }}%</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No completeness data available.</p>
+    {% endif %}
+  </section>
+
+  {# === Caveats and Limitations === #}
+  <section id="caveats">
+    <h2>Caveats and Limitations</h2>
+    {% if dashboard_state.metadata.caveats %}
+      <ul class="caveat-list">
+        {% for caveat in dashboard_state.metadata.caveats %}
+        <li>{{ caveat | e }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No caveats recorded.</p>
+    {% endif %}
+
+    {% if dashboard_state.metadata.data_limitations %}
+      <h3>Data Limitations</h3>
+      <ul class="limitation-list">
+        {% for limit in dashboard_state.metadata.data_limitations %}
+        <li>{{ limit | e }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  {# === Methods === #}
+  <section id="methods">
+    <h2>Methods</h2>
+    {% if dashboard_state.metadata.methods %}
+      <p>{{ dashboard_state.metadata.methods | e }}</p>
+    {% else %}
+      <p>Analysis based on disaggregation completeness checks, parity ratios, equity gap severity classification, and suppression-aware aggregated statistics.</p>
+    {% endif %}
+  </section>
+
+  {# === Safety Panel === #}
+  <section id="safety-panel-section">
+    <div class="safety-panel">
+      <h2>Safety Notes</h2>
+      {% if dashboard_state.metadata.safety_panel %}
+        <p>{{ dashboard_state.metadata.safety_panel | e }}</p>
+      {% else %}
+        <p>This dashboard uses suppression-aware aggregated statistics only. No raw personal data, individual-level records, or unsuppressed small-group counts are included. All findings marked "Draft for human review" — do not distribute without expert verification.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  {# === Footer === #}
+  <footer>
+    <p>Prepared by Eyekyam Risk Resolutions. Draft for human review.</p>
+    <p class="disclaimer">This dashboard is a draft output. All findings require human review before use or distribution.</p>
+    <p class="disclaimer">Session: {{ dashboard_state.metadata.session_id | default('N/A') | e }} | Generated: {{ dashboard_state.metadata.created_at | default('N/A') | e }}</p>
+  </footer>
+
+  {# === Embedded Chart Library === #}
+  <script>
+    {{ chart_js | safe }}
+  </script>
+
+  {# === Embedded Dashboard Data === #}
+  <script>
+    var DASHBOARD_DATA = {{ dashboard_state | tojson | safe }};
+  </script>
+
+  {# === Dashboard JavaScript === #}
+  <script>
+    (function() {
+      'use strict';
+
+      var state = DASHBOARD_DATA;
+
+      // -----------------------------------------------------------------------
+      // Colour mapping for gap severities
+      // -----------------------------------------------------------------------
+      var SEVERITY_COLOURS = {
+        'none': '#0F766E',
+        'marginal': '#84CC16',
+        'moderate': '#F59E0B',
+        'severe': '#DC2626',
+        'not enough data': '#4B5563'
+      };
+
+      function severityColour(severity) {
+        return SEVERITY_COLOURS[severity] || '#4B5563';
+      }
+
+      // -----------------------------------------------------------------------
+      // Summary stats population
+      // -----------------------------------------------------------------------
+      function populateSummaryStats() {
+        var findingsCount = 0;
+        if (state.summary_stats && state.summary_stats.findings_count) {
+          findingsCount = state.summary_stats.findings_count;
+        }
+        var gapsCount = state.equity_gap_charts ? state.equity_gap_charts.length : 0;
+        var caveatsCount = state.metadata && state.metadata.caveats ? state.metadata.caveats.length : 0;
+        var dimensionsCount = state.equity_gap_charts
+          ? new Set(state.equity_gap_charts.map(function(c) { return c.dimension; })).size
+          : 0;
+
+        var el = document.getElementById;
+        (el('stat-findings') || {}).textContent = findingsCount;
+        (el('stat-dimensions') || {}).textContent = dimensionsCount;
+        (el('stat-gaps') || {}).textContent = gapsCount;
+        (el('stat-caveats') || {}).textContent = caveatsCount;
+      }
+
+      // -----------------------------------------------------------------------
+      // Chart rendering
+      // -----------------------------------------------------------------------
+      function renderCharts() {
+        if (!state.equity_gap_charts || state.equity_gap_charts.length === 0) return;
+        if (typeof Chart === 'undefined') return; // No chart library
+
+        state.equity_gap_charts.forEach(function(chartEntry, idx) {
+          var canvas = document.getElementById('chart-' + idx);
+          if (!canvas) return;
+
+          var labels = (chartEntry.chart_data && chartEntry.chart_data.labels) || [];
+          var values = (chartEntry.chart_data && chartEntry.chart_data.values) || [];
+          var suppressed = (chartEntry.chart_data && chartEntry.chart_data.suppressed) || [];
+          var colours = values.map(function(v, i) {
+            return suppressed[i] ? '#9CA3AF' : severityColour(chartEntry.gap_severity);
+          });
+
+          // Destroy existing chart instance if any
+          var existing = Chart.getChart(canvas);
+          if (existing) existing.destroy();
+
+          var ctx = canvas.getContext('2d');
+          new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: 'Parity Ratio',
+                data: values,
+                backgroundColor: colours,
+                borderColor: colours,
+                borderWidth: 1
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function(ctx) {
+                      if (suppressed[ctx.dataIndex]) {
+                        return 'Suppressed';
+                      }
+                      return 'Parity ratio: ' + ctx.raw;
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 1.0,
+                  title: {
+                    display: true,
+                    text: 'Parity Ratio'
+                  }
+                }
+              }
+            }
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // Mode switcher
+      // -----------------------------------------------------------------------
+      function setupModeSwitcher() {
+        var btnClient = document.getElementById('btn-client');
+        var btnInternal = document.getElementById('btn-internal');
+        if (!btnClient || !btnInternal) return;
+
+        function setMode(mode) {
+          if (mode === 'client') {
+            btnClient.classList.add('active');
+            btnInternal.classList.remove('active');
+          } else {
+            btnInternal.classList.add('active');
+            btnClient.classList.remove('active');
+          }
+        }
+
+        btnClient.addEventListener('click', function() { setMode('client'); });
+        btnInternal.addEventListener('click', function() { setMode('internal'); });
+
+        // Default mode
+        setMode(state.mode === 'internal_review' ? 'internal' : 'client');
+      }
+
+      // -----------------------------------------------------------------------
+      // Init
+      // -----------------------------------------------------------------------
+      document.addEventListener('DOMContentLoaded', function() {
+        populateSummaryStats();
+        renderCharts();
+        setupModeSwitcher();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# theme-docx.yaml
+# Maps brand.yaml values to python-docx style parameters for DOCX output generation.
+# Status: Phase 6 implementation
+
+page_width_cm: 21.0
+page_height_cm: 29.7
+margin_cm: 2.0
+heading_colour: "#0F766E"
+heading_font: "Noto Sans"
+body_font: "Noto Sans"
+table_header_fill: "#0F766E"
+table_header_text: "#FFFFFF"
+table_row_alt: "#F3F4F6"
+header_text_template: "GESI Review Suite — {report_title} | Draft for human review"
+footer_text_template: "Prepared by {org_name}. Draft for human review."
+cover_primary_fill: "#0F766E"
+cover_text_colour: "#FFFFFF"
+risk_colours:
+  severe: "#DC2626"
+  moderate: "#F59E0B"
+  marginal: "#84CC16"
+  none: "#0F766E"
+  suppressed: "#4B5563"
+draft_banner_colour: "#0F766E"

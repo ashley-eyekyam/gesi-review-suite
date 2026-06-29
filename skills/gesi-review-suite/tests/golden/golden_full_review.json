@@ -1,0 +1,79 @@
+{
+  "_status": "golden; populated Phase 7 reference run",
+  "_phase": 7,
+  "_description": "Golden fixture for full_review_report.json \u2014 minimal valid full_gesi_review report",
+  "report_type": "full_gesi_review",
+  "draft_marker": "Draft for human review",
+  "report_id": "GOLDEN-REPORT-001",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "session_id": "GOLDEN-SESSION-001",
+  "programme_context": {
+    "project_name": "Sector-Agnostic Demonstration",
+    "sector": "general",
+    "location": "demonstration context"
+  },
+  "executive_summary": "This sector-agnostic demonstration review covers 85 participant records across 24 data fields.",
+  "metadata": {
+    "session_id": "GOLDEN-SESSION-001",
+    "created_at": "2026-01-01T00:00:00Z",
+    "project_name": "Sector-Agnostic Demonstration"
+  },
+  "safety_review": {
+    "status": "clear",
+    "suppressed_dimensions": [
+      "disability"
+    ],
+    "restricted_fields": []
+  },
+  "findings": [
+    {
+      "finding_id": "F-GOLD-001",
+      "visibility": "external-safe",
+      "dimension": "sex",
+      "severity": "moderate",
+      "narrative_text": "Female participation rate is 52%, indicating reasonable gender balance in this demonstration dataset.",
+      "caveats": [
+        "Small sample size",
+        "Single programme site"
+      ],
+      "evidence_sources": [
+        "sector-agnostic-demo.csv"
+      ],
+      "indicator": "participation_rate",
+      "evidence_strength": "moderate"
+    }
+  ],
+  "data_limitations": [
+    "Data covers a single programme cycle",
+    "Self-reported data may be subject to social desirability bias"
+  ],
+  "safe_claims_bank": [],
+  "human_review_checklist": [
+    "Verify findings with programme team",
+    "Confirm suppression decisions are appropriate",
+    "Reviewcaveats with sector specialists"
+  ],
+  "human_review": {
+    "checklist": [
+      "Verify findings with programme team",
+      "Confirm suppression decisions are appropriate",
+      "Review caveats with sector specialists"
+    ],
+    "specialist_review_required": false
+  },
+  "output_metadata": {
+    "title": "GESI Review \u2014 Sector-Agnostic Demonstration (Draft)",
+    "audience": "client_safe"
+  },
+  "qa": {
+    "overall_status": "pass",
+    "delivery_blocked": false,
+    "scores": {
+      "data_safety": 1.0,
+      "calculation_accuracy": 1.0,
+      "disaggregation_quality": 1.0,
+      "narrative_honesty": 1.0,
+      "output_quality": 1.0
+    }
+  }
+}

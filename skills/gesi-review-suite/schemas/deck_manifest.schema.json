@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/deck_manifest.schema.json",
+  "title": "Deck Manifest",
+  "description": "Phase 6 deck manifest JSON model. Defines the slide deck structure assembled from the unified report model. Supports three deck types with speaker notes and draft marker enforcement.",
+  "type": "object",
+  "required": ["deck_type", "draft_marker_per_slide", "metadata", "slides", "qa"],
+  "properties": {
+    "deck_type": {
+      "type": "string",
+      "enum": ["client_presentation", "donor_summary_deck", "management_decision_deck"],
+      "description": "Type of presentation deck controlling slide selection and audience filtering"
+    },
+    "draft_marker_per_slide": {
+      "type": "boolean",
+      "description": "Whether every slide in the deck carries a 'Draft for human review' marker"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Deck metadata including session_id, created_at, project name, and audience"
+    },
+    "slides": {
+      "type": "array",
+      "description": "Ordered list of slide definitions with title, content, speaker notes, draft markers, and data references",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slide_number": {
+            "type": "integer",
+            "description": "1-based slide position in the deck"
+          },
+          "title": {
+            "type": "string",
+            "description": "Slide title text"
+          },
+          "speaker_notes_present": {
+            "type": "boolean",
+            "description": "Whether speaker notes are attached to this slide"
+          },
+          "draft_marker_present": {
+            "type": "boolean",
+            "description": "Whether the draft marker appears on this slide"
+          },
+          "chart_references": {
+            "type": "array",
+            "description": "References to chart data used on this slide"
+          }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "description": "QA result summary for this deck including safety check status and hard fail flags"
+    }
+  },
+  "additionalProperties": true
+}

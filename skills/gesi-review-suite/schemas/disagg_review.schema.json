@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/disagg_review.schema.json",
+  "title": "Disaggregation Review",
+  "description": "Disaggregation completeness review results. Tightened Phase 4 — enforces D-01 threshold rules, dimension status enum, blocked_dimensions, and data_collection_recommendations.",
+  "type": "object",
+  "required": ["session_id", "dimensions_checked", "completeness_scores", "blocked_dimensions", "data_collection_recommendations", "warnings", "overall_completeness_score"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "dimensions_checked": {
+      "type": "array",
+      "description": "List of disaggregation dimensions reviewed (e.g., sex, age, disability, location)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "completeness_scores": {
+      "type": "object",
+      "description": "Completeness score per dimension. Keys are dimension names. Each value includes non_null_count, total_rows, completeness_score (0-1), status, and recommendation.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["non_null_count", "total_rows", "completeness_score", "status", "recommendation"],
+        "properties": {
+          "non_null_count": {
+            "type": "integer",
+            "description": "Count of non-null values for this dimension column"
+          },
+          "total_rows": {
+            "type": "integer",
+            "description": "Total number of rows in the dataset"
+          },
+          "completeness_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Non-null rate for this dimension (non_null_count / total_rows, per D-02)"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["reportable", "blocked", "absent", "warning"],
+            "description": "Dimension status: reportable (completeness >= 0.80 per D-01), blocked (below 80%), absent (no data / column missing), warning (single-dimension per D-04)"
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "Human-readable recommendation based on dimension status"
+          }
+        }
+      }
+    },
+    "blocked_dimensions": {
+      "type": "array",
+      "description": "Dimensions blocked from equity analysis due to completeness below 80% threshold (per D-01)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_collection_recommendations": {
+      "type": "array",
+      "description": "Data collection improvement recommendations for blocked/absent dimensions (per D-01)",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "recommendation"],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "description": "Dimension name"
+          },
+          "recommendation": {
+            "type": "string",
+            "description": "Data collection improvement recommendation"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Warnings including single-dimension availability flags (per D-04)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_completeness_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Average completeness score across all dimensions checked"
+    }
+  },
+  "additionalProperties": true
+}

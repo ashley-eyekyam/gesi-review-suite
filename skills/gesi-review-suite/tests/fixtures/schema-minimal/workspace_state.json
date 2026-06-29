@@ -1,0 +1,44 @@
+{
+  "session_id": "test-session-001",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "active_workflow": "unknown",
+  "safety_status": "unknown",
+  "current_stage": "intake",
+  "completed_stages": [],
+  "blocked_stages": [],
+  "selected_outputs": [],
+  "paths": {
+    "intake": "workspace/test-session-001/intake",
+    "inputs": "workspace/test-session-001/inputs",
+    "normalised": "workspace/test-session-001/normalised",
+    "stage_outputs": "workspace/test-session-001/stage-outputs",
+    "outputs": "workspace/test-session-001/outputs",
+    "logs": "workspace/test-session-001/logs",
+    "handoffs": "workspace/test-session-001/handoffs"
+  },
+  "intake_path": null,
+  "file_manifest_path": null,
+  "source_files": {
+    "originals": [],
+    "normalised_assets": []
+  },
+  "brand": {
+    "organisation": "Eyekyam Risk Resolutions",
+    "contact_emails": [
+      "ashley@eyekyam.com",
+      "vidya@eyekyam.com"
+    ],
+    "client_branding_requested": false
+  },
+  "human_review_required": false,
+  "blocked_state": null,
+  "output_permissions": {
+    "internal": false,
+    "client_safe": false,
+    "external": false,
+    "public": false,
+    "reason": "No output permissions assigned in minimal schema fixture."
+  },
+  "resume_hint": "Minimal fixture only."
+}

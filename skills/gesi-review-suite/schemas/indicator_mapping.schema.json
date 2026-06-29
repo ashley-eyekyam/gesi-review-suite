@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gesi-review-suite/schemas/indicator_mapping.schema.json",
+  "title": "Indicator Mapping",
+  "description": "Indicator mapping contract for MAP-06, MAP-07, MAP-08. Tightened Phase 3 — includes generic indicator types, calculation methods, denominator sources, the four MAP-07 uncertainty flags, and human_questions.",
+  "type": "object",
+  "required": ["session_id", "created_at", "indicators", "unmapped_fields"],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Unique session identifier for this workspace run"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp when the indicator mapping was created"
+    },
+    "indicators": {
+      "type": "array",
+      "description": "Array of indicator mapping entries linking user indicators to generic GESI indicator types",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_indicator": {
+            "type": "string",
+            "description": "Original indicator name from user data"
+          },
+          "generic_type": {
+            "type": "string",
+            "description": "Generic indicator type: count, access, completion, retention, outcome, satisfaction, leadership"
+          },
+          "calculation_method": {
+            "type": "string",
+            "description": "Proposed calculation method for this indicator"
+          },
+          "denominator_source": {
+            "type": "string",
+            "description": "Source of denominator for calculation, if determinable"
+          },
+          "flags": {
+            "type": "object",
+            "description": "MAP-07 uncertainty flags — never invent denominators or donor standards (MAP-08)",
+            "properties": {
+              "unclear_denominator": {
+                "type": "boolean",
+                "description": "No explicit denominator field detected for this indicator"
+              },
+              "uncalculable_indicator": {
+                "type": "boolean",
+                "description": "Calculation method requires absent data fields"
+              },
+              "missing_data_dictionary_context": {
+                "type": "boolean",
+                "description": "No data dictionary available to confirm indicator definition"
+              },
+              "donor_alignment_uncertain": {
+                "type": "boolean",
+                "description": "No matching donor standard or reporting requirement found"
+              }
+            }
+          },
+          "confidence_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Confidence score for the indicator mapping (0-1)"
+          }
+        }
+      }
+    },
+    "unmapped_fields": {
+      "type": "array",
+      "description": "List of fields or indicators that could not be mapped to standard types",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_questions": {
+      "type": "array",
+      "description": "Questions requiring human confirmation before analysis (MAP-07 flags surfaced here)"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,125 @@
+# intake/intake_validation_rules.yaml - Validation rules for GESI review intake responses.
+
+version: "1.0.0"
+phase: 2
+
+validation_rules:
+  - rule_id: VR-REQUIRED-CORE
+    applies_to:
+      - Q-PURPOSE-PRIMARY
+      - Q-AUDIENCE-PRIMARY
+      - Q-AUDIENCE-FACING
+      - Q-DATA-STATUS
+      - Q-SAFETY-SENSITIVE
+      - Q-SAFETY-CONSENT
+      - Q-DIMENSIONS
+      - Q-COMPARISON
+      - Q-OUTPUTS
+      - Q-FILES-SOURCES
+      - Q-REVIEW-REQUIREMENTS
+    rule_type: required
+    condition: question.required == true
+    check: answer is not null, not empty, and matches the expected question type
+    error_message: This answer is required before the review can proceed safely.
+    severity: error
+    blocks_progression: true
+    phase: 2
+
+  - rule_id: VR-ONE-RETRY-TO-GAP
+    applies_to:
+      - Q-INDICATORS
+      - Q-FILES-SOURCES
+      - Q-DATA-STATUS
+    rule_type: clarification_limit
+    condition: answer is vague, incomplete, or insufficient after an initial prompt
+    check: retry once, then record unresolved gap if safe continuation is possible
+    error_message: I need one clarification. If this remains unresolved, I will record it as a gap and continue only where safe.
+    severity: warning
+    retry_limit: 1
+    records_unresolved_gap: true
+    stores_to: intake_metadata.unresolved_gaps
+    unresolved_gap_fields:
+      - question_id
+      - field
+      - reason
+      - safe_to_continue
+      - recorded_after_retry
+    phase: 2
+
+  - rule_id: VR-ENUM-USE-CASE
+    applies_to:
+      - Q-PURPOSE-PRIMARY
+    rule_type: enum_value
+    condition: always
+    check: answer is one of donor_annex, equity_gap_review, proposal_evidence_pack, baseline_midline_endline_review, data_collection_improvement_note, client_presentation
+    error_message: Select one supported review purpose so the orchestrator can choose the workflow.
+    severity: error
+    phase: 2
+
+  - rule_id: VR-OUTPUT-REQUIRES-AUDIENCE
+    applies_to:
+      - Q-AUDIENCE-PRIMARY
+      - Q-AUDIENCE-SECONDARY
+      - Q-OUTPUTS
+    rule_type: cross_field
+    condition: outputs.requested is not empty
+    check: audience.primary and audience.facing are present before output confirmation
+    error_message: Requested outputs need a confirmed audience and facing mode for safety filtering.
+    severity: error
+    blocks_progression: true
+    phase: 2
+
+  - rule_id: VR-SENSITIVE-CONSENT-CHECK
+    applies_to:
+      - Q-SAFETY-SENSITIVE
+      - Q-SAFETY-CONSENT
+    rule_type: conditional
+    condition: safety.sensitive_categories_present contains any category other than no_sensitive_categories_known
+    check: consent_status is documented, documented_for_external_aggregate_reporting, or internal_analysis_only; otherwise block external/public outputs
+    error_message: Sensitive categories require documented consent status and may require specialist review before outputs.
+    severity: error
+    blocks_external_outputs_when_unmet: true
+    phase: 2
+
+  - rule_id: VR-ADVANCED-JSON-EXPLICIT
+    applies_to:
+      - Q-ADVANCED-INTAKE-JSON
+    rule_type: advanced_import
+    condition: structured JSON intake is supplied or requested
+    check: advanced_only is true, source_mode is advanced_json_import, and JSON validates against schemas/intake.schema.json
+    error_message: Completed intake JSON is available only as an explicit advanced import path.
+    severity: error
+    blocks_normal_question_order: true
+    phase: 2
+
+  - rule_id: VR-FILE-TYPE-SUPPORTED
+    applies_to:
+      - Q-FILES-SOURCES
+      - Q-FILES-TEMPLATES
+      - Q-ADVANCED-INTAKE-JSON
+    rule_type: file_type
+    condition: file path or upload is provided
+    check: extension is one of csv, xlsx, xls, ods, json, docx, pdf, pptx, png, jpg, jpeg, webp, txt, md and category is supported by the question
+    error_message: Provide a supported file type or record the unsupported file as an unresolved input gap.
+    severity: error
+    supported_formats:
+      - csv
+      - xlsx
+      - xls
+      - ods
+      - json
+      - docx
+      - pdf
+      - pptx
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - txt
+      - md
+    supported_template_categories:
+      - document_template
+      - donor_template
+      - text_template
+      - completed_intake_json
+    phase: 2

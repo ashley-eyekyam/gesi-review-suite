@@ -1,0 +1,99 @@
+# donor-keywords.yaml
+# Starter seed with common donor name patterns and their reporting style preferences
+# Status: starter seed; validate against actual donor frameworks during Phase 3
+
+donors:
+  eu_intpa:
+    display_name: "European Union — INTPA (International Partnerships)"
+    style_hint: "eu_framework"
+    pattern_keywords:
+      - "EU"
+      - "European Union"
+      - "INTPA"
+      - "EuropeAid"
+      - "EU-funded"
+      - "European Commission"
+    required_disaggregation:
+      - sex
+      - age
+      - disability
+    reporting_notes: >
+      EU INTPA expects gender marker scores aligned with OECD-DAC methodology. Results frameworks
+      typically require sex-disaggregated reach and participation data at output level. Disability
+      disaggregation is increasingly mandatory. Use references/donor-patterns/eu-intpa-results.md.
+
+  usaid:
+    display_name: "USAID — United States Agency for International Development"
+    style_hint: "usaid_gender_policy"
+    pattern_keywords:
+      - "USAID"
+      - "US Agency"
+      - "United States Agency"
+      - "AID"
+      - "PEPFAR"
+    required_disaggregation:
+      - sex
+      - age
+    reporting_notes: >
+      USAID Gender Policy 2023 requires gender integration across all programme areas. PEPFAR
+      requires HIV-specific disaggregation (age, sex, key population) — see highly sensitive fields
+      in sensitive-fields.yaml. Use references/donor-patterns/usaid-gender-and-inclusive-development.md.
+
+  gcf:
+    display_name: "Green Climate Fund"
+    style_hint: "climate_gender"
+    pattern_keywords:
+      - "GCF"
+      - "Green Climate Fund"
+      - "climate finance"
+      - "UNFCCC"
+    required_disaggregation:
+      - sex
+      - age
+      - vulnerability
+    reporting_notes: >
+      GCF gender policy requires gender-responsive approaches with sex-disaggregated data and
+      evidence of addressing gender barriers to climate adaptation. Climate vulnerability
+      intersections with gender, age, and disability are expected. Use references/donor-patterns/gcf-gender-and-climate.md.
+
+  un_agencies:
+    display_name: "UN Agencies (UNICEF, UNHCR, UNDP, UN Women, etc.)"
+    style_hint: "un_gender_mainstreaming"
+    pattern_keywords:
+      - "UNICEF"
+      - "UNHCR"
+      - "UNDP"
+      - "UN Women"
+      - "WFP"
+      - "WHO"
+      - "OCHA"
+      - "United Nations"
+    required_disaggregation:
+      - sex
+      - age
+      - disability
+      - location
+    reporting_notes: >
+      UN agencies follow the IASC Gender with Age Marker and OCHA data responsibility guidelines.
+      Washington Group Short Set disability questions are the standard. Humanitarian programmes
+      must apply data responsibility protocols — see references/standards/ocha-data-responsibility.md.
+
+  bilateral_generic:
+    display_name: "Generic Bilateral Donor"
+    style_hint: "generic_donor"
+    pattern_keywords:
+      - "DFID"
+      - "FCDO"
+      - "SIDA"
+      - "GIZ"
+      - "JICA"
+      - "KOICA"
+      - "AusAID"
+      - "bilateral"
+    required_disaggregation:
+      - sex
+      - age
+    reporting_notes: >
+      Generic bilateral donor frameworks typically require at minimum sex and age disaggregation
+      at output level. Check the specific donor's results framework for additional requirements.
+      Use references/donor-patterns/generic-donor-reporting.md as the baseline.

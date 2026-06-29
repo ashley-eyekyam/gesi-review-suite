@@ -1,0 +1,41 @@
+participant_id,sex,age,district,attended_activity
+PART-001,M,28,North_District,yes
+PART-002,F,45,South_District,yes
+PART-003,male,33,East_District,no
+PART-004,Female,22,West_District,yes
+PART-005,FEMALE,52,North_District,yes
+PART-006,1,38,South_District,no
+PART-007,2,19,East_District,yes
+PART-008,Not stated,61,West_District,yes
+PART-009,prefer not to say,29,North_District,yes
+PART-010,,34,South_District,no
+PART-011,M,18-24,East_District,yes
+PART-012,F,adult,West_District,yes
+PART-013,male,25-34,North_District,yes
+PART-014,Female,35-49,South_District,yes
+PART-015,FEMALE,23,East_District,no
+PART-016,1,42,West_District,yes
+PART-017,2,36,North_District,yes
+PART-018,Not stated,25,South_District,yes
+PART-019,prefer not to say,49,East_District,yes
+PART-020,,55,West_District,no
+PART-021,M,21,North_District,yes
+PART-022,F,67,South_District,yes
+PART-023,male,30,East_District,yes
+PART-024,Female,44,West_District,no
+PART-025,FEMALE,53,North_District,yes
+PART-026,1,27,South_District,yes
+PART-027,2,40,East_District,yes
+PART-028,Not stated,18,West_District,yes
+PART-029,prefer not to say,63,North_District,no
+PART-030,,35,South_District,yes
+PART-031,M,28,East_District,yes
+PART-032,F,47,West_District,yes
+PART-033,male,24,North_District,no
+PART-034,Female,59,South_District,yes
+PART-035,FEMALE,32,East_District,yes
+PART-036,1,70,West_District,yes
+PART-037,2,38,North_District,yes
+PART-038,Not stated,20,South_District,no
+PART-039,prefer not to say,51,East_District,yes
+PART-040,,43,West_District,yes
