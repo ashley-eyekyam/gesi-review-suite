@@ -1,7 +1,5 @@
 # QA Rubric
 
-**Status: Phase 7 implementation complete.**
-
 This rubric defines the pass/fail criteria for all 11 QA checks across five quality dimensions. Each check is evaluated by `qa_runner.py` and contributes to a per-dimension score. Scores are informational — the hard/soft fail classification is the delivery gate.
 
 ## Data Safety

@@ -1,7 +1,5 @@
 # Routing Matrix
 
-**Status:** Implemented in Phase 2 Plan 03.
-
 This matrix tells the orchestrator how to choose one primary workflow from
 confirmed intake answers. Routing is driven by `purpose.primary_use_case` plus
 `outputs.requested_outputs` (D-14). Audience changes output modes, review

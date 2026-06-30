@@ -6,7 +6,7 @@ phase: "3"
 
 # GESI Field Mapper — Internal Stage Skill
 
-**Status: loaded by relative path only — not a top-level skill. Implemented in Phase 3.**
+Internal stage skill — loaded by the orchestrator via relative path; not a top-level skill.
 
 ## Purpose
 

@@ -1,7 +1,5 @@
 # Indicator Taxonomy
 
-**Status: implemented in Phase 3.**
-
 This file defines the taxonomy of GESI indicators used by the indicator mapper to classify available data fields. The taxonomy provides a structured hierarchy of indicator categories, each with its standard definition, the field types required to calculate it, the calculation method reference, and applicable dimensions for disaggregation. The taxonomy aligns with the reference fragments in `references/indicator-library/`.
 
 ## Generic Indicator Types (per MAP-06)

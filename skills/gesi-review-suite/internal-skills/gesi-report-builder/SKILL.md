@@ -6,8 +6,6 @@ phase: "6"
 
 # GESI Report Builder — Internal Stage Skill
 
-**Status: Phase 6 implementation**
-
 ## Purpose
 
 Assembles the structured report JSON from all upstream stage outputs and renders it to DOCX, PDF, and Markdown outputs using Eyekyam-branded templates, applying the required safety notes, method notes, limitations, and human review checklist.

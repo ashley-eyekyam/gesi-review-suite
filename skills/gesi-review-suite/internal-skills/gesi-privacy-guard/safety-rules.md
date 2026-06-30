@@ -1,7 +1,5 @@
 # Safety Rules
 
-**Status: Phase 3 implementation.**
-
 This file defines the complete set of safety rules enforced by the GESI privacy guard at both the pre-analysis and pre-output passes. Rules are ordered from most restrictive (hard stops) to advisory (caution flags).
 
 ## Rule 1: Direct Identifier Hard Stop — SAFE-01, SAFE-02, D-07

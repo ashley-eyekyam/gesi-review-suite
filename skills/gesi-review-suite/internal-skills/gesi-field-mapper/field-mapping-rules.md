@@ -1,7 +1,5 @@
 # Field Mapping Rules
 
-**Status: implemented in Phase 3.**
-
 This file defines the rules for mapping source data fields and document section labels to standard GESI concepts. These rules govern how the field mapper selects among candidate standard concepts, assigns confidence scores, identifies ambiguous cases requiring confirmation, and records unmapped fields with structured reasons. The rules align with the alias lookup table in `assets/lookup-tables/common-field-names.yaml`.
 
 ## Standard Concept Vocabulary

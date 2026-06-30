@@ -6,8 +6,6 @@ phase: "6"
 
 # GESI Deck Builder — Internal Stage Skill
 
-**Status: Phase 6 implementation**
-
 ## Purpose
 
 Builds a structured PPTX presentation from the review findings and recommendations, applying Eyekyam branding and ensuring that only external-safe findings are included in the deck output.

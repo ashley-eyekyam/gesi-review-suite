@@ -1,7 +1,5 @@
 # Action Matrix Rules
 
-**Status: Phase 5 implementation complete.**
-
 This file defines the rules for constructing the action matrix output from the structured recommendations produced by the action planner. These rules specify the action matrix table structure, how recommendations are ordered and grouped, what information appears in each column, and how the matrix is exported.
 
 ## Action Matrix Column Structure

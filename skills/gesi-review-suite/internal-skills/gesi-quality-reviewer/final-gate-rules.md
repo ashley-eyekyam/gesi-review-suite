@@ -1,7 +1,5 @@
 # Final Gate Rules
 
-**Status: Phase 7 implementation complete.**
-
 This file defines the three delivery gate states and the re-run protocol. The gate is the final control point before outputs leave the controlled workspace.
 
 ## Clean Pass

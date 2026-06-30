@@ -1,7 +1,5 @@
 # File Type Rules
 
-**Status: loaded by relative path only — not a top-level skill.**
-
 This file defines the detection and routing rules for all supported input file types. These rules govern how the ingest profiler identifies each file format (by extension and MIME type), which extraction script to invoke, what output format to expect, and how to handle unsupported or ambiguous file types gracefully.
 
 ## Supported Format Allowlist

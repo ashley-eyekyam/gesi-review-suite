@@ -6,7 +6,7 @@ phase: "3"
 
 # GESI Privacy Guard — Internal Stage Skill
 
-**Status: Phase 3 implementation. Loaded by relative path only — not a top-level skill.**
+Internal stage skill — loaded by the orchestrator via relative path; not a top-level skill.
 
 ## Purpose
 

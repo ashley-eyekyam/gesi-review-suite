@@ -1,7 +1,5 @@
 # Deck Structures
 
-**Status: scaffolded; implementation belongs to Phase 6.**
-
 This file defines the slide structure for each supported deck type. When fully implemented, each structure specifies the ordered slides, what content each slide draws from the report JSON, what PPTX layout to use, and what safety markers are mandatory. Deck structures map to the `templates/pptx/` template files.
 
 ## TODO (Phase 6)

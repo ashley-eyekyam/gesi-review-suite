@@ -1,6 +1,6 @@
 # Data Gap Rules
 
-**Status: implemented Phase 4. Defines classification and response rules for data gaps identified by the disaggregation checker.**
+Defines classification and response rules for data gaps identified by the disaggregation checker.
 
 ## Gap Type Classification
 

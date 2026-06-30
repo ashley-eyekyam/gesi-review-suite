@@ -1,6 +1,6 @@
 # GESI Review Suite Reference Library Index
 
-**Status:** Phase 1 starter — 55 reference fragments. All fragments require source validation before treating summaries as authoritative.
+55 reference fragments. All fragments require source validation before treating summaries as authoritative.
 
 This index lists all reference fragments in the GESI Review Suite knowledge base. Fragments are loaded selectively by `scripts/asset_loader.py` based on the programme context, dimensions in scope, and output type requested. Each fragment ID follows the pattern `KB-<CATEGORY>-<SLUG>`.
 

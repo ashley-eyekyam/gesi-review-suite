@@ -1,6 +1,6 @@
 # Parity Rules
 
-**Status: implemented Phase 4. Defines parity ratio calculation rules used by the equity analyser per D-05 through D-08 and D-16.**
+Defines parity ratio calculation rules used by the equity analyser per D-05 through D-08 and D-16.
 
 ## Parity Ratio Formula
 

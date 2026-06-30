@@ -1,7 +1,5 @@
 # Calculation Methods
 
-**Status: implemented in Phase 3.**
-
 This file defines the calculation methods available for each indicator category. These methods specify the deterministic formula, the required input columns, the expected output columns, the applicable script in `scripts/`, and the caveat conditions that must accompany the result. All calculations that can be performed deterministically should use the specified script; model-level interpretation comes after script outputs are available.
 
 ## Count and Percentage

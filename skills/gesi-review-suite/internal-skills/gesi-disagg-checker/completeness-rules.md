@@ -1,6 +1,6 @@
 # Completeness Rules
 
-**Status: implemented Phase 4. Defines the completeness assessment rules for the disaggregation checker per D-01 through D-04.**
+Defines the completeness assessment rules for the disaggregation checker per D-01 through D-04.
 
 ## Completeness Threshold Bands
 

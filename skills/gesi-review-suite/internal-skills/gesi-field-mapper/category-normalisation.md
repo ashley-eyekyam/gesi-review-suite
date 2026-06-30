@@ -1,7 +1,5 @@
 # Category Normalisation
 
-**Status: implemented in Phase 3.**
-
 This file defines the rules for normalising category values within mapped fields. These rules govern how the field mapper converts inconsistent, mixed-case, abbreviated, or non-standard category values into the canonical form required for disaggregation analysis. The rules align with `assets/lookup-tables/common-category-values.yaml` and preserve original values alongside normalised equivalents.
 
 ## Sex and Gender Normalisation

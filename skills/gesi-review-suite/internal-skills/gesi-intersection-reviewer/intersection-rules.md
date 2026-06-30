@@ -1,6 +1,6 @@
 # Intersection Rules
 
-**Status: implemented Phase 4. Defines rules for selecting, performing, and reviewing intersectional analyses per D-09, D-10, D-11, and D-12.**
+Defines rules for selecting, performing, and reviewing intersectional analyses per D-09, D-10, D-11, and D-12.
 
 ## Eligible Dimension Pairs (2-Way Default)
 

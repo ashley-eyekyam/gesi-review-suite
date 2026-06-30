@@ -1,7 +1,5 @@
 # Slide Rules
 
-**Status: scaffolded; implementation belongs to Phase 6.**
-
 This file defines the content and formatting rules applied to individual slides during deck rendering. When fully implemented, these rules govern how evidence is presented on slides, what language must be used vs. avoided, how data tables are formatted, and where safety markers appear. Slide rules apply after deck structure selection from `deck-structures.md`.
 
 ## TODO (Phase 6)

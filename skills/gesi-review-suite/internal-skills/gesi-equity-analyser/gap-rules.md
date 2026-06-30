@@ -1,6 +1,6 @@
 # Gap Rules
 
-**Status: implemented Phase 4. Defines equity gap identification, severity classification, and reporting rules per D-06 and D-15.**
+Defines equity gap identification, severity classification, and reporting rules per D-06 and D-15.
 
 ## Four-Tier Gap Severity Classification (D-06)
 

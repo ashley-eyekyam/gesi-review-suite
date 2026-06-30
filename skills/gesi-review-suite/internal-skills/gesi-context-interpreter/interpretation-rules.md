@@ -1,7 +1,5 @@
 # Interpretation Rules
 
-**Status: Phase 5 implementation complete.**
-
 This file defines the rules for converting quantitative findings into safe narrative interpretations. These rules govern what language constructs are permitted, what evidence basis is required before a finding can be stated, how confidence levels are assigned to interpretations, and what contextual factors must be acknowledged when generating programme-context findings from limited data.
 
 ## Permitted Language Constructs

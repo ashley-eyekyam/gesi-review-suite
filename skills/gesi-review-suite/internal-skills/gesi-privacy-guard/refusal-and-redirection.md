@@ -1,7 +1,5 @@
 # Refusal and Redirection
 
-**Status: Phase 3 implementation.**
-
 This file defines the refusal and redirection responses the privacy guard uses when a hard stop is triggered or when the user requests output that cannot be safely produced. All templates use generic/fictional descriptions — no real case data.
 
 ## Core Principles

@@ -1,7 +1,5 @@
 # Dashboard Structures
 
-**Status: scaffolded; implementation belongs to Phase 6.**
-
 This file defines the component structure for the standalone HTML dashboard. When fully implemented, these structures specify what chart types, table components, and narrative panels make up the dashboard, how they are ordered, what data source each component uses from the dashboard_state.json, and how client-safe and internal-review modes differ in the displayed components.
 
 ## TODO (Phase 6)

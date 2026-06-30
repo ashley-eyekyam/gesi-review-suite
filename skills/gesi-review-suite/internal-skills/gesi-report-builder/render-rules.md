@@ -1,7 +1,5 @@
 # Render Rules
 
-**Status: scaffolded; implementation belongs to Phase 6.**
-
 This file defines the rendering rules applied when converting the report JSON source model to DOCX, PDF, and Markdown outputs. When fully implemented, these rules specify how each JSON field maps to a document element (heading, paragraph, table, callout box), how Eyekyam brand settings from `brand/brand.yaml` are applied to each element type, and how safety markers (Draft for human review, suppression notes, review checklists) are inserted at the correct positions.
 
 ## TODO (Phase 6)

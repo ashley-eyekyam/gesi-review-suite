@@ -6,7 +6,7 @@ phase: "2"
 
 # GESI Orchestrator — Internal Stage Skill
 
-**Status: Phase 2 — Executable orchestrator instructions. Loaded by relative path only — not a top-level skill.**
+Internal stage skill — loaded by the orchestrator via relative path; not a top-level skill.
 
 ## Purpose
 

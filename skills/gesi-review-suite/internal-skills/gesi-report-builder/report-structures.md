@@ -1,7 +1,5 @@
 # Report Structures
 
-**Status: scaffolded; implementation belongs to Phase 6.**
-
 This file defines the section structure for each supported report type. When fully implemented, each structure specifies the ordered sections, what content each section draws from (which upstream JSON object), what template file it maps to, and what safety notes and review requirements are mandatory in each section. Report structures map to the `templates/docx/` and `templates/markdown/` files.
 
 ## TODO (Phase 6)

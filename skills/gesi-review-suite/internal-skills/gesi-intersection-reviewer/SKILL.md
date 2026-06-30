@@ -6,7 +6,7 @@ phase: "4"
 
 # GESI Intersection Reviewer — Internal Stage Skill
 
-**Status: implemented Phase 4; loaded by relative path only — not a top-level skill.**
+Internal stage skill — loaded by the orchestrator via relative path; not a top-level skill.
 
 ## Purpose
 

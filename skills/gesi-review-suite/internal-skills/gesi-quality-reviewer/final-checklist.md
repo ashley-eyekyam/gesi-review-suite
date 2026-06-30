@@ -1,7 +1,5 @@
 # Final Review Checklist
 
-**Status: Phase 7 implementation complete.**
-
 > **Note on file roles:** This file (`internal-skills/gesi-quality-reviewer/final-checklist.md`) is a static reference checklist template that lives inside the package. At runtime, `qa_hook.py` generates a session-specific `final_review_checklist.md` in `workspace/qa/` — that file is an instance populated with session-specific QA findings. This static template documents what every instance must cover. Both files coexist; they are not duplicates.
 
 ---

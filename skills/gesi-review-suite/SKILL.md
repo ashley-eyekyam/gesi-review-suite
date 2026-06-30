@@ -15,8 +15,6 @@ metadata:
 
 # GESI Review Suite
 
-**Status: Phase 2 — Orchestration implemented. Start or resume a GESI review through the orchestrator below.**
-
 ## Overview
 
 This is the top-level entrypoint for the GESI Review Suite. It coordinates a structured, safety-gated gender equality and social inclusion review workflow for development-sector practitioners.
@@ -51,22 +49,22 @@ python scripts/asset_loader.py --stage <stage_name> --use-cases <use_case>
 
 Internal stage skills are located under `internal-skills/<skill-name>/` and loaded by the orchestrator at runtime using relative paths. They are instruction content, not entry points.
 
-| Stage | Skill Path | Phase |
-|-------|-----------|-------|
-| Orchestration | `internal-skills/gesi-orchestrator/SKILL.md` | Phase 2 |
-| Ingest and Profile | `internal-skills/gesi-ingest-profiler/SKILL.md` | Phase 3 |
-| Privacy Guard | `internal-skills/gesi-privacy-guard/SKILL.md` | Phase 3 |
-| Field Mapping | `internal-skills/gesi-field-mapper/SKILL.md` | Phase 3 |
-| Indicator Mapping | `internal-skills/gesi-indicator-mapper/SKILL.md` | Phase 3 |
-| Disaggregation Check | `internal-skills/gesi-disagg-checker/SKILL.md` | Phase 4 |
-| Equity Analysis | `internal-skills/gesi-equity-analyser/SKILL.md` | Phase 4 |
-| Intersection Review | `internal-skills/gesi-intersection-reviewer/SKILL.md` | Phase 4 |
-| Context Interpretation | `internal-skills/gesi-context-interpreter/SKILL.md` | Phase 5 |
-| Action Planning | `internal-skills/gesi-action-planner/SKILL.md` | Phase 5 |
-| Report Building | `internal-skills/gesi-report-builder/SKILL.md` | Phase 6 |
-| Deck Building | `internal-skills/gesi-deck-builder/SKILL.md` | Phase 6 |
-| Dashboard Building | `internal-skills/gesi-dashboard-builder/SKILL.md` | Phase 6 |
-| Quality Review | `internal-skills/gesi-quality-reviewer/SKILL.md` | Phase 7 |
+| Stage | Skill Path |
+|-------|-----------|
+| Orchestration | `internal-skills/gesi-orchestrator/SKILL.md` |
+| Ingest and Profile | `internal-skills/gesi-ingest-profiler/SKILL.md` |
+| Privacy Guard | `internal-skills/gesi-privacy-guard/SKILL.md` |
+| Field Mapping | `internal-skills/gesi-field-mapper/SKILL.md` |
+| Indicator Mapping | `internal-skills/gesi-indicator-mapper/SKILL.md` |
+| Disaggregation Check | `internal-skills/gesi-disagg-checker/SKILL.md` |
+| Equity Analysis | `internal-skills/gesi-equity-analyser/SKILL.md` |
+| Intersection Review | `internal-skills/gesi-intersection-reviewer/SKILL.md` |
+| Context Interpretation | `internal-skills/gesi-context-interpreter/SKILL.md` |
+| Action Planning | `internal-skills/gesi-action-planner/SKILL.md` |
+| Report Building | `internal-skills/gesi-report-builder/SKILL.md` |
+| Deck Building | `internal-skills/gesi-deck-builder/SKILL.md` |
+| Dashboard Building | `internal-skills/gesi-dashboard-builder/SKILL.md` |
+| Quality Review | `internal-skills/gesi-quality-reviewer/SKILL.md` |
 
 ## Safety Requirements
 
@@ -79,4 +77,4 @@ Internal stage skills are located under `internal-skills/<skill-name>/` and load
 
 See `README.md` for install and usage instructions.
 See `DISCLAIMER.md` for scope and liability notes.
-See `docs/USER_GUIDE.md` for full practitioner guidance (scaffolded; available Phase 7).
+See `docs/USER_GUIDE.md` for full practitioner guidance.

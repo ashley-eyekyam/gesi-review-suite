@@ -1,6 +1,6 @@
 # Sensitivity Matrix
 
-**Status: implemented Phase 4. Defines sensitivity classification logic for intersectional dimension combinations per D-10 and D-11.**
+Defines sensitivity classification logic for intersectional dimension combinations per D-10 and D-11.
 
 ## Dynamic YAML Detection (D-10)
 

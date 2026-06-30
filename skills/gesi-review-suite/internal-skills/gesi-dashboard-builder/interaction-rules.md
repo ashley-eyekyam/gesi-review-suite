@@ -1,7 +1,5 @@
 # Interaction Rules
 
-**Status: scaffolded; implementation belongs to Phase 6.**
-
 This file defines the interaction rules for the standalone HTML dashboard. When fully implemented, these rules specify what user interactions are supported (filtering, expanding panels, switching between client-safe and internal-review modes), how interactions are implemented in embedded JavaScript without external dependencies, and what safety constraints apply to interactive features.
 
 ## TODO (Phase 6)

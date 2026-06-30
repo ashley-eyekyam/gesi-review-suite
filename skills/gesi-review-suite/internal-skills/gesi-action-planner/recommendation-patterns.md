@@ -1,7 +1,5 @@
 # Recommendation Patterns
 
-**Status: Phase 5 implementation complete.**
-
 This file defines the recommendation pattern library used by the action planner to generate structured GESI recommendations. Each pattern provides a template recommendation structure for a specific type of GESI finding, including example action text, urgency band, responsible role, monitoring indicator type, and the finding type it applies to. Patterns are not scripts to follow verbatim — they are structured starting points that the model adapts to the specific programme context from intake.
 
 All 9 D-28 categories are covered: `programme_adaptation`, `data_collection_improvement`, `staffing_and_capacity`, `partnership`, `safeguarding`, `monitoring_and_evaluation`, `further_investigation`, `donor_reporting_caveats`, `specialist_review`.

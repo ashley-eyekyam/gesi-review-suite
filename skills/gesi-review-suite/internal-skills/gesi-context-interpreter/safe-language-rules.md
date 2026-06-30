@@ -1,7 +1,5 @@
 # Safe Language Rules
 
-**Status: Phase 5 implementation complete.**
-
 This file defines dimension-specific safe language rules applied during interpretation and output generation. These rules provide a comprehensive guide to inclusive, accurate, non-stigmatising language for GESI findings across five dimensions: disability, gender and sex, caste/tribe/ethnicity/race, poverty and vulnerability, and migration and displacement.
 
 Rules align with the reference fragments in `references/safe-language/` and the PRD's language requirements for UK English professional tone with accessible tables and caveats.

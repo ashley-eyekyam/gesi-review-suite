@@ -6,7 +6,7 @@ phase: "2"
 
 # GESI Ingest Profiler — Internal Stage Skill
 
-**Status: loaded by relative path only — not a top-level skill.**
+Internal stage skill — loaded by the orchestrator via relative path; not a top-level skill.
 
 ## Purpose
 

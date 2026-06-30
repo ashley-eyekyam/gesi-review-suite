@@ -1,7 +1,5 @@
 # Intake Normalisation
 
-**Status: loaded by relative path only — not a top-level skill.**
-
 This file defines the normalisation rules for converting raw user inputs (uploaded files, pasted text, narrative sections) into the standard internal formats used by downstream stage skills. These rules govern how the ingest profiler handles each input modality: how tabular data is cleaned and represented, how document sections are segmented, and how mixed-evidence inputs are inventoried.
 
 ## Tabular Normalisation

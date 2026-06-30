@@ -6,8 +6,6 @@ phase: "6"
 
 # GESI Dashboard Builder — Internal Stage Skill
 
-**Status: Phase 6 implementation**
-
 ## Purpose
 
 Generates a standalone offline HTML dashboard from the review findings, embedding all CSS and JavaScript, defaulting to client-safe mode, and never including raw personal data.
