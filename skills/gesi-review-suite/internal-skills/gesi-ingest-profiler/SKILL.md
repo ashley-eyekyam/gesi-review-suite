@@ -1,7 +1,9 @@
 ---
 name: gesi-ingest-profiler
-description: 
+description: Ingests mixed-format inputs, builds a file manifest, and extracts source caveats for subsequent analysis.
 phase: "2"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Ingest Profiler — Internal Stage Skill

@@ -1,7 +1,9 @@
 ---
 name: gesi-quality-reviewer
-description: Final QA gate: validates rendered outputs for identifier leaks, suppression compliance, claim support, calculation consistency, and required markers before any output is delivered.
+description: Validates rendered outputs for identifier leaks, suppression compliance, claim support, calculation consistency, and required markers before delivery.
 phase: "7"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Quality Reviewer — Internal Stage Skill

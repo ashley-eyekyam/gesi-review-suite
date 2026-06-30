@@ -1,7 +1,9 @@
 ---
 name: gesi-deck-builder
-description: 
+description: Renders the JSON source model into a PPTX presentation deck.
 phase: "6"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Deck Builder — Internal Stage Skill

@@ -1,7 +1,9 @@
 ---
 name: gesi-dashboard-builder
-description: 
+description: Renders the JSON source model as a standalone offline HTML dashboard.
 phase: "6"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Dashboard Builder — Internal Stage Skill

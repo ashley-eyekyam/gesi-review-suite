@@ -1,7 +1,9 @@
 ---
 name: gesi-context-interpreter
-description: 
+description: Converts safe analysis artefacts into source-linked findings and caveated programme narratives.
 phase: "5"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Context Interpreter — Internal Stage Skill

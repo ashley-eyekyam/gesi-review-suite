@@ -1,7 +1,9 @@
 ---
 name: gesi-action-planner
-description: Generates evidence-linked, actionable programme recommendations connected to findings from the interpretation stage.
+description: Generates evidence-linked, actionable programme recommendations from the interpretation stage findings.
 phase: "5"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Action Planner — Internal Stage Skill

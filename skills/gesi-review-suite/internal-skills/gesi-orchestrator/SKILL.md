@@ -1,7 +1,9 @@
 ---
 name: gesi-orchestrator
-description: 
+description: Manages intake, workspace creation, workflow routing, and delegation to the appropriate pipeline stage.
 phase: "2"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Orchestrator — Internal Stage Skill

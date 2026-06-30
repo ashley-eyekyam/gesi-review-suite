@@ -1,7 +1,9 @@
 ---
 name: gesi-disagg-checker
-description: 
+description: Checks disaggregation completeness across mandatory dimensions and classifies data gaps for each indicator.
 phase: "4"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Disaggregation Checker — Internal Stage Skill

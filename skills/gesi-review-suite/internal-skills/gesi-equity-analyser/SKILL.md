@@ -1,7 +1,9 @@
 ---
 name: gesi-equity-analyser
-description: 
+description: Calculates parity ratios and gap metrics across GESI dimensions, classifying equity findings by severity tier.
 phase: "4"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Equity Analyser — Internal Stage Skill

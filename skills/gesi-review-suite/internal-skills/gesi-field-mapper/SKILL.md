@@ -1,7 +1,9 @@
 ---
 name: gesi-field-mapper
-description: 
+description: Maps dataset columns to canonical GESI dimensions including sex, age, disability, ethnicity, and geographic disaggregation.
 phase: "3"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Field Mapper — Internal Stage Skill

@@ -1,7 +1,9 @@
 ---
 name: gesi-privacy-guard
-description: 
+description: Scans for PII and consent issues, enforces suppression rules, and gates all downstream analysis stages.
 phase: "3"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Privacy Guard — Internal Stage Skill

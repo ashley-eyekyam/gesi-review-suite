@@ -1,7 +1,9 @@
 ---
 name: gesi-report-builder
-description: 
+description: Renders the JSON source model into DOCX and PDF programme reports.
 phase: "6"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Report Builder — Internal Stage Skill

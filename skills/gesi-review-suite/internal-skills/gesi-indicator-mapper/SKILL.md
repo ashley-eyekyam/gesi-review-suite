@@ -1,7 +1,9 @@
 ---
 name: gesi-indicator-mapper
-description: 
+description: Maps canonical GESI dimensions to donor indicator frameworks and calculates reporting-ready values.
 phase: "3"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Indicator Mapper — Internal Stage Skill

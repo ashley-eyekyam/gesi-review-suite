@@ -1,7 +1,9 @@
 ---
 name: gesi-intersection-reviewer
-description: 
+description: Reviews intersectional dimension combinations for analytical viability, applying small-cell suppression where required.
 phase: "4"
+disable-model-invocation: true
+user-invocable: false
 ---
 
 # GESI Intersection Reviewer — Internal Stage Skill
