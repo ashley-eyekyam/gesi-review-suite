@@ -56,12 +56,6 @@ Field mapping and normalisation — runs after privacy guard (pre-analysis pass)
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-field-mapper/SKILL.md
-```
-
 The model-level mapping task uses standard concept lookups from `common-field-names.yaml`. The deterministic script `scripts/field_mapper.py` handles alias matching; the model resolves ambiguous or novel field names and presents confirmation questions.
 
 ## Handoff Contract

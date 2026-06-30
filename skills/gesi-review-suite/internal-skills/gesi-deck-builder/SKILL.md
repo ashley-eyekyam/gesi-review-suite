@@ -78,12 +78,6 @@ Call `handoff_store.write_handoff("deck_build", result, workspace_path)` to pers
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-deck-builder/SKILL.md
-```
-
 Uses `scripts/render_pptx.py` for rendering. Deck content selection is driven by `deck_type` from intake audience mapping. Brand configuration flows through `brand_loader.load_brand()`.
 
 ## Handoff Contract

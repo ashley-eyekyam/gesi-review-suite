@@ -96,12 +96,6 @@ Call `handoff_store.write_handoff("output", result, workspace_path)` to persist 
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-report-builder/SKILL.md
-```
-
 Uses `scripts/report_json_builder.py` to assemble the master report JSON, then `scripts/render_docx.py`, `scripts/render_pdf.py`, and `scripts/render_markdown.py` for rendering. Uses `scripts/brand_loader.py` for brand configuration with workspace override support.
 
 ## Handoff Contract

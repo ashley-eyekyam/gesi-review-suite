@@ -44,12 +44,6 @@ Ingestion and normalisation — runs immediately after intake completes and work
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-ingest-profiler/SKILL.md
-```
-
 The orchestrator delegates ingestion to `hooks/ingest_hook.py` and `scripts/ingest_files.py` and related extraction scripts. This SKILL.md provides the stage instructions for model-level intake normalisation tasks (e.g., parsing pasted text tables, classifying document sections).
 
 ## Handoff Contract

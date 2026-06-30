@@ -107,12 +107,6 @@ Call `handoff_store.write_handoff("dashboard_build", result, workspace_path)` to
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-dashboard-builder/SKILL.md
-```
-
 Uses `scripts/render_dashboard_html.py` to generate the HTML file from the dashboard state JSON. Brand configuration flows through `theme-html.yaml` (CSS custom properties derived from `brand.yaml`). Chart library is bundled at `templates/html/chart_lib.min.js`.
 
 ## Handoff Contract

@@ -74,12 +74,6 @@ See `refusal-and-redirection.md` for refusal templates and `safety-rules.md` for
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-privacy-guard/SKILL.md
-```
-
 The orchestrator calls this skill at two defined checkpoints: after ingestion (pre-analysis pass) and before output generation (pre-output pass). The `safety_hook.py` hook handles both passes via `--pass pre_analysis` and `--pass pre_output` CLI arguments.
 
 ## Handoff Contract

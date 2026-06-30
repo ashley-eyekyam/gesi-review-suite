@@ -73,12 +73,6 @@ All user-facing content in this skill uses **UK English** spelling. This include
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-indicator-mapper/SKILL.md
-```
-
 The model selects indicators from the reference library and produces the calculation plan. Deterministic scripts in `scripts/` execute the plan.
 
 ## Handoff Contract

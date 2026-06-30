@@ -45,12 +45,6 @@ Interpretation — runs after equity analysis and intersection review (Phase 4),
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-context-interpreter/SKILL.md
-```
-
 The model generates interpretation text using `interpretation-rules.md` and `safe-language-rules.md` as guardrails and the safe-language reference fragments for claim patterns. The `scripts/finding_builder.py` and `scripts/narrative_claim_checker.py` handle deterministic processing.
 
 ## Interpretation Workflow

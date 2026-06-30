@@ -47,12 +47,6 @@ Recommendation and action planning — runs after context interpretation (findin
 
 ## Loading Notes
 
-Loaded by the orchestrator at runtime using:
-
-```
-internal-skills/gesi-action-planner/SKILL.md
-```
-
 The model generates recommendation content using `recommendation-patterns.md` for template starting points and `action-matrix-rules.md` for structured output guidance. The `scripts/recommendation_builder.py` handles deterministic template matching, evidence basis construction, and prioritisation.
 
 ## Recommendation Generation Workflow
