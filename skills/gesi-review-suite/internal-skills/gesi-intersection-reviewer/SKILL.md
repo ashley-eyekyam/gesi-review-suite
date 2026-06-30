@@ -56,25 +56,7 @@ The deterministic script `scripts/intersectional_table.py` generates cross-tabul
 
 ## Intersection Rules (D-09 through D-12)
 
-### D-09: 2× Threshold for Sensitive Combinations
-
-Sensitive intersections (1+ highly_sensitive OR 2+ sensitive fields, per D-10) use 2× the standard cell suppression threshold. At the default threshold of 5, cells with count < 10 are suppressed for sensitive combinations.
-
-### D-10: Dynamic YAML Detection
-
-Sensitive dimension combinations are detected dynamically from `assets/lookup-tables/sensitive-fields.yaml`. The file is read at runtime via `yaml.safe_load()`. Field names are normalised (lowercase, underscores stripped) before comparison against dimension names. No static hard-coded list of sensitive combinations.
-
-### D-11: Two-Tier Visibility Classification
-
-| Visibility | Condition | Behaviour |
-|-----------|-----------|-----------|
-| **blocked** | 2+ highly_sensitive fields intersect | No intersection cells produced. Only the blocked combination name appears in `blocked_combinations`. |
-| **internal_only** | 1+ highly_sensitive OR 2+ sensitive fields intersect | Cells produced but flagged as internal_only. Stricter threshold (2×) applied. |
-| **external_safe** | 0 highly_sensitive AND ≤1 sensitive field | Standard threshold applied. Cells may appear in external-safe exports. |
-
-### D-12: 2-Way Default
-
-Default intersection analysis builds one cross-tabulation for every pair of reportable dimensions. 3-way intersections (e.g., sex × disability × location) are only computed when explicitly requested, and use 3× the standard threshold (n<15 at default) with a prominent small-cell risk caveat.
+Intersection rules: stricter suppression for sensitive combinations, dynamic YAML sensitivity detection, visibility-tier classification, and default pairwise (with on-request multi-way) analysis. See `intersection-rules.md` for the full D-09 through D-12 definitions (multipliers, suppression thresholds, visibility tiers).
 
 ## Handoff Expectations
 

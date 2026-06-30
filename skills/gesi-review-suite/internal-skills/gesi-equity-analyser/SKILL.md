@@ -57,26 +57,7 @@ The deterministic scripts `scripts/group_counts.py` and `scripts/equity_gap.py` 
 
 ## Parity Methodology (D-05 through D-08)
 
-### D-05: Largest-Group Baseline
-
-Default baseline = the group with the highest count in that dimension. No external census or target data required. The calculation log records which group was used as baseline for every parity calculation.
-
-### D-06: Four-Tier Gap Severity
-
-| Gap Severity | Parity Ratio Range |
-|-------------|-------------------|
-| none | ≥ 0.95 |
-| marginal | 0.80 – 0.94 |
-| moderate | 0.50 – 0.79 |
-| severe | < 0.50 |
-
-### D-07: Available Indicators Only
-
-The equity analyser checks which indicator columns exist in the mapped data and calculates rates only for available indicators. If no satisfaction column exists, satisfaction parity is skipped — no false-zero flags.
-
-### D-08: Zero-Baseline Skip
-
-If the baseline group has count=0, or every group has count=0 for a dimension-indicator combination, parity calculation is skipped entirely. A "skipped — no population data" entry is written to the calculation log. Division by zero is never attempted.
+Parity methodology: largest-group baseline, graded gap-severity tiers, available-indicators-only calculation, and zero-baseline skip. See `parity-rules.md` (D-05, D-07, D-08, D-16) and `gap-rules.md` (D-06 gap-severity tiers, D-15) for the full definitions.
 
 ## Suppression-Before-Output Rule
 

@@ -63,18 +63,4 @@ The disagg checker stage writes its output to `stage-outputs/disagg_review.json`
 
 ## Completeness Rules (D-01 through D-04)
 
-### D-01: 80% Threshold Gate
-
-Dimensions with completeness ≥ 80% are **reportable** and proceed to equity analysis. Dimensions below 80% are **blocked** — they receive a data collection improvement recommendation and are excluded from equity gap calculation.
-
-### D-02: Non-Null Rate Only
-
-Completeness score = non-null rate. Formula: `non_null_count / total_rows`. No composite indices, no category coverage factors, no known/unknown ratio — purely the proportion of rows with a value for that dimension column.
-
-### D-03: Dimension-Level Only
-
-The disagg checker reports completeness at the dimension level. It does not enumerate which specific groups within a dimension are missing. Group-level missingness emerges naturally from equity gap calculations.
-
-### D-04: Single-Dimension Warning
-
-When only one dimension reaches 80%+ completeness, the checker flags: "Single-dimension reporting may mask intersectional patterns — intersectional analysis requires at least 2 reportable dimensions." This is a warning, not a block — equity analysis proceeds with caveats.
+Completeness gate: blocks under-covered dimensions from equity analysis and raises a single-dimension warning when only one dimension is reportable. See `completeness-rules.md` for the full D-01 through D-04 definitions (threshold, scoring formula, default dimensions).

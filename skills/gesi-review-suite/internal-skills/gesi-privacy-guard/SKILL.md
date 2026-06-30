@@ -97,28 +97,4 @@ When privacy guard stage completes, `handoffs/privacy_guard.json` (or `handoffs/
 
 ## Key Algorithms and Rules
 
-### PII Detection (`pii_scan.py`)
-
-Uses `assets/lookup-tables/sensitive-fields.yaml` for:
-- **Direct identifiers**: `participant_name`, `full_name`, `national_id`, `passport_number`, etc.
-- **Contact details**: `phone_number`, `email`, `mobile`, etc.
-- **Location identifiers**: `household_gps_lat`, `household_gps_long`, `gps_lat`, `gps_long`, `village_exact`, `home_address`, etc.
-- **Biometric**: `fingerprint`, `photo_id`, `face_image`, etc.
-- **Highly sensitive** (internal-only, specialist review): `gbv_survivor`, `hiv_status`, `religion`, `caste`, `tribe`
-- **Sensitive** (aggregated-only): `disability`, `migration_status`, `ethnicity`, `household_income`
-
-Column names are matched against compiled regex patterns. Inference-request patterns (e.g., "gender_from_name", "infer_disability_from_photo") are matched separately and produce refusal messages.
-
-### Output Status Assignment (D-09)
-
-Each field gets one of four statuses:
-- `client-safe` — can appear in any output including client-facing reports
-- `external-safe` — can appear in external/donor outputs but not public
-- `internal-review` — restricted to internal use only
-- `blocked` — cannot appear in any output
-
-Rolled up per output: if any contributing field is `blocked`, the output is blocked. If any field is `internal-review`, the output is `internal-review`.
-
-### Consent Checker (`consent_checker.py`)
-
-Scans intake context for consent evidence keys (`consent_obtained`, `ethics_approval`, `data_sharing_agreement`, etc.). Detects identifiable stories (named individuals + narrative or photo). Missing consent with identifiable stories forces `internal_review` and blocks external outputs per D-10.
+PII detection runs via `pii_scan.py` and consent checking via `consent_checker.py`; output-status assignment and sensitivity categorisation follow the canonical rule set. See `safety-rules.md` for the complete definitions (output statuses, sensitivity categories, consent and suppression rules). Stage-specific safety MUST-statements remain in `## Safety Requirements` above.

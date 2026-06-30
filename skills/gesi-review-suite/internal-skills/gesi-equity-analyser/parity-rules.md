@@ -26,6 +26,10 @@ The formula always uses `total_count` as the denominator for both rates — this
 
 **Explicit override:** The `baseline_group` parameter to `calculate_equity_gaps()` overrides auto-detection. Use when the programme context or donor template dictates a specific reference group.
 
+### D-07: Available Indicators Only
+
+The equity analyser checks which indicator columns exist in the mapped data and calculates rates only for available indicators. If no satisfaction column exists, satisfaction parity is skipped — no false-zero flags.
+
 ## Zero-Baseline Guard (D-08)
 
 Three conditions cause the parity ratio calculation to return `(None, error_string)`:
