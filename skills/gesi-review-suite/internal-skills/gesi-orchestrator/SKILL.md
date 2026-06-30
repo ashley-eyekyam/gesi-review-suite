@@ -109,7 +109,7 @@ Pre-stage files in the `workspace/<session_id>/inputs/` directory before invokin
 
 ## Stage Delegation
 
-Load internal stage instructions by explicit relative path from `skills/<stage-skill>/SKILL.md`. Delegate each stage in the workflow sequence defined by `workflow-plans.yaml`. The orchestrator does not implement stage internals — it delegates and consumes handoffs.
+Load internal stage instructions by explicit relative path from `internal-skills/<stage-skill>/SKILL.md`. Delegate each stage in the workflow sequence defined by `workflow-plans.yaml`. The orchestrator does not implement stage internals — it delegates and consumes handoffs.
 
 ## Handoff Validation Before Advancement
 
