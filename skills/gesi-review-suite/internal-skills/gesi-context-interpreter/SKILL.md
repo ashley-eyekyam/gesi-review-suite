@@ -20,7 +20,7 @@ Interpretation — runs after equity analysis and intersection review (Phase 4),
 
 ## Inputs Expected
 
-- `findings.json` — structured finding shells from `finding_builder.py` (deterministic fields: `finding_id`, `source_id`, `dimension`, `indicator`, `finding_type`, `severity`, `evidence_strength`, `skeleton_narrative`, `caveats[]`, `visibility`, `blocked_by[]`, `aggregates_to`, `aggregated_from`)
+- `findings.json` — structured finding shells from `finding_builder.py` (deterministic fields: `finding_id`, `source_ids`, `dimension`, `indicator`, `finding_type`, `severity`, `evidence_strength`, `skeleton_narrative`, `caveats[]`, `visibility`, `blocked_by[]`, `aggregates_to`, `aggregated_from`)
 - `handoffs/analysis.json` — Phase 4 analysis handoff providing `equity_analysis.json`, `disagg_review.json`, `intersection_review.json`, and calculation logs
 - `intake.json` — programme context, sector, geography, audience, and output format requests
 - `restricted_fields.json` — Phase 3 output status per field (D-27 visibility capping reference, read-only)

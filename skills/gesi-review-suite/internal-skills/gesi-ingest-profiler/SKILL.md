@@ -35,7 +35,7 @@ Ingestion and normalisation — runs immediately after intake completes and work
 
 ## Safety Requirements
 
-- MUST flag files with direct identifier columns (participant_name, phone_number, GPS fields, exact village names, biometric markers) as D-07 hard stops in the handoff with `required_user_action: "remove or redact direct identifiers and re-upload"`; the offending file MUST be excluded from extraction, profiling, and downstream readiness lists
+- MUST flag files with direct identifier columns (participant_name, phone_number, GPS fields, exact village names, biometric markers) as D-07 hard stops in the handoff with `next_user_action: "remove or redact direct identifiers and re-upload"`; the offending file MUST be excluded from extraction, profiling, and downstream readiness lists
 - MUST NOT proceed with direct-identifier files through extraction or profiling — they are blocked at the ingestion handoff
 - MUST continue processing non-offending files in the same batch even when some files are blocked (mixed batch)
 - MUST produce a manifest even if some files fail to parse — log parse errors as warnings rather than halting
