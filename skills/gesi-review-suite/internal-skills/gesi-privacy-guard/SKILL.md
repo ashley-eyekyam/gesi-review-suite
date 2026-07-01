@@ -22,6 +22,8 @@ Safety gate — runs in two mandatory passes:
 
 2. **Pre-output pass** (`safety_hook.py --pass pre_output`): Runs before any rendered output (DOCX, PDF, PPTX, HTML dashboard, annex, safe table, suppression log, claim bank, action matrix) is delivered. Re-scans data using the same `scan_file()` / `scan_dataframe()` API with `output_mode="pre_output"`, loads suppression policy and safe output rules, checks for unsuppressed small cells, recoverable suppressed values, and internal-only fields in final outputs. Exits 2 if any output verdict is `blocked`.
 
+**An in-context or narrative privacy check does NOT satisfy ORCH-03 — only the five on-disk JSON artifacts above do.** Reasoning through "privacy looks fine" or stating "no PII found" from model judgement alone, without having actually run `safety_hook.py` and having the five artifacts present on disk, is not compliance — it is a fake pass, and a fake pass is worse than an honest skip because it launders an unsafe run as safe.
+
 ## Inputs Expected
 
 - `file_manifest.json` from ingest stage
@@ -57,6 +59,7 @@ All outputs are written to `workspace/<session_id>/`:
 - **MUST assign** one of four output statuses per field: `client-safe`, `external-safe`, `internal-review`, `blocked` per D-09
 - **MUST require** specialist review for the SAFE-08 trigger set: GBV, child protection, health status, weak disability findings, caste, tribe, ethnicity, religion, minority status, migration, displacement, resource allocation, small communities, public sensitive-output risks per D-13
 - **MUST NOT** proceed to analysis if `review_status` is `blocked` — return explanation and guidance to user per SAFE-02
+- **MUST NOT** treat an in-context or narrative privacy check as satisfying ORCH-03 — only the five on-disk JSON artifacts written by `safety_hook.py` do; a narrative-only "privacy checked" or "PASSED" claim is not compliance (fake-compliance on this gate is the highest-stakes failure mode — it is worse than an honest skip because it launders an unsafe run as safe)
 - **MUST** follow the five universal safety rules (draft marking "Draft for human review", UK English, no inference of sensitive attributes, non-stigmatising language, suppression before output) on every user-facing safety note and output — see `../../references/safe-language/global-invariants.md` (rules 1-5); this stage's sensitive-attribute hard stop (per D-12 above) and suppression enforcement (per D-03/D-04 above) remain in force.
 
 ## Refusal and Redirection
@@ -74,6 +77,15 @@ See `refusal-and-redirection.md` for refusal templates and `safety-rules.md` for
 ## Loading Notes
 
 The orchestrator calls this skill at two defined checkpoints: after ingestion (pre-analysis pass) and before output generation (pre-output pass). The `safety_hook.py` hook handles both passes via `--pass pre_analysis` and `--pass pre_output` CLI arguments.
+
+**Act now, at each checkpoint — both `--workspace-path` and `--pass` are required arguments:**
+
+- After ingestion, before field mapping or analysis: use your Bash tool to run `python3 hooks/safety_hook.py --workspace-path <ws> --pass pre_analysis [--intake-context <path>]` now.
+- Before any rendered output is produced: use your Bash tool to run `python3 hooks/safety_hook.py --workspace-path <ws> --pass pre_output` now.
+
+**Read back, then report — never a bare adjective.** After each Bash call, read back `review_status` from `safety_review.json` (and `pii_scan_report.json`) — one of `clear`, `caution`, or `blocked`. This follows the entrypoint compliance-receipt convention (see `SKILL.md` Start/Resume Flow — cited here by name, not restated). Your receipt must cite all five absolute artifact paths plus the read-back `review_status` value, for example: "wrote `workspace/<session_id>/safety_review.json`, `pii_scan_report.json`, `suppression_policy.json`, `restricted_fields.json`, `safe_output_rules.json`; read back `review_status` = `clear`." A receipt of "PASSED", "done", or "privacy checked" alone is never acceptable — see the artifacts-only truth clause under `## Stage` above.
+
+`safety_hook.py` exits 2 when `review_status` is `blocked` — a hard stop; do not proceed. If the ENF-05 Write-tool fallback is ever used in place of the Bash call, it must write the same schema-valid JSON to the same five artifact paths, and the receipt requirement above still applies unchanged.
 
 ## Handoff Contract
 
