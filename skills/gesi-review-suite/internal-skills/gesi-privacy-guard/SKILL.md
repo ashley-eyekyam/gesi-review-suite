@@ -57,8 +57,7 @@ All outputs are written to `workspace/<session_id>/`:
 - **MUST assign** one of four output statuses per field: `client-safe`, `external-safe`, `internal-review`, `blocked` per D-09
 - **MUST require** specialist review for the SAFE-08 trigger set: GBV, child protection, health status, weak disability findings, caste, tribe, ethnicity, religion, minority status, migration, displacement, resource allocation, small communities, public sensitive-output risks per D-13
 - **MUST NOT** proceed to analysis if `review_status` is `blocked` — return explanation and guidance to user per SAFE-02
-- **MUST** use UK English, non-stigmatising wording, `Draft for human review` marking on all user-facing safety notes per SAFE-04
-- **MUST NOT** infer sensitive attributes from names, photos, appearance, or location clues per SAFE-05
+- **MUST** follow the five universal safety rules (draft marking "Draft for human review", UK English, no inference of sensitive attributes, non-stigmatising language, suppression before output) on every user-facing safety note and output — see `../../references/safe-language/global-invariants.md` (rules 1-5); this stage's sensitive-attribute hard stop (per D-12 above) and suppression enforcement (per D-03/D-04 above) remain in force.
 
 ## Refusal and Redirection
 

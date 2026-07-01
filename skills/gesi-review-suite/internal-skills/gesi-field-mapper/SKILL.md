@@ -49,10 +49,9 @@ Field mapping and normalisation — runs after privacy guard (pre-analysis pass)
 - MUST preserve original field names and values alongside mapped equivalents — never overwrite source data.
 - MUST flag sensitive field mappings for confirmation before using in analysis — sensitive categories are never invisibly standardised per MAP-05.
 - MUST require user confirmation for any mapping with confidence below 0.8 (the confirmation threshold).
-- MUST NOT infer sensitive attributes (disability, ethnicity, religion) from indirect fields (names, addresses, appearance).
 - MUST NOT invent or fabricate mapping standards where no alias match exists — flag ambiguity as a human question.
-- Specialist review is required when sensitive categories are mapped; mark outputs as `Draft for human review`.
-- All user-facing mapping questions must be presented using UK English and non-stigmatising language.
+- Specialist review is required when sensitive categories are mapped.
+- Universal rules 1-4 (draft marking "Draft for human review", UK English, no inference of sensitive attributes, non-stigmatising language) apply to every mapping output and user-facing question — see `../../references/safe-language/global-invariants.md`.
 
 ## Loading Notes
 

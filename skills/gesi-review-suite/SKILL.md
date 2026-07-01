@@ -69,7 +69,7 @@ Internal stage skills are located under `internal-skills/<skill-name>/` and load
 ## Safety Requirements
 
 - The privacy guard (`internal-skills/gesi-privacy-guard/`) MUST run before analysis and again before any external output.
-- All outputs must be marked "Draft for human review."
+- Draft marking is a universal rule — see `references/safe-language/global-invariants.md` (rule 1); every output must carry "Draft for human review."
 - Hard stops must block unsafe requests, PII leaks, and unsuppressed small cells.
 - Human specialist review is required when sensitive or weak-evidence contexts arise.
 
