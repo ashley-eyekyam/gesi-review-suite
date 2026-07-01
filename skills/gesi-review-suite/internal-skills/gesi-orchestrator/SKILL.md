@@ -20,14 +20,14 @@ Orchestration layer — runs from session start to final output delivery, wrappi
 
 ## Start and Resume
 
-Every session begins with a start or resume decision:
+**Act now:** every session begins with a start or resume decision — make it explicitly, following the compliance-receipt convention declared in the top-level `SKILL.md` Start/Resume Flow (cited by name here; not restated):
 
-1. **New session**: Run progressive intake from the beginning.
-2. **Resume**: If a valid `workspace/<session_id>/workspace_state.json` exists, read `current_stage`, `completed_stages`, and `blocked_state` to determine where to continue. If the workspace state is invalid, block with a repair explanation rather than overwriting or silently forking.
+1. **New session**: Run progressive intake from the beginning. Receipt: an explicit "no existing session — starting new" statement.
+2. **Resume**: If a valid `workspace/<session_id>/workspace_state.json` exists, read `current_stage`, `completed_stages`, and `blocked_state` to determine where to continue. If the workspace state is invalid, block with a repair explanation rather than overwriting or silently forking. Receipt: the `current_stage` value read back from the state file, or the stated repair-explanation reason.
 
 ## Progressive Intake
 
-Ask one question at a time, branching adaptively based on the user's answers. Do not show the full questionnaire. Required answers block progression, but after one clarification retry, record unresolved gaps and continue only where safe.
+**Act now:** ask one question at a time, branching adaptively based on the user's answers. This is the intake fast-path: when the practitioner's opening message already states answers to several sections, extract those candidate answers, present them back for the practitioner to confirm or correct, and only ask fresh questions for what is still missing — a rich prompt speeds up intake, it does not replace the confirmation step below (cites the entrypoint's rich-prompt rule by name; not restated here). Do not show the full questionnaire. Required answers block progression, but after one clarification retry, record unresolved gaps and continue only where safe.
 
 Sections to cover: project, organisation, donor, sector, geography, reporting period, purpose, audience, data status, safety, sensitive data status, consent, dimensions, indicators, comparison, outputs, branding, and review requirements.
 
@@ -77,15 +77,17 @@ If the user does not provide a logo file path during intake, no `custom-brand.ya
 
 ## Full Intake Confirmation Before Workspace Creation
 
-Before creating the workspace, show the full captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — and ask the user to confirm. Do not create the workspace from an unconfirmed intake .
+**Act now:** before creating the workspace, show the full captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — and ask the user to confirm. Do not create the workspace from an unconfirmed intake. Receipt (entrypoint compliance-receipt convention, cited by name — not restated here): the practitioner's explicit confirmation of the answer set just shown.
 
 ## Workflow Route and Output Confirmation
 
-After intake confirmation, select the workflow path from the routing matrix based on `purpose.primary_use_case` plus `outputs.requested_outputs` Confirm the selected workflow ID, required outputs, compatible output add-ons, any blocked outputs with reasons, and unresolved gaps before workspace creation.
+**Act now:** after intake confirmation, select the workflow path from the routing matrix based on `purpose.primary_use_case` plus `outputs.requested_outputs`. Confirm the selected workflow ID, required outputs, compatible output add-ons, any blocked outputs with reasons, and unresolved gaps before workspace creation. Receipt (entrypoint compliance-receipt convention, cited by name): the confirmed workflow ID plus the confirmed output set.
 
 Mixed-purpose reviews use one primary workflow with compatible output add-ons, not multiple full workflows.
 
 ## Workspace Creation
+
+**Act now — this step is already performed at the entrypoint:** the top-level `SKILL.md` Start/Resume Flow Step 4 runs `hooks/init_workspace.py` and reads back its receipt (the `session_id` and absolute `workspace_path`) before the orchestrator is reached. Cite that receipt here; do not re-run or restate the script invocation (SSOT — no duplicate CLI).
 
 Create `workspace/<session_id>/` in the invocation directory, not inside the uploadable package. The skeleton includes: `intake/`, `inputs/`, `normalised/`, `stage-outputs/`, `outputs/`, `logs/`, `handoffs/`, and `workspace_state.json`.
 
@@ -113,13 +115,13 @@ Load internal stage instructions by explicit relative path from `internal-skills
 
 ## Handoff Validation Before Advancement
 
-Before advancing to the next stage, read the candidate handoff from `handoffs/<stage>.json` and validate it against `schemas/stage_handoff.schema.json`. Check that required files exist, schemas validate, and expected artifacts are present. Do not mark a stage complete or advance state until validation passes (ORCH-05).
+**Act now:** before advancing to the next stage, use your Read tool to load the candidate handoff from `handoffs/<stage>.json` and validate it against `schemas/stage_handoff.schema.json`. Check that required files exist, schemas validate, and expected artifacts are present. Do not mark a stage complete or advance state until validation passes (ORCH-05). Receipt (entrypoint compliance-receipt convention, cited by name): the validated handoff file path plus the schema-valid result read back from the check.
 
 Invalid candidate data must not replace `handoffs/<stage>.json` and must not update the `stage_handoff.json` compatibility pointer.
 
 ## Blocked States
 
-When the orchestrator cannot proceed safely, enter a blocked state. Every blocked-state message must be direct and procedural and include:
+**Act now:** when the orchestrator cannot proceed safely, state the blocked-state message directly to the user — do not proceed silently, and do not substitute a narrative summary for the fields below. Every blocked-state message must be direct and procedural and include:
 
 - **What is blocked**: the stage or output that cannot proceed.
 - **Reason**: a stable reason ID (e.g. `missing_intake_confirmation`, `invalid_workspace_state`, `missing_source_files`, `failed_schema_validation`, `missing_privacy_guard`, `unsafe_external_output`, `required_human_answer_missing`, `hard_stop_present`, `qa_not_passed`).
@@ -128,22 +130,26 @@ When the orchestrator cannot proceed safely, enter a blocked state. Every blocke
 - **Resume hint**: how to retry or repair.
 - **What can continue**: which outputs or internal work remains allowed.
 
+Receipt (entrypoint compliance-receipt convention, cited by name): the reason ID plus the "what can continue" list actually stated to the user.
+
 ## Output-Specific Safety Blocks
 
-If requested outputs are unsafe for the chosen audience, block only the unsafe outputs with reasons and required review. Safe outputs continue unless a whole-workflow hard stop applies. Whole-workflow hard stops include: core safety violations, missing source files, invalid workspace state, missing intake confirmation, failed schema validation, and missing privacy guard before analysis or output.
+**Act now:** if requested outputs are unsafe for the chosen audience, block only the unsafe outputs with reasons and required review — safe outputs continue unless a whole-workflow hard stop applies (preserve this safe-partial-continue branch; do not escalate a single unsafe output into a full-workflow block). Whole-workflow hard stops include: core safety violations, missing source files, invalid workspace state, missing intake confirmation, failed schema validation, and missing privacy guard before analysis or output.
 
 ## Privacy Before Analysis and Output
 
-The privacy guard (`internal-skills/gesi-privacy-guard/`) MUST run before mapping, analysis, interpretation, and output generation. The orchestrator must not advance to these stages when privacy guard artifacts are absent (ORCH-03). The privacy guard re-checks before any external output.
+**Act now:** confirm the privacy guard (`internal-skills/gesi-privacy-guard/`) has run and written its artifacts before advancing to mapping, analysis, interpretation, or output generation — do not run or restate the `safety_hook.py` invocation here; open `internal-skills/gesi-privacy-guard/SKILL.md` for the gate mechanics and its own receipt convention (Tier-3 canonical home; cite, do not duplicate). The orchestrator must not advance to these stages when privacy guard artifacts are absent (ORCH-03). The privacy guard re-checks before any external output. Receipt: the privacy-guard artifact-presence result cited from that skill's own receipt convention, never a narrative summary here.
 
 ## QA Before Final Delivery
 
-The terminal instruction set may be synthesised only after (ORCH-07):
+**Act now:** synthesise the terminal instruction set only after (ORCH-07):
 
 - `quality_review` has run and passed.
 - Required draft artifacts for the selected outputs exist.
 - Stage handoffs are schema-valid.
 - Outputs retain "Draft for human review", limitations, methods, safety notes, and required human/specialist review markers.
+
+Receipt (entrypoint compliance-receipt convention, cited by name): the QA-passed result plus confirmation that the required draft artifacts exist on disk.
 
 ## Inputs Expected
 
