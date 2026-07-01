@@ -14,6 +14,14 @@ metadata:
 
 # GESI Review Suite
 
+## Before You Begin — Non-Skippable Setup
+
+A detailed, fully pre-filled invocation prompt is the **input** to intake — never a substitute for confirming it or for creating the workspace. Even when a practitioner's first message already states the project, purpose, audience, dimensions, and outputs in full, this skill still confirms that captured intake and still creates a workspace before doing anything else. Do not read "the prompt already has everything I need" as permission to skip Step 0, the full intake confirmation, or workspace creation described in the flow below — a rich prompt speeds up intake, it does not replace it.
+
+**Step 0, before anything else:** use your Bash or Read tool to check whether an existing `workspace/*/workspace_state.json` file is present, before assuming this is a new session. State your finding as a receipt — either the found workspace path, or an explicit "no existing session found" statement — never a bare "checked" or "done".
+
+Claude Cowork uses the same agentic Bash/Skills execution model as Claude Code — run the scripts in this skill exactly as written; no fallback is normally needed. Only if a Bash tool call is ever unavailable, use your Write tool to write the same schema-valid JSON artifacts directly to the workspace, and flag this fallback visibly to the user.
+
 ## Overview
 
 This is the top-level entrypoint for the GESI Review Suite. It coordinates a structured, safety-gated gender equality and social inclusion review workflow for development-sector practitioners.
@@ -24,7 +32,7 @@ This is the top-level entrypoint for the GESI Review Suite. It coordinates a str
 
 When this skill is activated:
 
-1. **Start or resume**: If a valid `workspace/<session_id>/workspace_state.json` exists for the requested session, resume from the recorded `current_stage`. Otherwise begin a new session.
+1. **Start or resume**: Having completed the Step 0 check above, if a valid `workspace/<session_id>/workspace_state.json` exists for the requested session, resume from the recorded `current_stage`. Otherwise begin a new session. Your receipt for this step is the resumed `current_stage` value read back from the state file, or an explicit "no existing session — starting new" statement.
 2. **Progressive intake**: Ask one question at a time, branching adaptively. Do not show the full questionnaire. After one failed clarification retry, record unresolved gaps and continue only where safe.
 3. **Full intake confirmation**: Show the complete captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — before creating the workspace.
 4. **Workspace creation**: Create `workspace/<session_id>/` in the invocation directory (not inside the package). Persist `intake.json`, `workspace_state.json`, and the full skeleton: `intake/`, `inputs/`, `normalised/`, `stage-outputs/`, `outputs/`, `logs/`, `handoffs/`.
