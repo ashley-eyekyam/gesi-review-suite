@@ -112,7 +112,7 @@ Delivery is blocked on any non-empty `hard_fails` list in `qa_result.json`. The 
 
 ## Human Review Requirement
 
-All outputs are marked **"Draft for human review"** regardless of QA pass status. QA pass authorises human review — it does not constitute final approval or distribution clearance. Before any output is shared with an audience, the reviewer must complete and sign the `final_review_checklist.md`. Specialist review is required when sensitive categories, intersectional findings, or weak-evidence contexts are present.
+Draft marking is a universal rule — see `../../references/safe-language/global-invariants.md` (rule 1); this QA gate enforces that every output carries **"Draft for human review"** regardless of QA pass status. QA pass authorises human review — it does not constitute final approval or distribution clearance. Before any output is shared with an audience, the reviewer must complete and sign the `final_review_checklist.md`. Specialist review is required when sensitive categories, intersectional findings, or weak-evidence contexts are present.
 
 ## Handoff Contract
 

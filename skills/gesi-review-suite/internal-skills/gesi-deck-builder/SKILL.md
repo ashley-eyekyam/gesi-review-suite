@@ -32,7 +32,7 @@ Deck rendering — runs after report building, using the unified report JSON as 
 
 - MUST apply privacy guard pre-output pass before generating deck content
 - MUST NOT include any internal-only findings or suppressed data in deck slides
-- MUST include "Draft for human review" on the title slide and as a running footer on every slide
+- Draft marking is a universal rule — see `../../references/safe-language/global-invariants.md` (rule 1); the title slide and running footer on every slide must carry "Draft for human review."
 - MUST limit data tables in slides to suppressed, aggregated data only
 - MUST NOT embed python-pptx chart XML objects in slides — unsafe hidden data risk; represent charts as branded tables with suppression labels applied
 

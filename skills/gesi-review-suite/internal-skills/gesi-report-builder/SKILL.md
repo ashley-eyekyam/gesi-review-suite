@@ -39,7 +39,7 @@ Report rendering — runs after privacy guard (pre-output pass) clears the outpu
 ## Safety Requirements
 
 - MUST apply privacy guard pre-output pass before writing any output file
-- MUST include "Draft for human review" marking on every output document
+- Draft marking is a universal rule — see `../../references/safe-language/global-invariants.md` (rule 1); every output document must include the "Draft for human review" marking.
 - MUST include data limitations note and human review checklist in every report
 - MUST NOT include any finding tagged internal-only in external report outputs
 - MUST NOT render blocked findings in any output
