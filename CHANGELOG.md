@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.0.1] — 2026-07-01
+
+Skill doctrine refinement: aligned public descriptions, deduplicated repeated safety rules to a single source of truth, tightened internal invocation hygiene, and consolidated the version home. This release resolves non-breaking findings from a `writing-great-skills`-lens audit of the v1.0/v1.1 bundle (spanning Phases 13–15 of the v1.2 milestone). No analytical behaviour, script, schema, or test changed — the analysis payload and the frozen 531-test suite (530 passed, 1 skipped) are unchanged, and the 14-stage pipeline is unchanged.
+
+### Added
+
+- `references/safe-language/global-invariants.md`, stating the five universal GESI rules exactly once (draft marking, UK English, no sensitive-attribute inference, non-stigmatising language, suppression before output). The six Safety/Human-Review sections that previously restated these rules now cite this file by relative path with a one-line stage-specific reminder.
+
+### Changed
+
+- Pruned and aligned the public description strings across the entrypoint `SKILL.md` and `marketplace.json` (top-level and plugin), collapsing entrypoint synonym soup while keeping the two manifest descriptions as short taglines.
+- Demoted and deduplicated the duplicated Safety-section rule prose in six internal stage skills (entrypoint, privacy guard, field mapper, report builder, deck builder, quality reviewer) to single-source-of-truth pointers at `global-invariants.md`, retaining every stage-specific hard-stop, suppression, and specialist-review requirement verbatim.
+- Stripped development-phase sediment and tightened invocation hygiene across the internal stage skills and the entrypoint (loading-notes phrasing standardised, dev-phase residue removed).
+- Made `marketplace.json`'s plugin `version` the single canonical version home, bumped to `1.0.1`, and removed the now-redundant `SKILL.md metadata.version` and `manifest.yaml version` fields. This is a conscious reversal of v1.1's MAN-01 decision to omit the `marketplace.json` version field — the manifest version is functional (read by the plugin marketplace), whereas the `SKILL.md`/`manifest.yaml` fields were purely cosmetic and nothing in the codebase reads them. This closes the v1.1 audit's WARN-01 finding (fragmented version provenance).
+
 ## [1.0.0] — 2026-06-29
 
 Initial public release.
