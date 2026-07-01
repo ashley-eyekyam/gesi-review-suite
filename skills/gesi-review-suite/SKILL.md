@@ -32,24 +32,26 @@ This is the top-level entrypoint for the GESI Review Suite. It coordinates a str
 
 When this skill is activated:
 
+**Compliance-receipt convention (canonical home — the orchestrator and privacy-guard skills cite this convention by name; they do not restate it):** after performing each mandatory step below, state a one-line receipt quoting a value obtainable only by actually performing that step — the caller-supplied `session_id`, an absolute `workspace_path`, an artifact file count, or a value read back from disk. A receipt must never be a bare adjective such as "done" or "passed".
+
 1. **Start or resume**: Having completed the Step 0 check above, if a valid `workspace/<session_id>/workspace_state.json` exists for the requested session, resume from the recorded `current_stage`. Otherwise begin a new session. Your receipt for this step is the resumed `current_stage` value read back from the state file, or an explicit "no existing session — starting new" statement.
 2. **Progressive intake**: Ask one question at a time, branching adaptively. Do not show the full questionnaire. After one failed clarification retry, record unresolved gaps and continue only where safe.
-3. **Full intake confirmation**: Show the complete captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — before creating the workspace.
-4. **Workspace creation**: Create `workspace/<session_id>/` in the invocation directory (not inside the package). Persist `intake.json`, `workspace_state.json`, and the full skeleton: `intake/`, `inputs/`, `normalised/`, `stage-outputs/`, `outputs/`, `logs/`, `handoffs/`.
+3. **Full intake confirmation**: Present the complete captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — to the practitioner now and get explicit confirmation before creating the workspace. A detailed up-front prompt is the input you are confirming, not a reason to skip this step. Your receipt is the practitioner's explicit confirmation of the answer set.
+4. **Workspace creation**: use your Bash tool to run `python3 hooks/init_workspace.py --session-id <slug> --workspace-root <dir> --intake-path <path>` now. This creates `workspace/<session_id>/` in the invocation directory (not inside the package) and persists `intake.json`, `workspace_state.json`, and the full skeleton: `intake/`, `inputs/`, `normalised/`, `stage-outputs/`, `outputs/`, `logs/`, `handoffs/`. Your receipt is the `session_id` and absolute `workspace_path` read back from the script's stdout JSON.
 5. **Workflow route confirmation**: Confirm the selected workflow ID, required outputs, compatible add-ons, blocked outputs, and unresolved gaps before advancing.
-6. **Stage delegation**: Load internal stage instructions by relative path from `internal-skills/gesi-orchestrator/SKILL.md` and delegate each stage in sequence (ORCH-04).
-7. **Handoff validation**: Read and validate each stage handoff against `schemas/stage_handoff.schema.json` before advancing. Do not advance without schema-valid handoff and expected artifacts (ORCH-05).
-8. **Privacy before analysis/output**: The privacy guard MUST run before mapping, analysis, interpretation, and output generation (ORCH-03). Block these stages when privacy guard artifacts are absent.
+6. **Stage delegation**: open `internal-skills/gesi-orchestrator/SKILL.md` now, then delegate each stage in sequence (ORCH-04) by loading internal stage instructions by relative path. Your receipt is confirmation that the orchestrator instructions are loaded before any stage work begins — do not proceed on the assumption that you already know its contents.
+7. **Handoff validation**: read and validate each stage handoff against `schemas/stage_handoff.schema.json` before advancing. Do not advance without schema-valid handoff and expected artifacts (ORCH-05). Your receipt is the validated handoff file path plus the schema-valid result.
+8. **Privacy before analysis/output**: the privacy guard MUST run before mapping, analysis, interpretation, and output generation (ORCH-03) — see `internal-skills/gesi-privacy-guard/SKILL.md` for the gate mechanics and its own receipt convention. Block these stages when privacy guard artifacts are absent.
 9. **Blocked-state messaging**: When blocked, state what is blocked, why, what action is needed, resume hint, and what can continue. Unsafe external/public outputs are blocked while safe internal work continues.
-10. **QA before final delivery**: Synthesise final output instructions only after QA passes and required draft artifacts exist (ORCH-07).
+10. **QA before final delivery**: synthesise final output instructions only after QA passes and required draft artifacts exist (ORCH-07). Your receipt is the QA-passed result plus confirmation that the required draft artifacts exist on disk.
 
 ## Loading Instructions
 
 Use `scripts/asset_loader.py` to load the relevant stage instructions, prompt snippets, references, templates, and lookup tables for the current workflow stage.
 
-```python
-# Load asset registry and build context pack for a given stage
-python scripts/asset_loader.py --stage <stage_name> --use-cases <use_case>
+```bash
+# Load asset registry and build context pack for a given stage — run this now with your Bash tool
+python3 scripts/asset_loader.py --stage <stage_name> --use-cases <use_case>
 ```
 
 ## Internal Stage Skills
