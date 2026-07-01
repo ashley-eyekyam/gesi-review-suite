@@ -1,5 +1,4 @@
 name: gesi-review-suite
-version: "1.0.0"
 skill_entrypoint: SKILL.md
 compatibility:
   - claude_desktop

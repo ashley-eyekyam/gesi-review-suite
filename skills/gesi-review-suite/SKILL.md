@@ -1,10 +1,9 @@
 ---
 name: gesi-review-suite
-description: "Conduct gender equality and social inclusion reviews for development-sector projects. Use when analysing project data, reports, spreadsheets, PDFs, documents, images, or presentations for sex, gender, age, disability, location, vulnerability, equity gaps, inclusion evidence, safe reporting, donor annexes, management briefs, proposal packs, dashboards, DOCX, PDF, or PPTX outputs."
+description: "Conduct gender equality and social inclusion reviews for development-sector projects. Use when analysing project data and documents for sex, gender, age, disability, location, vulnerability, equity gaps, inclusion evidence, and safe reporting, or producing draft GESI reports, briefs, and dashboards."
 license: "Proprietary. See LICENSE.md."
 compatibility: "Designed for Claude Desktop, Claude Cowork, and Claude Code with code execution and file creation enabled. Uses local filesystem, Python scripts, and bundled templates."
 metadata:
-  version: "1.0.0"
   owner: "Eyekyam Risk Resolutions"
   contact_primary: "ashley@eyekyam.com"
   contact_secondary: "vidya@eyekyam.com"

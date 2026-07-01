@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "gesi-review-suite",
-  "description": "GESI Review Suite — structured MEAL-aware Gender Equality and Social Inclusion analysis for development-sector projects",
+  "description": "GESI Review Suite — structured, MEAL-aware Gender Equality and Social Inclusion analysis for development-sector projects",
   "owner": {
     "name": "Eyekyam Risk Resolutions",
     "email": "ashley@eyekyam.com"
@@ -10,7 +10,7 @@
     {
       "name": "gesi-review-suite",
       "description": "GESI Review Suite — Gender Equality and Social Inclusion analysis for development-sector projects",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Eyekyam Risk Resolutions"
       },
