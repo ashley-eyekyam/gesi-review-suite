@@ -111,7 +111,9 @@ Pre-stage files in the `workspace/<session_id>/inputs/` directory before invokin
 
 ## Stage Delegation
 
-Load internal stage instructions by explicit relative path from `internal-skills/<stage-skill>/SKILL.md`. Delegate each stage in the workflow sequence defined by `workflow-plans.yaml`. The orchestrator does not implement stage internals — it delegates and consumes handoffs.
+**Act now:** load internal stage instructions by explicit relative path from `internal-skills/<stage-skill>/SKILL.md`. Delegate each stage in the workflow sequence defined by `workflow-plans.yaml`. The orchestrator does not implement stage internals — it delegates and consumes handoffs.
+
+**Per-stage progress note (UX-01):** at each major stage boundary, emit a one-line progress note to the practitioner before delegating — for example, "Working on D2 FGD Pack..." — naming the stage or deliverable now in progress. This note rides the entrypoint's compliance-receipt convention (cited by name, not restated): one progress line plus one gate receipt per stage boundary is enough; do not emit a note per internal action.
 
 ## Handoff Validation Before Advancement
 
@@ -151,6 +153,8 @@ Receipt (entrypoint compliance-receipt convention, cited by name): the reason ID
 
 Receipt (entrypoint compliance-receipt convention, cited by name): the QA-passed result plus confirmation that the required draft artifacts exist on disk.
 
+**In-chat review before write (UX-01):** during a multi-deliverable run, present each generated deliverable in-chat for the practitioner to review before it is written to `workspace/<session_id>/outputs/`. This is an output-ordering gate only — it does not relax the QA-passed precondition above, and every deliverable still carries "Draft for human review" once written.
+
 ## Inputs Expected
 
 - User-provided project description, purpose, and audience (from intake)
@@ -159,6 +163,8 @@ Receipt (entrypoint compliance-receipt convention, cited by name): the QA-passed
 - Optional: previous workspace for session resumption
 
 ## Outputs Produced
+
+**Review-before-write (UX-01):** each deliverable below is presented in-chat for practitioner review before being written to disk (see QA Before Final Delivery); "Draft for human review" marking is applied once written, and this ordering never bypasses the QA-passed precondition.
 
 - Session workspace at `workspace/<session_id>/`
 - Completed `intake.json` persisted to workspace
