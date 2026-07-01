@@ -1,6 +1,6 @@
 # GESI Review Suite Reference Library Index
 
-53 reference fragments. All fragments require source validation before treating summaries as authoritative.
+54 reference fragments. All fragments require source validation before treating summaries as authoritative.
 
 This index lists all reference fragments in the GESI Review Suite knowledge base. Fragments are loaded selectively by `scripts/asset_loader.py` based on the programme context, dimensions in scope, and output type requested. Each fragment ID follows the pattern `KB-<CATEGORY>-<SLUG>`.
 
@@ -98,9 +98,10 @@ This index lists all reference fragments in the GESI Review Suite knowledge base
 | KB-LANG-UNSAFE-CLAIMS | Unsafe Claims — Examples to Avoid | safe-language/unsafe-claims.md | Output quality review; claim checking; avoiding stigma and over-claiming |
 | KB-LANG-RECS | Recommendations Language — Active, Responsible, Measurable | safe-language/recommendations-language.md | Recommendation sections; action matrix; management brief |
 | KB-LANG-DONOR-TONE | Donor-Facing Language Conventions | safe-language/donor-tone.md | Donor annexes; donor-facing reports; external professional register |
+| KB-LANG-INVARIANTS | Global Invariants — Universal GESI Rules | safe-language/global-invariants.md | All GESI stages; the five universal rules cited across stage Safety sections |
 
 ---
 
-**Total: 53 reference fragments**
+**Total: 54 reference fragments**
 
 *Registry maintained at `references/registry.yaml` — loaded by `scripts/asset_loader.py`*

@@ -1,8 +1,8 @@
 # GESI Review Suite Reference Registry — loaded by scripts/asset_loader.py
 registry_version: "1.0.0"
 status: "Phase 1 starter"
-fragment_count: 53
-fragment_count_note: "Plan specified 55; enumeration of plan files_modified yields 53. All plan-listed fragments are present."
+fragment_count: 54
+fragment_count_note: "Plan specified 55; enumeration of plan files_modified yields 53. All plan-listed fragments are present. Phase 15 adds one truthfully-catalogued fragment (KB-LANG-INVARIANTS) that is deliberately not routed through scripts/asset_loader.py STAGE_ASSETS (D-09), bringing the total to 54."
 
 fragments:
   # ─── Global Norms and Standards (11) ───────────────────────────────────────
@@ -292,7 +292,7 @@ fragments:
     category: "output-guidance"
     applies_to: "Interactive disaggregated data exploration; offline client-safe visualisation; internal review tools"
 
-  # ─── Safe Language (6) ─────────────────────────────────────────────────────
+  # ─── Safe Language (7) ─────────────────────────────────────────────────────
   - id: "KB-LANG-NO-STIGMA"
     title: "Avoid Stigmatising Language"
     path: "safe-language/avoid-stigma.md"
@@ -328,3 +328,9 @@ fragments:
     path: "safe-language/donor-tone.md"
     category: "safe-language"
     applies_to: "Donor annexes; donor-facing reports and proposals; external professional register"
+
+  - id: "KB-LANG-INVARIANTS"
+    title: "Global Invariants — Universal GESI Rules"
+    path: "safe-language/global-invariants.md"
+    category: "safe-language"
+    applies_to: "All GESI stages; the five universal rules cited across stage Safety sections"
