@@ -1,5 +1,15 @@
 # workflow_hooks.yaml — Hook definitions for GESI review workflow lifecycle events.
 # Status: Phase 2 implemented. Prerequisites and expected artifacts encode WORK-05.
+#
+# HONEST FRAMING (read before relying on these entries):
+# These hook entries are MODEL-TRIGGERED CHECKPOINTS, not native Claude Code or
+# Cowork hook events. Nothing in the runtime auto-dispatches them, and nothing
+# auto-fires the named script at the named event. The model itself is
+# responsible for recognising each checkpoint as it works through a review
+# session, and for using its own Bash tool to actually run the listed `script`
+# at that point. Treat every prerequisite/expected_artifacts pair below as a
+# manual gate the model must action itself — this file records the contract,
+# it does not enforce it.
 
 status: "implemented"
 
