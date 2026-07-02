@@ -20,14 +20,15 @@ Orchestration layer — runs from session start to final output delivery, wrappi
 
 ## Start and Resume
 
-**Act now:** every session begins with a start or resume decision — make it explicitly, following the compliance-receipt convention declared in the top-level `SKILL.md` Start/Resume Flow (cited by name here; not restated):
+**Act now — this step is already performed at the entrypoint:** the top-level `SKILL.md` Start/Resume Flow makes the start-or-resume decision before this document is ever loaded — Step 0 checks for an existing `workspace/*/workspace_state.json`, and Step 1 decides between resuming and starting new. Cite the receipt that decision produced (entrypoint compliance-receipt convention, cited by name — not restated here): the resumed `current_stage` value read back from the state file, or the explicit "no existing session — starting new" statement. Do not re-make the decision when this document loads — re-deciding an already-settled session start wastes the practitioner's time and risks forking state.
 
-1. **New session**: Run progressive intake from the beginning. Receipt: an explicit "no existing session — starting new" statement.
-2. **Resume**: If a valid `workspace/<session_id>/workspace_state.json` exists, read `current_stage`, `completed_stages`, and `blocked_state` to determine where to continue. If the workspace state is invalid, block with a repair explanation rather than overwriting or silently forking. Receipt: the `current_stage` value read back from the state file, or the stated repair-explanation reason.
+**Mid-session / direct-resume exception — the only path that legitimately re-derives entrypoint state:** if this document is consulted mid-session outside the normal entrypoint-first flow (for example, a direct resume without re-reading the top-level `SKILL.md`), re-derive your position by reading `current_stage`, `completed_stages`, and `blocked_state` from `workspace/<session_id>/workspace_state.json`. If the workspace state is invalid, block with a repair explanation rather than overwriting or silently forking. Receipt: the `current_stage` value read back from the state file, or the stated repair-explanation reason.
 
 ## Progressive Intake
 
-**Act now:** ask one question at a time, branching adaptively based on the user's answers. This is the intake fast-path: when the practitioner's opening message already states answers to several sections, extract those candidate answers, present them back for the practitioner to confirm or correct, and only ask fresh questions for what is still missing — a rich prompt speeds up intake, it does not replace the confirmation step below (cites the entrypoint's rich-prompt rule by name; not restated here). Do not show the full questionnaire. Required answers block progression, but after one clarification retry, record unresolved gaps and continue only where safe.
+**Act now — this step is already performed at the entrypoint:** progressive intake runs at the top-level `SKILL.md` Start/Resume Flow Step 2, before this document is ever loaded; its outcome is the captured answer set. Cite that captured answer set as your receipt (entrypoint compliance-receipt convention, cited by name — not restated here). Do not re-ask intake questions when this document loads at Stage Delegation or on resume — ask intake questions from here only when the mid-session exception in ## Start and Resume applies AND the re-derived workspace state shows intake genuinely unfinished.
+
+The reference prose below describes how entrypoint Step 2 behaves and governs that exception path: ask one question at a time, branching adaptively based on the practitioner's answers. This is the intake fast-path: when the practitioner's opening message already states answers to several sections, extract those candidate answers, present them back for the practitioner to confirm or correct, and only ask fresh questions for what is still missing — a rich prompt speeds up intake, it does not replace the confirmation step below (cites the entrypoint's rich-prompt rule by name; not restated here). Do not show the full questionnaire. Required answers block progression, but after one clarification retry, record unresolved gaps and continue only where safe.
 
 Sections to cover: project, organisation, donor, sector, geography, reporting period, purpose, audience, data status, safety, sensitive data status, consent, dimensions, indicators, comparison, outputs, branding, and review requirements.
 
@@ -77,13 +78,13 @@ If the user does not provide a logo file path during intake, no `custom-brand.ya
 
 ## Full Intake Confirmation Before Workspace Creation
 
-**Act now:** before creating the workspace, show the full captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — and ask the user to confirm. Do not create the workspace from an unconfirmed intake. Receipt (entrypoint compliance-receipt convention, cited by name — not restated here): the practitioner's explicit confirmation of the answer set just shown.
+**Act now — this step is already performed at the entrypoint:** the top-level `SKILL.md` Start/Resume Flow Step 3 presents the complete captured answer set — project, purpose, audience, data status, safety, dimensions, indicators, outputs, branding, and review requirements — and obtains the practitioner's explicit confirmation before the workspace is created. Cite that explicit confirmation as your receipt (entrypoint compliance-receipt convention, cited by name — not restated here). Do not re-present the answer set or re-ask for confirmation when this document loads or on resume — re-litigating an already-confirmed session with the practitioner is precisely the failure mode this disclaimer prevents. The standing invariant remains in force: do not create the workspace from an unconfirmed intake.
 
 ## Workflow Route and Output Confirmation
 
-**Act now:** after intake confirmation, select the workflow path from the routing matrix based on `purpose.primary_use_case` plus `outputs.requested_outputs`. Confirm the selected workflow ID, required outputs, compatible output add-ons, any blocked outputs with reasons, and unresolved gaps before workspace creation. Receipt (entrypoint compliance-receipt convention, cited by name): the confirmed workflow ID plus the confirmed output set.
+**Act now — this step is already performed at the entrypoint:** the top-level `SKILL.md` Start/Resume Flow Step 5 confirms the workflow route — the selected workflow ID, required outputs, compatible output add-ons, any blocked outputs with reasons, and unresolved gaps — before this document is ever loaded. Cite that confirmed route as your receipt (entrypoint compliance-receipt convention, cited by name): the confirmed workflow ID plus the confirmed output set. Do not re-select the route or re-confirm the output set when this document loads.
 
-Mixed-purpose reviews use one primary workflow with compatible output add-ons, not multiple full workflows.
+For reference, the route derives from `purpose.primary_use_case` plus `outputs.requested_outputs` in the routing matrix. Mixed-purpose reviews use one primary workflow with compatible output add-ons, not multiple full workflows.
 
 ## Workspace Creation
 
